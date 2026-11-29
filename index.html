@@ -931,147 +931,56 @@
          PAGE LOADING SCRIPT
          ========================================= -->
 
-    <script>
+   <script>
 
-        const loadingScreen =
-            document.getElementById("loadingScreen");
+    const loadingScreen =
+        document.getElementById("loadingScreen");
 
+    let loadingFinished = false;
 
-        /* =========================================
-           动画参数，单位为毫秒
-           ========================================= */
+    function finishLoading() {
 
-        const minimumLoadingTime = 800;
+        if (loadingFinished) return;
 
-        const maximumLoadingTime = 10000;
+        loadingFinished = true;
 
-        const fadeOutTime = 600;
+        loadingScreen.classList.add("loaded");
 
+        document.body.classList.remove("is-loading");
 
-        let loadingFinished = false;
+        setTimeout(() => {
 
+            loadingScreen.remove();
 
-        /* =========================================
-           结束加载动画
-           ========================================= */
+        }, 600);
 
-        function finishLoading() {
+    }
 
-            if (loadingFinished) return;
+    /* 只等待首屏图片，不强制解码全部图片 */
 
-            loadingFinished = true;
+    const firstImage = document.querySelector(".image-01 img");
 
-            clearTimeout(loadingTimeout);
+    if (!firstImage || firstImage.complete) {
 
+        setTimeout(finishLoading, 800);
 
-            const elapsed = performance.now();
+    } else {
 
-            const remainingTime = Math.max(
-                0,
-                minimumLoadingTime - elapsed
-            );
-
-
-            setTimeout(() => {
-
-                /* 加载页面开始淡出 */
-
-                loadingScreen.classList.add("loaded");
-
-
-                /* 恢复网页滚动 */
-
-                document.body.classList.remove("is-loading");
-
-
-                /* 淡出后移除加载图层 */
-
-                setTimeout(() => {
-
-                    loadingScreen.remove();
-
-                }, fadeOutTime);
-
-
-            }, remainingTime);
-
-        }
-
-
-        /* =========================================
-           最长加载时间保护
-           ========================================= */
-
-        const loadingTimeout = setTimeout(
-            finishLoading,
-            maximumLoadingTime
+        firstImage.addEventListener(
+            "load", finishLoading, { once: true }
         );
 
+        firstImage.addEventListener(
+            "error", finishLoading, { once: true }
+        );
 
-        /* =========================================
-           等待图片和字体加载
-           ========================================= */
+    }
 
-        async function waitForPage() {
+    /* 超时保护 */
 
-            const images = Array.from(document.images);
+    setTimeout(finishLoading, 8000);
 
-
-            /* 等待所有图片加载及解码 */
-
-            const imagePromises = images.map((image) => {
-
-                if (typeof image.decode === "function") {
-
-                    return image.decode().catch(() => {});
-
-                }
-
-                if (image.complete) {
-
-                    return Promise.resolve();
-
-                }
-
-                return new Promise((resolve) => {
-
-                    image.addEventListener(
-                        "load",
-                        resolve,
-                        { once: true }
-                    );
-
-                    image.addEventListener(
-                        "error",
-                        resolve,
-                        { once: true }
-                    );
-
-                });
-
-            });
-
-
-            await Promise.all(imagePromises);
-
-
-            /* 等待字体加载 */
-
-            if (document.fonts) {
-
-                await document.fonts.ready;
-
-            }
-
-
-            finishLoading();
-
-        }
-
-
-        waitForPage().catch(finishLoading);
-
-    </script>
+</script>
 
 
 </body>
