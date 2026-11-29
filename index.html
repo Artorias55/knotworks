@@ -9,6 +9,8 @@
 
     <title>Knot Works</title>
 
+    <link rel="preload" href="./knotworks/logo.PNG" as="image">
+
     <style>
 
         /* =========================================
@@ -37,19 +39,24 @@
         :root {
 
             /* 网页背景颜色 */
+
             --background: #f5f4ee;
 
             /* 文字颜色 */
+
             --text-color: #243638;
 
             /* 页面左右边距 */
+
             --page-margin: 1.35vw;
 
             /* 图片之间的垂直间距 */
+
             --image-gap: 1vw;
         }
 
         body {
+
             width: 100%;
             min-height: 100vh;
 
@@ -76,6 +83,83 @@
 
 
         /* =========================================
+           LOADING SCREEN
+           加载页面
+           ========================================= */
+
+        .loading-screen {
+
+            position: fixed;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background-color: var(--background);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            z-index: 9999;
+
+            opacity: 1;
+            visibility: visible;
+
+            transition:
+                opacity 0.6s ease,
+                visibility 0.6s ease;
+        }
+
+
+        /* 加载页面中央的 Logo */
+
+        .loading-logo {
+
+            width: clamp(85px, 11vw, 220px);
+            height: auto;
+
+            object-fit: contain;
+
+            animation:
+                logo-breathing 1.8s ease-in-out infinite;
+        }
+
+
+        /* Logo 呼吸动画 */
+
+        @keyframes logo-breathing {
+
+            0%, 100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+
+        /* 加载结束后淡出 */
+
+        .loading-screen.loaded {
+
+            opacity: 0;
+            visibility: hidden;
+
+            pointer-events: none;
+        }
+
+
+        /* 加载期间禁止滚动 */
+
+        body.is-loading {
+
+            overflow: hidden;
+        }
+
+
+        /* =========================================
            HEADER
            ========================================= */
 
@@ -87,7 +171,9 @@
             height: 12.85vw;
 
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
+
+            grid-template-columns:
+                1fr 1fr 1fr;
 
             align-items: center;
         }
@@ -103,23 +189,32 @@
             align-items: center;
 
             font-size: clamp(11px, 1.55vw, 32px);
+
             font-style: italic;
             font-weight: 400;
         }
+
+
+        /* 左侧菜单 */
 
         .nav-left {
 
             justify-content: flex-start;
 
             padding-left: 9.5vw;
+
             gap: 5vw;
         }
+
+
+        /* 右侧菜单 */
 
         .nav-right {
 
             justify-content: flex-end;
 
             padding-right: 10vw;
+
             gap: 3vw;
         }
 
@@ -155,9 +250,11 @@
             background-color: currentColor;
 
             transform: scaleX(0);
+
             transform-origin: left center;
 
-            transition: transform 0.25s ease;
+            transition:
+                transform 0.25s ease;
         }
 
         .navigation a:hover::after,
@@ -174,6 +271,7 @@
         .header-logo {
 
             display: flex;
+
             justify-content: center;
             align-items: center;
         }
@@ -181,7 +279,9 @@
         .header-logo img {
 
             width: 11vw;
+
             height: auto;
+
             max-height: 10vw;
 
             object-fit: contain;
@@ -201,7 +301,7 @@
         }
 
 
-        /* 所有大图的共同属性 */
+        /* 所有大图共同属性 */
 
         .image-block {
 
@@ -310,6 +410,7 @@
             padding-right: 2.8vw;
 
             font-size: clamp(18px, 3.2vw, 64px);
+
             font-style: italic;
             font-weight: 400;
 
@@ -317,12 +418,15 @@
         }
 
 
-        /* About us 文字悬浮效果 */
+        /* About us 悬浮效果 */
 
-        .about-title a:hover {
+        .about-title a:hover,
+        .about-title a:focus-visible {
 
             text-decoration: underline;
+
             text-decoration-thickness: 1px;
+
             text-underline-offset: 4px;
         }
 
@@ -354,16 +458,18 @@
             width: 100%;
 
             padding-top: 10vw;
+
             padding-left: var(--page-margin);
             padding-right: var(--page-margin);
+
             padding-bottom: 2.5vw;
 
             font-size: clamp(11px, 1.7vw, 34px);
+
             font-weight: 400;
 
             line-height: 1.3;
         }
-
 
         .footer-content {
 
@@ -385,6 +491,7 @@
         .footer-logo img {
 
             width: 7.8vw;
+
             height: auto;
         }
 
@@ -406,15 +513,19 @@
         .footer-links {
 
             display: flex;
+
             flex-direction: column;
 
             align-items: flex-start;
         }
 
-        .footer-links a:hover {
+        .footer-links a:hover,
+        .footer-links a:focus-visible {
 
             text-decoration: underline;
+
             text-decoration-thickness: 1px;
+
             text-underline-offset: 3px;
         }
 
@@ -428,16 +539,17 @@
             margin-top: 9vw;
         }
 
-        .footer-bottom a:hover {
+        .footer-bottom a:hover,
+        .footer-bottom a:focus-visible {
 
             text-decoration: underline;
+
             text-underline-offset: 3px;
         }
 
 
         /* =========================================
            MOBILE
-           保持原始编排，适当调整文字
            ========================================= */
 
         @media (max-width: 600px) {
@@ -445,12 +557,14 @@
             .site-header {
 
                 height: 17vw;
+
                 min-height: 65px;
             }
 
             .header-logo img {
 
                 width: 13vw;
+
                 max-height: 13vw;
             }
 
@@ -462,12 +576,14 @@
             .nav-left {
 
                 padding-left: 5vw;
+
                 gap: 4vw;
             }
 
             .nav-right {
 
                 padding-right: 5vw;
+
                 gap: 3vw;
             }
 
@@ -485,6 +601,30 @@
 
                 width: 10vw;
             }
+
+            .loading-logo {
+
+                width: 90px;
+            }
+        }
+
+
+        /* =========================================
+           REDUCED MOTION
+           ========================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .loading-logo {
+
+                animation: none;
+            }
+
+            .loading-screen,
+            .navigation a::after {
+
+                transition: none;
+            }
         }
 
     </style>
@@ -492,7 +632,47 @@
 </head>
 
 
-<body>
+<body class="is-loading">
+
+
+    <!-- =========================================
+         LOADING SCREEN
+         ========================================= -->
+
+    <div
+        class="loading-screen"
+        id="loadingScreen"
+        aria-hidden="true"
+    >
+
+        <img
+            class="loading-logo"
+            src="./knotworks/logo.PNG"
+            alt=""
+            fetchpriority="high"
+        >
+
+    </div>
+
+
+    <!-- 禁用 JavaScript 时正常显示网页 -->
+
+    <noscript>
+
+        <style>
+
+            .loading-screen {
+                display: none;
+            }
+
+            body.is-loading {
+                overflow-y: auto;
+            }
+
+        </style>
+
+    </noscript>
+
 
 
     <!-- =========================================
@@ -519,10 +699,13 @@
 
         <!-- 中间 Logo -->
 
-        <a class="header-logo" href="./Knotworks.html">
+        <a
+            class="header-logo"
+            href="./index.html"
+        >
 
             <img
-                src="./knotworks/logo.png"
+                src="./knotworks/logo.PNG"
                 alt="Knot Works"
             >
 
@@ -565,6 +748,8 @@
             <img
                 src="./knotworks/home-01.jpg"
                 alt="Knot Works collection"
+                loading="eager"
+                fetchpriority="high"
             >
 
         </div>
@@ -581,6 +766,7 @@
             <img
                 src="./knotworks/home-02.jpg"
                 alt="Landscape"
+                loading="eager"
             >
 
         </div>
@@ -597,6 +783,7 @@
             <img
                 src="./knotworks/home-03.jpg"
                 alt="Making process"
+                loading="eager"
             >
 
         </div>
@@ -613,6 +800,7 @@
             <img
                 src="./knotworks/home-04.jpg"
                 alt="Textile and garment details"
+                loading="eager"
             >
 
         </div>
@@ -640,6 +828,7 @@
                 <img
                     src="./knotworks/home-05.jpg"
                     alt="About Knot Works"
+                    loading="eager"
                 >
 
             </div>
@@ -664,10 +853,13 @@
 
             <!-- FOOTER LOGO -->
 
-            <a class="footer-logo" href="./Knotworks.html">
+            <a
+                class="footer-logo"
+                href="./index.html"
+            >
 
                 <img
-                    src="./knotworks/logo.png"
+                    src="./knotworks/logo.PNG"
                     alt="Knot Works"
                 >
 
@@ -683,7 +875,7 @@
                 15<br>
                 The Hague<br>
                 2595GA<br>
-                Neatherland
+                Netherlands
 
             </address>
 
@@ -732,6 +924,154 @@
 
 
     </footer>
+
+
+
+    <!-- =========================================
+         PAGE LOADING SCRIPT
+         ========================================= -->
+
+    <script>
+
+        const loadingScreen =
+            document.getElementById("loadingScreen");
+
+
+        /* =========================================
+           动画参数，单位为毫秒
+           ========================================= */
+
+        const minimumLoadingTime = 800;
+
+        const maximumLoadingTime = 10000;
+
+        const fadeOutTime = 600;
+
+
+        let loadingFinished = false;
+
+
+        /* =========================================
+           结束加载动画
+           ========================================= */
+
+        function finishLoading() {
+
+            if (loadingFinished) return;
+
+            loadingFinished = true;
+
+            clearTimeout(loadingTimeout);
+
+
+            const elapsed = performance.now();
+
+            const remainingTime = Math.max(
+                0,
+                minimumLoadingTime - elapsed
+            );
+
+
+            setTimeout(() => {
+
+                /* 加载页面开始淡出 */
+
+                loadingScreen.classList.add("loaded");
+
+
+                /* 恢复网页滚动 */
+
+                document.body.classList.remove("is-loading");
+
+
+                /* 淡出后移除加载图层 */
+
+                setTimeout(() => {
+
+                    loadingScreen.remove();
+
+                }, fadeOutTime);
+
+
+            }, remainingTime);
+
+        }
+
+
+        /* =========================================
+           最长加载时间保护
+           ========================================= */
+
+        const loadingTimeout = setTimeout(
+            finishLoading,
+            maximumLoadingTime
+        );
+
+
+        /* =========================================
+           等待图片和字体加载
+           ========================================= */
+
+        async function waitForPage() {
+
+            const images = Array.from(document.images);
+
+
+            /* 等待所有图片加载及解码 */
+
+            const imagePromises = images.map((image) => {
+
+                if (typeof image.decode === "function") {
+
+                    return image.decode().catch(() => {});
+
+                }
+
+                if (image.complete) {
+
+                    return Promise.resolve();
+
+                }
+
+                return new Promise((resolve) => {
+
+                    image.addEventListener(
+                        "load",
+                        resolve,
+                        { once: true }
+                    );
+
+                    image.addEventListener(
+                        "error",
+                        resolve,
+                        { once: true }
+                    );
+
+                });
+
+            });
+
+
+            await Promise.all(imagePromises);
+
+
+            /* 等待字体加载 */
+
+            if (document.fonts) {
+
+                await document.fonts.ready;
+
+            }
+
+
+            finishLoading();
+
+        }
+
+
+        waitForPage().catch(finishLoading);
+
+    </script>
 
 
 </body>
