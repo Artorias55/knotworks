@@ -1,28 +1,31 @@
+
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Knotworks</title>
+    <title>Knot Works</title>
 
     <style>
+
         /* =========================================
            FONT
            ========================================= */
 
-         @font-face {
+        @font-face {
             font-family: "Gill Sans";
-            src: url("./knotworks/GillSans.ttc") format("collection");
-            font-style: normal;
+            src: url("./knotworks/GillSans.ttc");
             font-weight: 400;
+            font-style: normal;
             font-display: swap;
         }
 
 
         /* =========================================
-           RESET
+           GLOBAL SETTINGS
            ========================================= */
 
         * {
@@ -31,24 +34,44 @@
             padding: 0;
         }
 
-        html {
-            font-size: 16px;
+        :root {
+
+            /* 网页背景颜色 */
+            --background: #f5f4ee;
+
+            /* 文字颜色 */
+            --text-color: #243638;
+
+            /* 页面左右边距 */
+            --page-margin: 1.35vw;
+
+            /* 图片之间的垂直间距 */
+            --image-gap: 1vw;
         }
 
         body {
+            width: 100%;
             min-height: 100vh;
 
-            font-family: "Gill Sans", "Helvetica Neue", Arial, sans-serif;
-            color: #111;
+            background-color: var(--background);
+            color: var(--text-color);
 
-            /*
-             * 整个网页背景图片
-             */
-            background-image: url("./knotworks/background.jpg");
-            background-size: cover;
-            background-position: center top;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
+            font-family: "Gill Sans", "Gill Sans MT",
+                         "Helvetica Neue", Arial, sans-serif;
+
+            font-weight: 400;
+
+            overflow-x: hidden;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
         }
 
 
@@ -57,375 +80,415 @@
            ========================================= */
 
         .site-header {
-            width: 100%;
-            padding-top: 38px;
-
-            display: flex;
-            flex-direction: column;
-            align-items: center;
 
             position: relative;
-            z-index: 10;
+
+            width: 100%;
+            height: 12.85vw;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+
+            align-items: center;
         }
 
 
-        /* Logo */
+        /* =========================================
+           NAVIGATION
+           ========================================= */
 
-        .logo {
-            display: block;
+        .navigation {
 
-            width: 240px;
-            max-width: 35vw;
+            display: flex;
+            align-items: center;
 
-            height: 65px;
+            font-size: clamp(11px, 1.55vw, 32px);
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .nav-left {
+
+            justify-content: flex-start;
+
+            padding-left: 9.5vw;
+            gap: 5vw;
+        }
+
+        .nav-right {
+
+            justify-content: flex-end;
+
+            padding-right: 10vw;
+            gap: 3vw;
+        }
+
+
+        /* 菜单文字 */
+
+        .navigation a {
+
+            position: relative;
+
+            display: inline-block;
+
+            white-space: nowrap;
+
+            padding-bottom: 3px;
+        }
+
+
+        /* 下划线悬浮动画 */
+
+        .navigation a::after {
+
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            bottom: 0;
+
+            width: 100%;
+            height: 1px;
+
+            background-color: currentColor;
+
+            transform: scaleX(0);
+            transform-origin: left center;
+
+            transition: transform 0.25s ease;
+        }
+
+        .navigation a:hover::after,
+        .navigation a:focus-visible::after {
+
+            transform: scaleX(1);
+        }
+
+
+        /* =========================================
+           HEADER LOGO
+           ========================================= */
+
+        .header-logo {
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .header-logo img {
+
+            width: 11vw;
+            height: auto;
+            max-height: 10vw;
+
             object-fit: contain;
         }
 
 
         /* =========================================
-           FILTERS
+           MAIN CONTENT
            ========================================= */
 
-        .filters {
-            margin-top: 25px;
+        .main-content {
 
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            width: 100%;
 
-            gap: 25px;
-
-            font-size: 15px;
-            font-weight: 500;
+            padding-left: var(--page-margin);
+            padding-right: var(--page-margin);
         }
 
 
-        .filter-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        /* 所有大图的共同属性 */
+
+        .image-block {
+
+            display: block;
+
+            height: auto;
+
+            margin-bottom: var(--image-gap);
         }
 
+        .image-block img {
 
-        .filter-label {
-            font-weight: 500;
-        }
+            width: 100%;
+            height: auto;
 
-
-        .filter-value {
-            font-weight: 400;
-
-            border-bottom: 1px solid currentColor;
-
-            padding-bottom: 2px;
-
-            cursor: default;
+            object-fit: contain;
         }
 
 
         /* =========================================
-           PRODUCT AREA
+           IMAGE 01
+           所有作品集合图
            ========================================= */
 
-        .shop {
+        .image-01 {
+
             width: 100%;
 
-            /*
-             * 左右保持较大的留白，
-             * 接近 Olderbrother 的视觉比例
-             */
-            padding:
-                clamp(100px, 10vw, 160px)
-                clamp(45px, 7vw, 130px)
-                150px;
+            margin-left: 0;
+            margin-right: 0;
         }
 
 
         /* =========================================
-           GRID
+           IMAGE 02
+           草地图片，左对齐
            ========================================= */
 
-        .product-grid {
+        .image-02 {
+
+            width: 74.7%;
+
+            margin-left: 0;
+            margin-right: auto;
+
+            margin-bottom: 0.65vw;
+        }
+
+
+        /* =========================================
+           IMAGE 03
+           胶片图片，右对齐
+           ========================================= */
+
+        .image-03 {
+
+            width: 78%;
+
+            margin-left: auto;
+            margin-right: 0;
+        }
+
+
+        /* =========================================
+           IMAGE 04
+           衣服细节图，通栏
+           ========================================= */
+
+        .image-04 {
+
             width: 100%;
+
+            margin-left: 0;
+            margin-right: 0;
+
+            margin-bottom: 1.8vw;
+        }
+
+
+        /* =========================================
+           ABOUT US SECTION
+           左侧文字，右侧图片
+           ========================================= */
+
+        .about-section {
 
             display: grid;
 
-            /*
-             * 默认三列
-             */
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: 40% 60%;
 
-            column-gap: clamp(45px, 7vw, 140px);
-            row-gap: clamp(90px, 10vw, 160px);
-
-            /*
-             * JS resize 时会控制这个 transition
-             */
-            transition:
-                grid-template-columns 0.5s ease,
-                column-gap 0.5s ease,
-                row-gap 0.5s ease;
-        }
-
-
-        /*
-         * 超宽屏幕：四列
-         */
-        .product-grid.four-columns {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-        }
-
-
-        /*
-         * 普通桌面：三列
-         */
-        .product-grid.three-columns {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-
-
-        /*
-         * 平板：两列
-         */
-        .product-grid.two-columns {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-
-        /*
-         * 手机：一列
-         */
-        .product-grid.one-column {
-            grid-template-columns: 1fr;
-        }
-
-
-        /* =========================================
-           PRODUCT BOX
-           ========================================= */
-
-        .product-card {
-            min-width: 0;
-
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-
-            /*
-             * 卡片移动 / 缩放动画
-             */
-            transition:
-                transform 0.5s cubic-bezier(.22, .61, .36, 1),
-                opacity 0.5s ease;
-
-            transform: translate3d(0, 0, 0) scale(1);
-        }
-
-
-        /*
-         * resize 触发时先轻微缩小
-         */
-        .product-grid.is-resizing .product-card {
-            transform: scale(0.96);
-        }
-
-
-        /* =========================================
-           PRODUCT IMAGE
-           ========================================= */
-
-        .product-image-box {
             width: 100%;
 
-            /*
-             * 让所有产品占据一致的视觉区域
-             */
-            height: clamp(260px, 27vw, 440px);
-
-            display: flex;
-            justify-content: center;
-            align-items: center;
-
-            overflow: visible;
+            align-items: start;
         }
 
 
-        .product-image {
+        /* About us 文字 */
+
+        .about-title {
+
+            display: flex;
+
+            justify-content: flex-end;
+            align-items: flex-start;
+
+            padding-right: 2.8vw;
+
+            font-size: clamp(18px, 3.2vw, 64px);
+            font-style: italic;
+            font-weight: 400;
+
+            line-height: 1.2;
+        }
+
+
+        /* About us 文字悬浮效果 */
+
+        .about-title a:hover {
+
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 4px;
+        }
+
+
+        /* About us 图片 */
+
+        .about-image {
+
             width: 100%;
-            height: 100%;
+
+            padding-left: 1vw;
+        }
+
+        .about-image img {
+
+            width: 100%;
+            height: auto;
 
             object-fit: contain;
-
-            /*
-             * 产品图不要完全塞满 box，
-             * 留出 Olderbrother 那种空气感
-             */
-            transform: scale(0.82);
-
-            transition:
-                transform 0.5s cubic-bezier(.22, .61, .36, 1);
-        }
-
-
-        /*
-         * 很轻微的 hover
-         */
-        .product-card:hover .product-image {
-            transform: scale(0.86);
         }
 
 
         /* =========================================
-           PRODUCT INFORMATION
+           FOOTER
            ========================================= */
 
-        .product-info {
+        .site-footer {
+
             width: 100%;
 
-            margin-top: 28px;
+            padding-top: 10vw;
+            padding-left: var(--page-margin);
+            padding-right: var(--page-margin);
+            padding-bottom: 2.5vw;
 
-            text-align: center;
-        }
-
-
-        .product-name {
-            max-width: 360px;
-
-            margin-left: auto;
-            margin-right: auto;
-
-            font-size: clamp(17px, 1.25vw, 22px);
+            font-size: clamp(11px, 1.7vw, 34px);
             font-weight: 400;
 
             line-height: 1.3;
-            letter-spacing: -0.01em;
         }
 
 
-        .product-price {
-            margin-top: 12px;
+        .footer-content {
 
-            font-size: clamp(14px, 1vw, 17px);
-            font-weight: 400;
+            display: grid;
 
-            opacity: 0.7;
+            grid-template-columns:
+                24%
+                26.7%
+                49.3%;
+
+            align-items: start;
         }
 
 
         /* =========================================
-           SIDE ELEMENTS
-           只是视觉元素，不做跳转
+           FOOTER LOGO
            ========================================= */
 
-        .menu-button {
-            position: fixed;
+        .footer-logo img {
 
-            left: 30px;
-            top: 50%;
+            width: 7.8vw;
+            height: auto;
+        }
 
-            transform: translateY(-50%);
 
-            width: 32px;
-            height: 24px;
+        /* =========================================
+           FOOTER ADDRESS
+           ========================================= */
+
+        .footer-address {
+
+            font-style: normal;
+        }
+
+
+        /* =========================================
+           FOOTER LINKS
+           ========================================= */
+
+        .footer-links {
 
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
 
-            z-index: 20;
+            align-items: flex-start;
         }
 
+        .footer-links a:hover {
 
-        .menu-button span {
-            display: block;
-
-            width: 100%;
-            height: 3px;
-
-            background: #111;
-        }
-
-
-        .shop-mark {
-            position: fixed;
-
-            right: 30px;
-            top: 50%;
-
-            transform: translateY(-50%);
-
-            font-size: 17px;
-            font-weight: 500;
-
-            letter-spacing: 0.35em;
-            line-height: 1;
-
-            writing-mode: vertical-rl;
-
-            z-index: 20;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
         }
 
 
         /* =========================================
-           RESPONSIVE
+           FOOTER BOTTOM
            ========================================= */
 
-        @media (max-width: 800px) {
+        .footer-bottom {
 
-            .site-header {
-                padding-top: 25px;
-            }
+            margin-top: 9vw;
+        }
 
-            .logo {
-                width: 190px;
-            }
+        .footer-bottom a:hover {
 
-            .filters {
-                margin-top: 20px;
-
-                gap: 15px;
-
-                font-size: 13px;
-            }
-
-            .shop {
-                padding:
-                    75px
-                    25px
-                    100px;
-            }
-
-            .product-image-box {
-                height: 320px;
-            }
-
-            .menu-button {
-                left: 15px;
-            }
-
-            .shop-mark {
-                right: 12px;
-            }
+            text-decoration: underline;
+            text-underline-offset: 3px;
         }
 
 
-        @media (max-width: 520px) {
+        /* =========================================
+           MOBILE
+           保持原始编排，适当调整文字
+           ========================================= */
 
-            .filters {
-                flex-wrap: wrap;
-                max-width: 300px;
+        @media (max-width: 600px) {
+
+            .site-header {
+
+                height: 17vw;
+                min-height: 65px;
             }
 
-            .product-image-box {
-                height: 380px;
+            .header-logo img {
+
+                width: 13vw;
+                max-height: 13vw;
             }
 
-            .shop-mark {
-                display: none;
+            .navigation {
+
+                font-size: 11px;
+            }
+
+            .nav-left {
+
+                padding-left: 5vw;
+                gap: 4vw;
+            }
+
+            .nav-right {
+
+                padding-right: 5vw;
+                gap: 3vw;
+            }
+
+            .about-title {
+
+                font-size: 18px;
+            }
+
+            .site-footer {
+
+                font-size: 10px;
+            }
+
+            .footer-logo img {
+
+                width: 10vw;
             }
         }
 
     </style>
+
 </head>
 
 
@@ -438,391 +501,237 @@
 
     <header class="site-header">
 
-        <!--
-            换成你自己的 logo。
-            如果你的文件叫 knotworks-logo.png，
-            就修改下面 src。
-        -->
 
-        <img
-            class="logo"
-            src="./knotworks/logo.png"
-            alt="Knotworks"
-        >
+        <!-- 左侧菜单 -->
+
+        <nav class="navigation nav-left">
+
+            <a href="./works.html">
+                works
+            </a>
+
+            <a href="./posts.html">
+                posts
+            </a>
+
+        </nav>
 
 
-        <div class="filters">
+        <!-- 中间 Logo -->
 
-            <div class="filter-group">
-                <span class="filter-label">Collections</span>
-                <span class="filter-value">All</span>
-            </div>
+        <a class="header-logo" href="./Knotworks.html">
 
-            <div class="filter-group">
-                <span class="filter-label">Colors</span>
-                <span class="filter-value">All</span>
-            </div>
+            <img
+                src="./knotworks/logo.png"
+                alt="Knot Works"
+            >
 
-            <div class="filter-group">
-                <span class="filter-label">Sizes</span>
-                <span class="filter-value">All</span>
-            </div>
+        </a>
 
-        </div>
+
+        <!-- 右侧菜单 -->
+
+        <nav class="navigation nav-right">
+
+            <a href="./about.html">
+                about us
+            </a>
+
+            <a href="./contacts.html">
+                contacts
+            </a>
+
+        </nav>
+
 
     </header>
 
 
 
     <!-- =========================================
-         DECORATIVE SIDE ELEMENTS
+         MAIN CONTENT
          ========================================= -->
 
-    <div class="menu-button">
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
+    <main class="main-content">
 
-    <div class="shop-mark">
-        SHOP
-    </div>
 
+        <!-- IMAGE 01
+             所有作品集合图
+             通栏 -->
 
 
-    <!-- =========================================
-         SHOP
-         ========================================= -->
+        <div class="image-block image-01">
 
-    <main class="shop">
-
-        <div
-            class="product-grid three-columns"
-            id="productGrid"
-        >
-
-
-            <!-- PRODUCT 01 -->
-
-            <article class="product-card">
-
-                <div class="product-image-box">
-
-                    <img
-                        class="product-image"
-                        src="./knotworks/product-01.png"
-                        alt="Side Pocket Overshirt"
-                    >
-
-                </div>
-
-                <div class="product-info">
-
-                    <div class="product-name">
-                        Side Pocket Overshirt - Mud Clay Wash Denim
-                    </div>
-
-                    <div class="product-price">
-                        €282,95
-                    </div>
-
-                </div>
-
-            </article>
-
-
-
-            <!-- PRODUCT 02 -->
-
-            <article class="product-card">
-
-                <div class="product-image-box">
-
-                    <img
-                        class="product-image"
-                        src="./knotworks/product-02.png"
-                        alt="Pro Utility Vest"
-                    >
-
-                </div>
-
-                <div class="product-info">
-
-                    <div class="product-name">
-                        Pro Utility Vest - Mud Clay Check
-                    </div>
-
-                    <div class="product-price">
-                        €393,95
-                    </div>
-
-                </div>
-
-            </article>
-
-
-
-            <!-- PRODUCT 03 -->
-
-            <article class="product-card">
-
-                <div class="product-image-box">
-
-                    <img
-                        class="product-image"
-                        src="./knotworks/product-03.png"
-                        alt="Button Down Shirt"
-                    >
-
-                </div>
-
-                <div class="product-info">
-
-                    <div class="product-name">
-                        Button Down Shirt - Black Indigo Check
-                    </div>
-
-                    <div class="product-price">
-                        €272,95
-                    </div>
-
-                </div>
-
-            </article>
-
-
-
-            <!-- PRODUCT 04 -->
-
-            <article class="product-card">
-
-                <div class="product-image-box">
-
-                    <img
-                        class="product-image"
-                        src="./knotworks/product-04.png"
-                        alt="Side Pocket Double Knee"
-                    >
-
-                </div>
-
-                <div class="product-info">
-
-                    <div class="product-name">
-                        Side Pocket Double Knee - Mud Clay Wash Denim
-                    </div>
-
-                    <div class="product-price">
-                        €272,95
-                    </div>
-
-                </div>
-
-            </article>
-
-
-
-            <!-- PRODUCT 05 -->
-
-            <article class="product-card">
-
-                <div class="product-image-box">
-
-                    <img
-                        class="product-image"
-                        src="./knotworks/product-05.png"
-                        alt="Drift Pants"
-                    >
-
-                </div>
-
-                <div class="product-info">
-
-                    <div class="product-name">
-                        Drift Pants Cut-Offs - Gold Clay
-                    </div>
-
-                    <div class="product-price">
-                        €245,95
-                    </div>
-
-                </div>
-
-            </article>
-
-
-
-            <!-- PRODUCT 06 -->
-
-            <article class="product-card">
-
-                <div class="product-image-box">
-
-                    <img
-                        class="product-image"
-                        src="./knotworks/product-06.png"
-                        alt="Polo"
-                    >
-
-                </div>
-
-                <div class="product-info">
-
-                    <div class="product-name">
-                        Polo - Mud Clay
-                    </div>
-
-                    <div class="product-price">
-                        €185,95
-                    </div>
-
-                </div>
-
-            </article>
-
+            <img
+                src="./knotworks/home-01.jpg"
+                alt="Knot Works collection"
+            >
 
         </div>
+
+
+
+        <!-- IMAGE 02
+             草地
+             左对齐 -->
+
+
+        <div class="image-block image-02">
+
+            <img
+                src="./knotworks/home-02.jpg"
+                alt="Landscape"
+            >
+
+        </div>
+
+
+
+        <!-- IMAGE 03
+             制作过程
+             右对齐 -->
+
+
+        <div class="image-block image-03">
+
+            <img
+                src="./knotworks/home-03.jpg"
+                alt="Making process"
+            >
+
+        </div>
+
+
+
+        <!-- IMAGE 04
+             服装细节
+             通栏 -->
+
+
+        <div class="image-block image-04">
+
+            <img
+                src="./knotworks/home-04.jpg"
+                alt="Textile and garment details"
+            >
+
+        </div>
+
+
+
+        <!-- IMAGE 05
+             ABOUT US -->
+
+
+        <section class="about-section">
+
+
+            <h2 class="about-title">
+
+                <a href="./about.html">
+                    about us
+                </a>
+
+            </h2>
+
+
+            <div class="about-image">
+
+                <img
+                    src="./knotworks/home-05.jpg"
+                    alt="About Knot Works"
+                >
+
+            </div>
+
+
+        </section>
+
 
     </main>
 
 
 
-    <script>
+    <!-- =========================================
+         FOOTER
+         ========================================= -->
 
-        /* =========================================
-           RESPONSIVE GRID
-           ========================================= */
-
-        const grid = document.getElementById("productGrid");
-
-        let resizeTimer;
+    <footer class="site-footer">
 
 
-
-        /*
-         * 根据浏览器宽度决定列数
-         */
-
-        function updateGrid() {
-
-            const width = window.innerWidth;
+        <div class="footer-content">
 
 
-            /*
-             * 清除之前的 class
-             */
+            <!-- FOOTER LOGO -->
 
-            grid.classList.remove(
-                "four-columns",
-                "three-columns",
-                "two-columns",
-                "one-column"
-            );
+            <a class="footer-logo" href="./Knotworks.html">
 
+                <img
+                    src="./knotworks/logo.png"
+                    alt="Knot Works"
+                >
 
-            /*
-             * 超宽屏：4列
-             */
-
-            if (width >= 1800) {
-
-                grid.classList.add("four-columns");
-
-            }
-
-
-            /*
-             * 普通桌面：3列
-             */
-
-            else if (width >= 1050) {
-
-                grid.classList.add("three-columns");
-
-            }
-
-
-            /*
-             * 平板：2列
-             */
-
-            else if (width >= 650) {
-
-                grid.classList.add("two-columns");
-
-            }
-
-
-            /*
-             * 手机：1列
-             */
-
-            else {
-
-                grid.classList.add("one-column");
-
-            }
-
-
-            /*
-             * 结束 resize 动画
-             */
-
-            requestAnimationFrame(() => {
-
-                grid.classList.remove("is-resizing");
-
-            });
-
-        }
+            </a>
 
 
 
-        /* =========================================
-           RESIZE DELAY
-           
-           用户拖动窗口的时候：
-           
-           1. 先保持当前 layout
-           2. 等停止拖动 0.5 秒
-           3. 执行重新排列
-           4. transition 0.5 秒
-           ========================================= */
+            <!-- ADDRESS -->
 
-        window.addEventListener("resize", () => {
+            <address class="footer-address">
 
-            /*
-             * 给卡片一个轻微缩放反馈
-             */
+                Koning Marialaan<br>
+                15<br>
+                The Hague<br>
+                2595GA<br>
+                Neatherland
 
-            grid.classList.add("is-resizing");
-
-
-            /*
-             * 每次 resize 都重新计时
-             */
-
-            clearTimeout(resizeTimer);
-
-
-            resizeTimer = setTimeout(() => {
-
-                updateGrid();
-
-            }, 500);
-
-        });
+            </address>
 
 
 
-        /*
-         * 页面第一次打开时
-         * 立即判断列数
-         */
+            <!-- FOOTER LINKS -->
 
-        updateGrid();
+            <nav class="footer-links">
 
-    </script>
+                <a href="./shipping.html">
+                    Shipping &amp; Returns
+                </a>
+
+                <a href="./privacy.html">
+                    Privacy Policy
+                </a>
+
+                <a href="./terms.html">
+                    Terms of Service
+                </a>
+
+                <a href="./contacts.html">
+                    Contact
+                </a>
+
+            </nav>
+
+
+        </div>
+
+
+
+        <!-- FOOTER BOTTOM -->
+
+        <div class="footer-bottom">
+
+            <a
+                href="https://www.instagram.com/knotworks.eu/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                @knotworks.eu
+            </a>
+
+        </div>
+
+
+    </footer>
 
 
 </body>
