@@ -1,0 +1,1784 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Works — Knot Works</title>
+
+    <style>
+
+        /* =========================================
+           FONT
+           ========================================= */
+
+        @font-face {
+            font-family: "Gill Sans";
+            src: url("./knotworks/GillSans.ttc");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+
+        /* =========================================
+           GLOBAL SETTINGS
+           ========================================= */
+
+        :root {
+
+            --background: #f5f4ee;
+            --text-color: #243638;
+
+            /* 未选中元素透明度 */
+
+            --inactive-opacity: 0.3;
+
+            /* 渐变动画时间 */
+
+            --transition-time: 0.5s;
+
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+
+            width: 100%;
+            min-height: 100vh;
+
+            background-color: var(--background);
+            color: var(--text-color);
+
+            font-family: "Gill Sans", "Gill Sans MT",
+                         "Helvetica Neue", Arial, sans-serif;
+
+            overflow-x: hidden;
+
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+
+            font: inherit;
+            color: inherit;
+
+            border: none;
+            background: none;
+
+            cursor: pointer;
+
+            -webkit-tap-highlight-color: transparent;
+
+        }
+
+
+        /* =========================================
+           HEADER
+           ========================================= */
+
+        .site-header {
+
+            position: relative;
+
+            width: 100%;
+            height: 12.85vw;
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr 1fr;
+
+            align-items: center;
+
+            z-index: 20;
+
+        }
+
+
+        /* =========================================
+           NAVIGATION
+           ========================================= */
+
+        .navigation {
+
+            display: flex;
+            align-items: center;
+
+            font-size: clamp(11px, 1.55vw, 32px);
+
+            font-style: italic;
+            font-weight: 400;
+
+        }
+
+        .nav-left {
+
+            justify-content: flex-start;
+
+            padding-left: 9.5vw;
+
+            gap: 5vw;
+
+        }
+
+        .nav-right {
+
+            justify-content: flex-end;
+
+            padding-right: 18.5vw;
+
+            gap: 3vw;
+
+        }
+
+        .navigation a {
+
+            position: relative;
+
+            display: inline-block;
+
+            white-space: nowrap;
+
+            padding-bottom: 3px;
+
+            opacity: 1;
+
+            transition:
+                opacity var(--transition-time) linear;
+
+        }
+
+
+        /* 菜单下划线动画 */
+
+        .navigation a::after {
+
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            bottom: 0;
+
+            width: 100%;
+            height: 1px;
+
+            background-color: currentColor;
+
+            transform: scaleX(0);
+
+            transform-origin: left center;
+
+            transition: transform 0.25s ease;
+
+        }
+
+        .navigation a:hover::after,
+        .navigation a:focus-visible::after,
+        .navigation a.current::after {
+
+            transform: scaleX(1);
+
+        }
+
+
+        /* =========================================
+           HEADER LOGO
+           ========================================= */
+
+        .header-logo {
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            opacity: 1;
+
+            transition:
+                opacity var(--transition-time) linear;
+
+        }
+
+        .header-logo img {
+
+            width: 11vw;
+
+            height: auto;
+
+            max-height: 10vw;
+
+            object-fit: contain;
+
+        }
+
+
+        /* =========================================
+           MAIN PAGE
+           ========================================= */
+
+        .works-page {
+
+            position: relative;
+
+            width: 100%;
+
+        }
+
+
+        /* =========================================
+           LEFT FIXED INDEX
+           左侧固定目录
+           ========================================= */
+
+        .works-index {
+
+            position: fixed;
+
+            top: 50%;
+            left: 9.5vw;
+
+            transform: translateY(-50%);
+
+            width: 25vw;
+
+            max-height: 80vh;
+
+            overflow-y: auto;
+
+            scrollbar-width: none;
+
+            z-index: 30;
+
+        }
+
+        .works-index::-webkit-scrollbar {
+
+            display: none;
+
+        }
+
+        .works-list {
+
+            
+            list-style: none;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 12px;
+
+        }
+
+
+        /* =========================================
+           WORK LIST ITEM
+           ========================================= */
+
+        .work-list-item {
+
+            opacity: 1;
+
+            transition:
+                opacity var(--transition-time) linear;
+
+        }
+
+        .work-list-button {
+
+               display: inline-flex;
+
+                align-items: baseline;
+
+                gap: 7px;
+
+                text-align: left;
+
+                font-size: 15px;
+
+                font-style: italic;
+
+                font-weight: 600;
+
+                line-height: 1.3;
+        }
+
+        .work-number {
+
+            flex-shrink: 0;
+
+        }
+
+        .work-name {
+
+            display: inline;
+
+        }
+
+        .work-price {
+
+            margin-left: 0.35em;
+
+        }
+
+
+        /* =========================================
+           IMAGE STAGE
+           图片长画布
+           ========================================= */
+
+        .works-stage {
+
+            position: relative;
+
+            width: 100%;
+
+            min-height: 100vh;
+
+        }
+
+
+        /* =========================================
+           INDIVIDUAL WORK
+           每张图片独立定位
+           ========================================= */
+
+        .work-image {
+
+            position: absolute;
+
+            left: var(--x);
+            top: var(--y);
+
+            width: var(--width);
+
+            transform: translateX(-50%);
+
+            opacity: 1;
+
+            transition:
+                opacity var(--transition-time) linear;
+
+            z-index: 1;
+
+        }
+
+
+        /* =========================================
+           IMAGE CONTAINER
+           两张照片使用相同容器
+           ========================================= */
+
+        .work-image-box {
+
+            position: relative;
+
+            display: block;
+
+            width: 100%;
+
+            aspect-ratio: 3 / 4;
+
+            isolation: isolate;
+
+        }
+
+        .work-image-box img {
+
+            position: absolute;
+
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
+
+            pointer-events: none;
+
+        }
+
+
+        /* =========================================
+           DEFAULT IMAGE
+           透明底 PNG
+           ========================================= */
+
+        .image-default {
+
+            opacity: 1;
+
+            z-index: 1;
+
+            transition:
+                opacity var(--transition-time) linear;
+
+        }
+
+
+        /* =========================================
+           HOVER IMAGE
+           带背景的原始照片
+           ========================================= */
+
+        .image-hover {
+
+            opacity: 0;
+
+            z-index: 2;
+
+            transition:
+                opacity var(--transition-time) linear;
+
+        }
+
+
+        /* =========================================
+           HOVER STATE
+           未选中元素降低至30%
+           ========================================= */
+
+        body.has-active .work-image {
+
+            opacity: var(--inactive-opacity);
+
+        }
+
+        body.has-active .work-list-item {
+
+            opacity: var(--inactive-opacity);
+
+        }
+
+
+        /* 选中的图片和文字保持100% */
+
+        body.has-active .work-image.is-active,
+        body.has-active .work-list-item.is-active {
+
+            opacity: 1;
+
+        }
+
+
+        /* =========================================
+           IMAGE CROSSFADE
+           只有第二张图片加载成功后才渐变
+           ========================================= */
+
+        .work-image.is-active.hover-ready
+        .image-hover {
+
+            opacity: 1;
+
+        }
+
+
+        .work-image.is-active.hover-ready
+        .image-default {
+
+            opacity: 0;
+
+        }
+
+
+        /*
+         * 如果 hover JPG 尚未加载完成，
+         * 保留透明底 PNG。
+         */
+
+        .work-image.is-active:not(.hover-ready)
+        .image-default {
+
+            opacity: 1;
+
+        }
+
+        .work-image.is-active:not(.hover-ready)
+        .image-hover {
+
+            opacity: 0;
+
+        }
+
+
+        /* 选中图片位于其他图片上方 */
+
+        .work-image.is-active {
+
+            z-index: 10;
+
+        }
+
+
+        /* =========================================
+           HEADER FADE
+           Logo和其他菜单同时淡化
+           ========================================= */
+
+        body.has-active .header-logo,
+
+        body.has-active .navigation a:not(.current) {
+
+            opacity: var(--inactive-opacity);
+
+        }
+
+
+        /* 当前 Works 菜单始终保持100% */
+
+        .navigation a.current {
+
+            opacity: 1;
+
+        }
+
+
+        /* =========================================
+           KEYBOARD ACCESSIBILITY
+           ========================================= */
+
+        button:focus-visible,
+        a:focus-visible {
+
+            outline: 1px solid currentColor;
+
+            outline-offset: 5px;
+
+        }
+
+
+        /* =========================================
+           MOBILE / TABLET
+           ========================================= */
+
+        @media (max-width: 700px) {
+
+            .site-header {
+
+                height: 17vw;
+
+                min-height: 65px;
+
+            }
+
+            .header-logo img {
+
+                width: 13vw;
+
+                max-height: 13vw;
+
+            }
+
+            .navigation {
+
+                font-size: 11px;
+
+            }
+
+            .nav-left {
+
+                padding-left: 5vw;
+
+                gap: 4vw;
+
+            }
+
+            .nav-right {
+
+                padding-right: 8vw;
+
+            }
+
+
+            /* 手机端目录 */
+
+            .works-index {
+
+                position: fixed;
+
+                top: 50%;
+                left: 9.5vw;
+
+                transform: translateY(-50%);
+
+                width: 220px;
+
+                max-height: 80vh;
+
+                overflow-y: auto;
+
+                scrollbar-width: none;
+
+                z-index: 30;
+
+            }
+
+            .works-list {
+
+                display: grid;
+
+                grid-template-columns:
+                    1fr 1fr;
+
+                column-gap: 4vw;
+
+                row-gap: 10px;
+
+            }
+
+            .work-list-button {
+
+                font-size: 13px;
+
+            }
+
+
+            /* 手机端图片位置 */
+
+            .work-image {
+
+                left: var(--mobile-x);
+
+                top: var(--mobile-y);
+
+                width: var(--mobile-width);
+
+            }
+
+        }
+        .works-index,
+        .works-list,
+        .work-list-item {
+            pointer-events: none;
+        }
+
+        .work-list-button {
+            pointer-events: auto;
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         HEADER
+         ========================================= -->
+
+    <header class="site-header">
+
+
+        <!-- 左侧菜单 -->
+
+        <nav class="navigation nav-left">
+
+            <a href="./works.html"
+               class="current"
+               aria-current="page">
+
+                works
+
+            </a>
+
+            <a href="./posts.html">
+
+                posts
+
+            </a>
+
+        </nav>
+
+
+        <!-- 中央 Logo -->
+
+        <a class="header-logo"
+           href="./index.html">
+
+            <img
+
+                src="./knotworks/logo.PNG"
+
+                alt="Knot Works"
+
+            >
+
+        </a>
+
+
+        <!-- 右侧菜单 -->
+
+        <nav class="navigation nav-right">
+
+            <a href="./about.html">
+
+                about us
+
+            </a>
+
+        </nav>
+
+
+    </header>
+
+
+
+    <!-- =========================================
+         MAIN
+         ========================================= -->
+
+    <main class="works-page">
+
+
+        <!-- 左侧固定目录 -->
+
+        <aside class="works-index">
+
+            <ol class="works-list"
+                id="worksList">
+
+            </ol>
+
+        </aside>
+
+
+        <!-- 右侧图片长画布 -->
+
+        <section class="works-stage"
+                 id="worksStage"
+                 aria-label="Works collection">
+
+        </section>
+
+
+    </main>
+
+
+
+    <script>
+
+        /* =========================================
+
+           WORKS DATA
+
+           图片严格按照01至15排序。
+
+           id    = 图片编号
+           name  = 作品名称
+           price = 价格
+           x     = 水平位置
+           y     = 垂直位置
+           width = 图片宽度
+
+           ========================================= */
+
+
+        const works = [
+
+            {
+                id: "01",
+                name: "SMOCK HEMP",
+                price: "20€",
+
+                x: 50,
+                y: 1.2,
+                width: 17
+            },
+
+            {
+                id: "02",
+                name: "SDFSD",
+                price: "",
+
+                x: 76,
+                y: 12,
+                width: 18
+            },
+
+            {
+                id: "03",
+                name: "SDF",
+                price: "",
+
+                x: 35,
+                y: 27,
+                width: 18
+            },
+
+            {
+                id: "04",
+                name: "HG",
+                price: "",
+
+                x: 63,
+                y: 37,
+                width: 16
+            },
+
+            {
+                id: "05",
+                name: "VCH",
+                price: "",
+
+                x: 46,
+                y: 52,
+                width: 17
+            },
+
+            {
+                id: "06",
+                name: "ER44T",
+                price: "",
+
+                x: 81,
+                y: 57,
+                width: 18
+            },
+
+            {
+                id: "07",
+                name: "UIJHG",
+                price: "",
+
+                x: 27,
+                y: 78,
+                width: 14
+            },
+
+            {
+                id: "08",
+                name: "BGJ",
+                price: "",
+
+                x: 64,
+                y: 84,
+                width: 20
+            },
+
+            {
+                id: "09",
+                name: "RT",
+                price: "",
+
+                x: 35,
+                y: 108,
+                width: 18
+            },
+
+            {
+                id: "10",
+                name: "GHJ",
+                price: "",
+
+                x: 75,
+                y: 113,
+                width: 17
+            },
+
+            {
+                id: "11",
+                name: "FDY",
+                price: "",
+
+                x: 55,
+                y: 137,
+                width: 19
+            },
+
+            {
+                id: "12",
+                name: "GFJU",
+                price: "",
+
+                x: 79,
+                y: 158,
+                width: 18
+            },
+
+            {
+                id: "13",
+                name: "JUIK,L",
+                price: "",
+
+                x: 38,
+                y: 170,
+                width: 17
+            },
+
+            {
+                id: "14",
+                name: "WORK 14",
+                price: "",
+
+                x: 65,
+                y: 192,
+                width: 17
+            },
+
+            {
+                id: "15",
+                name: "WORK 15",
+                price: "",
+
+                x: 34,
+                y: 216,
+                width: 15
+            }
+
+        ];
+
+
+
+        /* =========================================
+           GLOBAL VARIABLES
+           ========================================= */
+
+        const worksList =
+            document.getElementById("worksList");
+
+        const worksStage =
+            document.getElementById("worksStage");
+
+        const assetFolder = "./knotworks/";
+
+        const elements = new Map();
+
+        let activeId = null;
+
+        let touchSelection = false;
+
+        let clearTimer = null;
+
+
+
+        /* =========================================
+           CREATE WORKS
+           ========================================= */
+
+        works.forEach((work, index) => {
+
+
+            /* -------------------------------------
+               左侧文字
+               ------------------------------------- */
+
+            const listItem =
+                document.createElement("li");
+
+            listItem.className = "work-list-item";
+
+            listItem.dataset.id = work.id;
+
+
+            const listButton =
+                document.createElement("button");
+
+            listButton.className = "work-list-button";
+
+            listButton.type = "button";
+
+            listButton.setAttribute(
+                "aria-pressed",
+                "false"
+            );
+
+
+            /* 编号 */
+
+            const number =
+                document.createElement("span");
+
+            number.className = "work-number";
+
+            number.textContent = `${index + 1}.`;
+
+
+            /* 名称 */
+
+            const name =
+                document.createElement("span");
+
+            name.className = "work-name";
+
+            name.textContent = work.name;
+
+
+            /* 价格 */
+
+            if (work.price) {
+
+                const price =
+                    document.createElement("span");
+
+                price.className = "work-price";
+
+                price.textContent = work.price;
+
+                name.appendChild(price);
+
+            }
+
+
+            listButton.appendChild(number);
+
+            listButton.appendChild(name);
+
+            listItem.appendChild(listButton);
+
+            worksList.appendChild(listItem);
+
+
+
+            /* -------------------------------------
+               右侧图片
+               ------------------------------------- */
+
+            const imageWork =
+                document.createElement("article");
+
+            imageWork.className = "work-image";
+
+            imageWork.dataset.id = work.id;
+
+
+
+            /* 电脑端坐标 */
+
+            imageWork.style.setProperty(
+                "--x",
+                `${work.x}%`
+            );
+
+            imageWork.style.setProperty(
+                "--y",
+                `${work.y}vw`
+            );
+
+            imageWork.style.setProperty(
+                "--width",
+                `${work.width}vw`
+            );
+
+
+
+            /* 手机端坐标 */
+
+            const mobileX =
+                index % 2 === 0 ? 28 : 73;
+
+            const mobileY =
+                Math.floor(index / 2) * 55 +
+                (index % 2 === 0 ? 0 : 13);
+
+
+            imageWork.style.setProperty(
+                "--mobile-x",
+                `${mobileX}%`
+            );
+
+            imageWork.style.setProperty(
+                "--mobile-y",
+                `${mobileY}vw`
+            );
+
+            imageWork.style.setProperty(
+                "--mobile-width",
+                "36vw"
+            );
+
+
+
+            /* 图片容器 */
+
+            const imageBox =
+                document.createElement("button");
+
+            imageBox.type = "button";
+
+            imageBox.className = "work-image-box";
+
+            imageBox.setAttribute(
+                "aria-label",
+                work.name
+            );
+
+            imageBox.setAttribute(
+                "aria-pressed",
+                "false"
+            );
+
+
+
+            /* -------------------------------------
+               IMAGE 1
+               透明底图片
+               ------------------------------------- */
+
+            const defaultImage =
+                document.createElement("img");
+
+            defaultImage.className = "image-default";
+
+            defaultImage.alt = work.name;
+
+            defaultImage.loading =
+                index < 3 ? "eager" : "lazy";
+
+            defaultImage.decoding = "async";
+
+            defaultImage.src =
+                `${assetFolder}product-${work.id}.png`;
+
+
+
+            /* -------------------------------------
+               IMAGE 2
+               带背景的原始照片
+               ------------------------------------- */
+
+            const hoverImage =
+                document.createElement("img");
+
+            hoverImage.className = "image-hover";
+
+            hoverImage.alt = "";
+
+            hoverImage.decoding = "async";
+
+            hoverImage.dataset.src =
+                `${assetFolder}product-${work.id}-hover.jpg`;
+
+
+
+            /* 两张照片同时放入容器 */
+
+            imageBox.appendChild(defaultImage);
+
+            imageBox.appendChild(hoverImage);
+
+            imageWork.appendChild(imageBox);
+
+            worksStage.appendChild(imageWork);
+
+
+
+            /* -------------------------------------
+               保存当前作品所有元素
+               ------------------------------------- */
+
+            elements.set(work.id, {
+
+                listItem,
+                listButton,
+                imageWork,
+                imageBox,
+                defaultImage,
+                hoverImage,
+
+                hoverLoaded: false,
+
+                hoverLoading: false,
+
+                hoverFailed: false
+
+            });
+
+
+
+            /* -------------------------------------
+               鼠标悬浮与点击交互
+               ------------------------------------- */
+
+            [listButton, imageBox].forEach(element => {
+
+
+                /* 鼠标进入 */
+
+                element.addEventListener(
+                    "pointerenter",
+                    event => {
+
+                        if (event.pointerType === "mouse") {
+
+                            clearTimeout(clearTimer);
+
+                            touchSelection = false;
+
+                            activateWork(work.id);
+
+                        }
+
+                    }
+                );
+
+
+
+                /* 鼠标离开 */
+
+                element.addEventListener(
+                    "pointerleave",
+                    event => {
+
+                        if (event.pointerType === "mouse") {
+
+                            scheduleClear(work.id);
+
+                        }
+
+                    }
+                );
+
+
+
+                /* 键盘进入 */
+
+                element.addEventListener(
+                    "focus",
+                    () => {
+
+                        if (element.matches(":focus-visible")) {
+
+                            clearTimeout(clearTimer);
+
+                            activateWork(work.id);
+
+                        }
+
+                    }
+                );
+
+
+
+                /* 键盘离开 */
+
+                element.addEventListener(
+                    "blur",
+                    () => {
+
+                        if (!touchSelection) {
+
+                            scheduleClear(work.id);
+
+                        }
+
+                    }
+                );
+
+
+
+                /* 点击事件 */
+
+                element.addEventListener(
+                    "click",
+                    () => {
+
+                        clearTimeout(clearTimer);
+
+                        const hasMouse = window.matchMedia(
+                            "(hover: hover) and (pointer: fine)"
+                        ).matches;
+
+
+
+                        /* 手机和平板点击切换 */
+
+                        if (!hasMouse) {
+
+                            if (activeId === work.id) {
+
+                                clearActive();
+
+                            } else {
+
+                                activateWork(work.id);
+
+                                touchSelection = true;
+
+                            }
+
+                        } else {
+
+                            activateWork(work.id);
+
+                        }
+
+
+
+                        /* 点击文字，滚动至对应图片 */
+
+                        if (
+
+                            element === listButton &&
+
+                            activeId === work.id
+
+                        ) {
+
+                            imageWork.scrollIntoView({
+
+                                behavior: "smooth",
+
+                                block: "center"
+
+                            });
+
+                        }
+
+                    }
+                );
+
+            });
+
+        });
+
+
+
+
+        /* =========================================
+           LOAD HOVER IMAGE
+
+           第一张图不消失，直到第二张图
+           真正加载成功。
+           ========================================= */
+
+        function loadHoverImage(item) {
+
+            if (
+
+                item.hoverLoaded ||
+
+                item.hoverLoading ||
+
+                item.hoverFailed
+
+            ) {
+
+                return;
+
+            }
+
+
+            item.hoverLoading = true;
+
+
+            const image = item.hoverImage;
+
+
+
+            /* 图片成功加载 */
+
+            function handleLoad() {
+
+                if (item.hoverLoaded) return;
+
+                item.hoverLoaded = true;
+
+                item.hoverLoading = false;
+
+                item.hoverFailed = false;
+
+
+                image.removeEventListener(
+                    "error",
+                    handleError
+                );
+
+
+                /*
+                 * 先确保透明度0的状态
+                 * 已经被浏览器渲染。
+                 */
+
+                requestAnimationFrame(() => {
+
+                    requestAnimationFrame(() => {
+
+                        item.imageWork.classList.add(
+                            "hover-ready"
+                        );
+
+                    });
+
+                });
+
+            }
+
+
+
+            /* 图片不存在或加载失败 */
+
+            function handleError() {
+
+                item.hoverLoading = false;
+
+                item.hoverFailed = true;
+
+                item.hoverLoaded = false;
+
+                item.imageWork.classList.remove(
+                    "hover-ready"
+                );
+
+                image.removeEventListener(
+                    "load",
+                    handleLoad
+                );
+
+                image.removeAttribute("src");
+
+
+                console.warn(
+
+                    "Hover image not available:",
+
+                    image.dataset.src
+
+                );
+
+            }
+
+
+
+            image.addEventListener(
+                "load",
+                handleLoad,
+                { once: true }
+            );
+
+
+            image.addEventListener(
+                "error",
+                handleError,
+                { once: true }
+            );
+
+
+
+            /* 开始请求 JPG */
+
+            image.src = image.dataset.src;
+
+
+
+            /*
+             * 兼容图片已经被浏览器缓存的情况
+             */
+
+            if (
+
+                image.complete &&
+
+                image.naturalWidth > 0
+
+            ) {
+
+                handleLoad();
+
+            }
+
+        }
+
+
+
+
+        /* =========================================
+           ACTIVATE WORK
+           选中一组文字及图片
+           ========================================= */
+
+        function activateWork(id) {
+
+            clearTimeout(clearTimer);
+
+
+            if (activeId === id) return;
+
+
+            activeId = id;
+
+
+            document.body.classList.add(
+                "has-active"
+            );
+
+
+
+            elements.forEach((item, key) => {
+
+
+                const selected = key === id;
+
+
+
+                /* 左侧文字状态 */
+
+                item.listItem.classList.toggle(
+
+                    "is-active",
+
+                    selected
+
+                );
+
+
+
+                /* 右侧图片状态 */
+
+                item.imageWork.classList.toggle(
+
+                    "is-active",
+
+                    selected
+
+                );
+
+
+
+                /* Accessibility */
+
+                item.listButton.setAttribute(
+
+                    "aria-pressed",
+
+                    String(selected)
+
+                );
+
+                item.imageBox.setAttribute(
+
+                    "aria-pressed",
+
+                    String(selected)
+
+                );
+
+
+
+                /* 加载对应的带背景照片 */
+
+                if (selected) {
+
+                    loadHoverImage(item);
+
+                }
+
+            });
+
+        }
+
+
+
+
+        /* =========================================
+           SCHEDULE CLEAR
+
+           增加极短的事件缓冲，
+           避免鼠标移动时状态反复切换。
+           ========================================= */
+
+        function scheduleClear(id) {
+
+            clearTimeout(clearTimer);
+
+
+            clearTimer = setTimeout(() => {
+
+                if (activeId === id) {
+
+                    clearActive();
+
+                }
+
+            }, 40);
+
+        }
+
+
+
+
+        /* =========================================
+           CLEAR ACTIVE
+           恢复全部作品100%透明度
+           ========================================= */
+
+        function clearActive() {
+
+            clearTimeout(clearTimer);
+
+            activeId = null;
+
+            touchSelection = false;
+
+
+            document.body.classList.remove(
+                "has-active"
+            );
+
+
+
+            elements.forEach(item => {
+
+
+                item.listItem.classList.remove(
+                    "is-active"
+                );
+
+
+                item.imageWork.classList.remove(
+                    "is-active"
+                );
+
+
+                item.listButton.setAttribute(
+                    "aria-pressed",
+                    "false"
+                );
+
+
+                item.imageBox.setAttribute(
+                    "aria-pressed",
+                    "false"
+                );
+
+            });
+
+        }
+
+
+
+
+        /* =========================================
+           STAGE HEIGHT
+           自动计算图片长画布高度
+           ========================================= */
+
+        function updateStageHeight() {
+
+
+            /* 手机端 */
+
+            if (window.innerWidth <= 700) {
+
+                const mobileHeight =
+
+                    Math.ceil(works.length / 2) *
+                    55 + 20;
+
+
+                worksStage.style.height =
+                    `${mobileHeight}vw`;
+
+            }
+
+
+
+            /* 电脑端 */
+
+            else {
+
+                const maximumBottom = Math.max(
+
+                    ...works.map(work =>
+
+                        work.y + work.width * 4 / 3
+
+                    )
+
+                );
+
+
+                worksStage.style.height =
+                    `${maximumBottom + 18}vw`;
+
+            }
+
+        }
+
+
+
+        updateStageHeight();
+
+
+        window.addEventListener(
+            "resize",
+            updateStageHeight
+        );
+
+
+
+
+        /* =========================================
+           CLICK OUTSIDE
+           点击空白处恢复正常
+           ========================================= */
+
+        document.addEventListener(
+            "click",
+            event => {
+
+
+                if (
+
+                    !event.target.closest(
+                        ".work-image-box"
+                    ) &&
+
+                    !event.target.closest(
+                        ".work-list-button"
+                    )
+
+                ) {
+
+                    clearActive();
+
+                }
+
+            }
+        );
+
+
+
+
+        /* =========================================
+           ESCAPE KEY
+           ========================================= */
+
+        document.addEventListener(
+            "keydown",
+            event => {
+
+                if (event.key === "Escape") {
+
+                    clearActive();
+
+                }
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>
