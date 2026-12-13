@@ -1055,6 +1055,24 @@
                 x: 34,
                 y: 216,
                 width: 15
+            } ,
+
+            {
+                id: "16",
+                name: "WORK 16",
+                price: "",
+                x: 76,
+                y: 231,
+                width: 18
+            },
+
+            {
+                id: "17",
+                name: "WORK 17",
+                price: "",
+                x: 49,
+                y: 253,
+                width: 17
             }
 
         ];
@@ -1346,7 +1364,7 @@
                 index < 3 ? "eager" : "lazy";
 
             defaultImage.src =
-                `${assetFolder}product-${work.id}.${normalExt}`;
+                `${assetFolder}product-${work.id}-nobg.${normalExt}`;
 
 
             /* -------------------------------------
@@ -1363,7 +1381,7 @@
             hoverImage.decoding = "async";
 
             hoverImage.dataset.src =
-                `${assetFolder}product-${work.id}-hover.${hoverExt}`;
+                `${assetFolder}product-${work.id}.${hoverExt}`;
 
 
             imageBox.appendChild(defaultImage);
