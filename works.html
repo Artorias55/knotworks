@@ -1,11 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Works — Knot Works</title>
 
@@ -20,17 +21,11 @@
            ========================================= */
 
         @font-face {
-
             font-family: "Gill Sans";
-
             src: url("./knotworks/GillSans.ttc");
-
             font-weight: 400;
-
             font-style: normal;
-
             font-display: swap;
-
         }
 
 
@@ -41,72 +36,59 @@
         :root {
 
             --background: #f5f4ee;
-
             --text-color: #243638;
 
             --inactive-opacity: 0.3;
+
+            --inactive-text-opacity: 0.2;
 
             --transition-time: 0.5s;
 
         }
 
         * {
-
             box-sizing: border-box;
-
             margin: 0;
-
             padding: 0;
-
         }
 
         body {
-
             width: 100%;
-
             min-height: 100vh;
 
             background-color: var(--background);
-
             color: var(--text-color);
 
-            font-family: "Gill Sans", "Gill Sans MT",
-                         "Helvetica Neue", Arial, sans-serif;
+            font-family: "Gill Sans",
+                         "Gill Sans MT",
+                         "Helvetica Neue",
+                         Arial,
+                         sans-serif;
 
+            font-weight: 400;
             overflow-x: hidden;
-
         }
 
         img {
-
             display: block;
-
             max-width: 100%;
-
         }
 
         a {
-
             color: inherit;
-
             text-decoration: none;
-
         }
 
         button {
-
             font: inherit;
-
             color: inherit;
 
             border: none;
-
             background: none;
 
             cursor: pointer;
 
             -webkit-tap-highlight-color: transparent;
-
         }
 
 
@@ -115,76 +97,58 @@
            ========================================= */
 
         .loading-screen {
-
             position: fixed;
-
             inset: 0;
 
             width: 100%;
-
             height: 100%;
 
             background-color: var(--background);
 
             display: flex;
-
             justify-content: center;
-
             align-items: center;
 
             z-index: 9999;
 
             opacity: 1;
-
             visibility: visible;
 
             transition:
                 opacity 0.3s ease,
                 visibility 0.3s ease;
-
         }
 
         .loading-logo {
-
             width: clamp(85px, 11vw, 220px);
-
             height: auto;
+
+            object-fit: contain;
 
             animation:
                 logo-breathing 1.8s ease-in-out infinite;
-
         }
 
         @keyframes logo-breathing {
 
             0%, 100% {
-
                 opacity: 1;
-
             }
 
             50% {
-
                 opacity: 0.3;
-
             }
 
         }
 
         .loading-screen.loaded {
-
             opacity: 0;
-
             visibility: hidden;
-
             pointer-events: none;
-
         }
 
         body.is-loading {
-
             overflow: hidden;
-
         }
 
 
@@ -193,22 +157,21 @@
            ========================================= */
 
         .site-header {
-
             position: relative;
 
             width: 100%;
-
             height: 12.85vw;
 
             display: grid;
 
             grid-template-columns:
-                1fr 1fr 1fr;
+                minmax(0, 1fr)
+                minmax(0, 1fr)
+                minmax(0, 1fr);
 
             align-items: center;
 
             z-index: 20;
-
         }
 
 
@@ -217,84 +180,60 @@
            ========================================= */
 
         .navigation {
-
             display: flex;
-
             align-items: center;
 
             font-size: 15px;
-
             font-style: italic;
-
             font-weight: 400;
-
         }
 
         .nav-left {
-
             justify-content: flex-start;
-
             padding-left: 9.5vw;
-
             gap: 5vw;
-
         }
 
         .nav-right {
-
             justify-content: flex-end;
-
             padding-right: 18.5vw;
-
         }
 
         .navigation a {
-
             position: relative;
-
             display: inline-block;
 
             white-space: nowrap;
-
             padding-bottom: 3px;
 
             opacity: 1;
 
             transition:
                 opacity var(--transition-time) linear;
-
         }
 
         .navigation a::after {
-
             content: "";
 
             position: absolute;
-
             left: 0;
-
             bottom: 0;
 
             width: 100%;
-
             height: 1px;
 
             background-color: currentColor;
 
             transform: scaleX(0);
-
             transform-origin: left center;
 
             transition: transform 0.25s ease;
-
         }
 
         .navigation a:hover::after,
         .navigation a:focus-visible::after,
         .navigation a.current::after {
-
             transform: scaleX(1);
-
         }
 
 
@@ -303,30 +242,23 @@
            ========================================= */
 
         .header-logo {
-
             display: flex;
 
             justify-content: center;
-
             align-items: center;
 
             opacity: 1;
 
             transition:
                 opacity var(--transition-time) linear;
-
         }
 
         .header-logo img {
-
             width: 11vw;
-
             height: auto;
-
             max-height: 10vw;
 
             object-fit: contain;
-
         }
 
 
@@ -335,60 +267,55 @@
            ========================================= */
 
         .works-page {
-
             position: relative;
-
             width: 100%;
-
         }
 
 
         /* =========================================
            LEFT FIXED INDEX
+           左侧固定目录
            ========================================= */
 
         .works-index {
-
             position: fixed;
 
             top: 50%;
-
             left: 9.5vw;
 
             transform: translateY(-50%);
 
             width: 220px;
-
             max-height: 80vh;
 
             overflow-y: auto;
-
             scrollbar-width: none;
 
             z-index: 30;
 
             pointer-events: none;
 
+            opacity: 1;
+            visibility: visible;
+
+            transition:
+                opacity var(--transition-time) linear,
+                visibility var(--transition-time) linear;
         }
 
         .works-index::-webkit-scrollbar {
-
             display: none;
-
         }
 
         .works-list {
-
             list-style: none;
 
             display: flex;
-
             flex-direction: column;
 
             gap: 12px;
 
             pointer-events: none;
-
         }
 
 
@@ -397,18 +324,15 @@
            ========================================= */
 
         .work-list-item {
-
             opacity: 1;
 
             pointer-events: none;
 
             transition:
                 opacity var(--transition-time) linear;
-
         }
 
         .work-list-button {
-
             display: inline-flex;
 
             align-items: baseline;
@@ -418,33 +342,23 @@
             text-align: left;
 
             font-size: 15px;
-
             font-style: italic;
-
             font-weight: 600;
-
             line-height: 1.3;
 
             pointer-events: auto;
-
         }
 
         .work-number {
-
             flex-shrink: 0;
-
         }
 
         .work-name {
-
             display: inline;
-
         }
 
         .work-price {
-
             margin-left: 0.35em;
-
         }
 
 
@@ -453,13 +367,9 @@
            ========================================= */
 
         .works-stage {
-
             position: relative;
-
             width: 100%;
-
             min-height: 100vh;
-
         }
 
 
@@ -468,11 +378,9 @@
            ========================================= */
 
         .work-image {
-
             position: absolute;
 
             left: var(--x);
-
             top: var(--y);
 
             width: var(--width);
@@ -485,7 +393,6 @@
                 opacity var(--transition-time) linear;
 
             z-index: 1;
-
         }
 
 
@@ -494,7 +401,6 @@
            ========================================= */
 
         .work-image-box {
-
             position: relative;
 
             display: block;
@@ -504,23 +410,19 @@
             aspect-ratio: 3 / 4;
 
             isolation: isolate;
-
         }
 
         .work-image-box img {
-
             position: absolute;
 
             inset: 0;
 
             width: 100%;
-
             height: 100%;
 
             object-fit: contain;
 
             pointer-events: none;
-
         }
 
 
@@ -529,11 +431,8 @@
            ========================================= */
 
         .image-default {
-
             opacity: 1;
-
             z-index: 1;
-
         }
 
 
@@ -542,14 +441,11 @@
            ========================================= */
 
         .image-hover {
-
             opacity: 0;
-
             z-index: 2;
 
             transition:
                 opacity var(--transition-time) linear;
-
         }
 
 
@@ -558,47 +454,28 @@
            ========================================= */
 
         body.has-active .work-image {
-
             opacity: var(--inactive-opacity);
-
         }
 
         body.has-active .work-list-item {
-
-            opacity: 0.2;
-
+            opacity: var(--inactive-text-opacity);
         }
 
         body.has-active .work-image.is-active,
         body.has-active .work-list-item.is-active {
-
             opacity: 1;
-
         }
 
 
-        /*
-         * 只有图片真正完成解码并准备好显示，
-         * 才允许执行透明度动画。
-         */
+        /* 图片解码完成后才开始渐变 */
 
         .work-image.is-active.show-hover
         .image-hover {
-
             opacity: 1;
-
         }
 
-
-        /*
-         * PNG / WebP透明底图片始终保留在底层，
-         * 避免双重透明度变化引起闪烁。
-         */
-
         .work-image.is-active {
-
             z-index: 10;
-
         }
 
 
@@ -607,17 +484,12 @@
            ========================================= */
 
         body.has-active .header-logo,
-
         body.has-active .navigation a:not(.current) {
-
             opacity: var(--inactive-opacity);
-
         }
 
         .navigation a.current {
-
             opacity: 1;
-
         }
 
 
@@ -627,11 +499,81 @@
 
         button:focus-visible,
         a:focus-visible {
-
             outline: 1px solid currentColor;
-
             outline-offset: 5px;
+        }
 
+
+        /* =========================================
+           SHARED FOOTER
+           ========================================= */
+
+        .site-footer {
+            position: relative;
+
+            width: 100%;
+
+            padding: 10vw 8.7vw 20px;
+
+            font-size: 15px;
+            font-weight: 400;
+            font-style: normal;
+            line-height: 1.3;
+
+            background-color: var(--background);
+
+            z-index: 40;
+        }
+
+        .footer-content {
+            display: grid;
+
+            grid-template-columns:
+                30% 30% 40%;
+
+            align-items: start;
+        }
+
+        .footer-logo img {
+            width: 7.2vw;
+            height: auto;
+        }
+
+        .footer-contact,
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .footer-location {
+            margin-top: 20px;
+        }
+
+        .footer-bottom {
+            margin-top: 8vw;
+        }
+
+        .site-footer a:hover,
+        .site-footer a:focus-visible {
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+        }
+
+
+        /* =========================================
+           FOOTER VISIBLE
+           进入页脚时隐藏左侧目录
+           ========================================= */
+
+        body.footer-visible .works-index {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        body.footer-visible .work-list-button {
+            pointer-events: none;
         }
 
 
@@ -642,47 +584,35 @@
         @media (max-width: 700px) {
 
             .site-header {
-
                 height: 17vw;
-
                 min-height: 65px;
-
             }
 
             .header-logo img {
-
                 width: 13vw;
-
                 max-height: 13vw;
-
             }
 
             .navigation {
-
                 font-size: 11px;
-
             }
 
             .nav-left {
-
                 padding-left: 5vw;
-
                 gap: 4vw;
-
             }
 
             .nav-right {
-
                 padding-right: 8vw;
-
             }
 
-            .works-index {
 
+            /* 手机端作品目录 */
+
+            .works-index {
                 position: relative;
 
                 top: auto;
-
                 left: auto;
 
                 transform: none;
@@ -694,41 +624,67 @@
                 margin: 6vw auto 8vw;
 
                 overflow: visible;
-
             }
 
             .works-list {
-
                 display: grid;
 
                 grid-template-columns: 1fr 1fr;
 
                 column-gap: 4vw;
-
                 row-gap: 10px;
-
             }
 
             .work-list-button {
-
                 font-size: 13px;
-
             }
 
             .work-image {
-
                 left: var(--mobile-x);
-
                 top: var(--mobile-y);
 
                 width: var(--mobile-width);
-
             }
 
             .loading-logo {
-
                 width: 90px;
+            }
 
+
+            /* 手机端页脚 */
+
+            .site-footer {
+                padding: 60px 5vw 20px;
+                font-size: 11px;
+            }
+
+            .footer-content {
+                grid-template-columns:
+                    23% 39% 38%;
+            }
+
+            .footer-logo img {
+                width: 12vw;
+            }
+
+            .footer-location {
+                margin-top: 15px;
+            }
+
+            .footer-bottom {
+                margin-top: 50px;
+            }
+
+
+            /* 手机端目录不需要隐藏 */
+
+            body.footer-visible .works-index {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            body.footer-visible .work-list-button {
+                pointer-events: auto;
             }
 
         }
@@ -746,14 +702,12 @@
          ========================================= -->
 
     <div class="loading-screen"
-         id="loadingScreen">
+         id="loadingScreen"
+         aria-hidden="true">
 
         <img class="loading-logo"
-
              src="./knotworks/logo.PNG"
-
-             alt="Knot Works"
-
+             alt=""
              fetchpriority="high">
 
     </div>
@@ -763,15 +717,11 @@
         <style>
 
             .loading-screen {
-
                 display: none;
-
             }
 
             body.is-loading {
-
                 overflow: auto;
-
             }
 
         </style>
@@ -796,9 +746,7 @@
             </a>
 
             <a href="./posts.html">
-
                 posts
-
             </a>
 
         </nav>
@@ -815,10 +763,8 @@
 
         <nav class="navigation nav-right">
 
-            <a href="./about.html">
-
+            <a href="./aboutus.html">
                 about us
-
             </a>
 
         </nav>
@@ -841,6 +787,7 @@
 
         </aside>
 
+
         <section class="works-stage"
                  id="worksStage"
                  aria-label="Works collection">
@@ -850,18 +797,87 @@
     </main>
 
 
+    <!-- =========================================
+         FOOTER
+         ========================================= -->
+
+    <footer class="site-footer">
+
+        <div class="footer-content">
+
+
+            <!-- LOGO -->
+
+            <a class="footer-logo"
+               href="./index.html">
+
+                <img src="./knotworks/logo.PNG"
+                     alt="Knot Works">
+
+            </a>
+
+
+            <!-- CONTACT -->
+
+            <div class="footer-contact">
+
+                <a href="mailto:info@knotworks.eu">
+                    info@knotworks.eu
+                </a>
+
+                <a href="https://www.instagram.com/byknotworks/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    @byknotworks
+
+                </a>
+
+                <div class="footer-location">
+                    the Hague,<br>
+                    Netherlands
+                </div>
+
+            </div>
+
+
+            <!-- SERVICE LINKS -->
+
+            <nav class="footer-links">
+
+                <a href="./shipping.html">
+                    ordering &amp; shipping
+                </a>
+
+                <a href="./care.html">
+                    care instruction
+                </a>
+
+                <a href="./warranty.html">
+                    warranty
+                </a>
+
+            </nav>
+
+        </div>
+
+
+        <div class="footer-bottom">
+            @knotworks.eu
+        </div>
+
+    </footer>
+
+
     <script>
 
         /* =========================================
            IMAGE FORMAT
-
-           所有作品图片使用WebP。
            ========================================= */
 
         const assetFolder = "./knotworks/";
 
         const normalExt = "webp";
-
         const hoverExt = "webp";
 
 
@@ -869,11 +885,7 @@
            LOADING SETTINGS
            ========================================= */
 
-        const minimumLoadingTime = 0;
-
         const maximumLoadingTime = 8000;
-
-        const loadingStart = performance.now();
 
         const loadingScreen =
             document.getElementById("loadingScreen");
@@ -883,6 +895,14 @@
 
         /* =========================================
            WORKS DATA
+
+           id    = 图片编号
+           name  = 作品名称
+           price = 价格
+           x     = 水平坐标
+           y     = 垂直坐标
+           width = 图片宽度
+
            ========================================= */
 
         const works = [
@@ -1063,7 +1083,7 @@
 
         /* =========================================
            WAIT FOR IMAGE
-           等待下载和解码
+           下载并解码图片
            ========================================= */
 
         async function waitForImage(image) {
@@ -1072,17 +1092,60 @@
 
                 await new Promise((resolve, reject) => {
 
+                    function cleanup() {
+
+                        image.removeEventListener(
+                            "load",
+                            onLoad
+                        );
+
+                        image.removeEventListener(
+                            "error",
+                            onError
+                        );
+
+                    }
+
+                    function onLoad() {
+
+                        cleanup();
+                        resolve();
+
+                    }
+
+                    function onError() {
+
+                        cleanup();
+
+                        reject(
+                            new Error("Image loading failed")
+                        );
+
+                    }
+
                     image.addEventListener(
                         "load",
-                        resolve,
-                        { once: true }
+                        onLoad
                     );
 
                     image.addEventListener(
                         "error",
-                        reject,
-                        { once: true }
+                        onError
                     );
+
+                    if (image.complete) {
+
+                        if (image.naturalWidth) {
+
+                            onLoad();
+
+                        } else {
+
+                            onError();
+
+                        }
+
+                    }
 
                 });
 
@@ -1104,7 +1167,7 @@
 
 
         /* =========================================
-           WAIT FOR TWO FRAMES
+           WAIT FOR PAINT
            ========================================= */
 
         function waitForPaint() {
@@ -1145,7 +1208,6 @@
                 document.createElement("button");
 
             listButton.className = "work-list-button";
-
             listButton.type = "button";
 
             listButton.setAttribute(
@@ -1185,7 +1247,6 @@
 
 
             listButton.appendChild(number);
-
             listButton.appendChild(name);
 
             listItem.appendChild(listButton);
@@ -1229,7 +1290,6 @@
             const mobileY =
                 Math.floor(index / 2) * 55 +
                 (index % 2 === 0 ? 0 : 13);
-
 
             imageWork.style.setProperty(
                 "--mobile-x",
@@ -1307,7 +1367,6 @@
 
 
             imageBox.appendChild(defaultImage);
-
             imageBox.appendChild(hoverImage);
 
             imageWork.appendChild(imageBox);
@@ -1322,15 +1381,10 @@
             elements.set(work.id, {
 
                 listItem,
-
                 listButton,
-
                 imageWork,
-
                 imageBox,
-
                 defaultImage,
-
                 hoverImage,
 
                 hoverReady: false,
@@ -1349,11 +1403,16 @@
             [listButton, imageBox].forEach(element => {
 
 
+                /* 鼠标进入 */
+
                 element.addEventListener(
                     "pointerenter",
                     event => {
 
-                        if (event.pointerType === "mouse") {
+                        if (
+                            event.pointerType === "mouse" &&
+                            loadingFinished
+                        ) {
 
                             clearTimeout(clearTimer);
 
@@ -1366,6 +1425,8 @@
                     }
                 );
 
+
+                /* 鼠标离开 */
 
                 element.addEventListener(
                     "pointerleave",
@@ -1381,11 +1442,15 @@
                 );
 
 
+                /* 键盘进入 */
+
                 element.addEventListener(
                     "focus",
                     () => {
 
-                        if (element.matches(":focus-visible")) {
+                        if (
+                            element.matches(":focus-visible")
+                        ) {
 
                             activateWork(work.id);
 
@@ -1394,6 +1459,8 @@
                     }
                 );
 
+
+                /* 键盘离开 */
 
                 element.addEventListener(
                     "blur",
@@ -1409,6 +1476,8 @@
                 );
 
 
+                /* 点击事件 */
+
                 element.addEventListener(
                     "click",
                     () => {
@@ -1419,6 +1488,8 @@
                             "(hover: hover) and (pointer: fine)"
                         ).matches;
 
+
+                        /* 手机和平板点击切换 */
 
                         if (!hasMouse) {
 
@@ -1441,12 +1512,11 @@
                         }
 
 
+                        /* 点击目录定位作品 */
+
                         if (
-
                             element === listButton &&
-
                             activeId === work.id
-
                         ) {
 
                             imageWork.scrollIntoView({
@@ -1469,8 +1539,6 @@
 
         /* =========================================
            LOAD HOVER IMAGE
-
-           下载 → 解码 → 等待渲染
            ========================================= */
 
         function prepareHover(item) {
@@ -1560,6 +1628,7 @@
 
                 const selected = key === id;
 
+
                 item.listItem.classList.toggle(
                     "is-active",
                     selected
@@ -1570,6 +1639,7 @@
                     selected
                 );
 
+
                 if (!selected) {
 
                     item.imageWork.classList.remove(
@@ -1577,6 +1647,7 @@
                     );
 
                 }
+
 
                 item.listButton.setAttribute(
                     "aria-pressed",
@@ -1596,27 +1667,18 @@
             if (!item) return;
 
 
-            /*
-             * 已提前加载的图片可以直接渐变。
-             * 未加载的图片必须等待解码完成。
-             */
+            /* 等待 Hover 图片准备完成 */
 
             const ready = await prepareHover(item);
 
             if (!ready) return;
 
 
-            /*
-             * 防止鼠标已经离开后，
-             * 延迟完成的图片突然显示。
-             */
+            /* 防止已经失效的悬浮事件 */
 
             if (
-
                 activeId !== id ||
-
                 interactionVersion !== version
-
             ) {
 
                 return;
@@ -1624,10 +1686,7 @@
             }
 
 
-            /*
-             * 悬浮图片重新确认解码，
-             * 避免浏览器回收解码缓存后出现跳变。
-             */
+            /* 再次确认图片已解码 */
 
             try {
 
@@ -1644,11 +1703,8 @@
 
 
             if (
-
                 activeId !== id ||
-
                 interactionVersion !== version
-
             ) {
 
                 return;
@@ -1656,10 +1712,7 @@
             }
 
 
-            /*
-             * 强制确认当前透明度状态，
-             * 然后才开始CSS渐变。
-             */
+            /* 确认当前透明度后启动渐变 */
 
             getComputedStyle(
                 item.hoverImage
@@ -1674,12 +1727,13 @@
 
 
         /* =========================================
-           CLEAR ACTIVE
+           SCHEDULE CLEAR
            ========================================= */
 
         function scheduleClear(id) {
 
             clearTimeout(clearTimer);
+
 
             clearTimer = setTimeout(() => {
 
@@ -1693,6 +1747,10 @@
 
         }
 
+
+        /* =========================================
+           CLEAR ACTIVE
+           ========================================= */
 
         function clearActive() {
 
@@ -1771,7 +1829,9 @@
 
         }
 
+
         updateStageHeight();
+
 
         window.addEventListener(
             "resize",
@@ -1781,8 +1841,6 @@
 
         /* =========================================
            BACKGROUND PRELOADING
-
-           一次最多提前加载两张Hover图片。
            ========================================= */
 
         const preloadQueue = [];
@@ -1802,21 +1860,18 @@
 
             if (!item) return;
 
+
             if (
-
                 item.hoverReady ||
-
                 item.hoverFailed ||
-
                 item.hoverPromise ||
-
                 queuedIds.has(id)
-
             ) {
 
                 return;
 
             }
+
 
             queuedIds.add(id);
 
@@ -1833,11 +1888,8 @@
 
 
             while (
-
                 runningPreloads < maxConcurrentPreloads &&
-
                 preloadQueue.length > 0
-
             ) {
 
                 const id = preloadQueue.shift();
@@ -1866,11 +1918,11 @@
 
         /* =========================================
            INTERSECTION OBSERVER
-
-           提前加载视口附近的Hover图片。
            ========================================= */
 
         function startBackgroundPreloading() {
+
+            if (preloadingEnabled) return;
 
             preloadingEnabled = true;
 
@@ -1888,6 +1940,10 @@
 
                                     queueHover(
                                         entry.target.dataset.id
+                                    );
+
+                                    observer.unobserve(
+                                        entry.target
                                     );
 
                                 }
@@ -1942,49 +1998,25 @@
             loadingFinished = true;
 
 
-            const elapsed =
-                performance.now() - loadingStart;
+            loadingScreen.classList.add("loaded");
 
-
-            const remainingTime = Math.max(
-
-                0,
-
-                minimumLoadingTime - elapsed
-
-            );
+            document.body.classList.remove("is-loading");
 
 
             setTimeout(() => {
 
-                loadingScreen.classList.add(
-                    "loaded"
-                );
+                loadingScreen.remove();
 
-                document.body.classList.remove(
-                    "is-loading"
-                );
+            }, 300);
 
 
-                setTimeout(() => {
-
-                    loadingScreen.remove();
-
-                }, 650);
-
-
-                startBackgroundPreloading();
-
-            }, remainingTime);
+            startBackgroundPreloading();
 
         }
 
 
         /* =========================================
            INITIAL PAGE PREPARATION
-
-           只等待首屏附近的透明底图片，
-           不等待整张长页面的全部素材。
            ========================================= */
 
         async function preparePage() {
@@ -2007,9 +2039,7 @@
             });
 
 
-            /*
-             * 提高首屏图片下载优先级。
-             */
+            /* 优先下载首屏图片 */
 
             visibleItems.forEach(item => {
 
@@ -2020,10 +2050,7 @@
             });
 
 
-            /*
-             * 逐张等待解码，
-             * 避免移动端同时解码大量图片。
-             */
+            /* 逐张等待解码 */
 
             for (const item of visibleItems) {
 
@@ -2036,14 +2063,19 @@
                 } catch (error) {
 
                     console.warn(
+
                         "Default image unavailable:",
+
                         item.defaultImage.src
+
                     );
 
                 }
 
             }
 
+
+            /* 等待字体 */
 
             if (document.fonts) {
 
@@ -2055,7 +2087,70 @@
             await waitForPaint();
 
 
+            /* 没有最短等待时间 */
+
             finishLoading();
+
+        }
+
+
+        /* =========================================
+           FOOTER OBSERVER
+           滚动至页脚时隐藏左侧目录
+           ========================================= */
+
+        const siteFooter =
+            document.querySelector(".site-footer");
+
+
+        if (
+            siteFooter &&
+            "IntersectionObserver" in window
+        ) {
+
+            const footerObserver =
+                new IntersectionObserver(
+
+                    entries => {
+
+                        entries.forEach(entry => {
+
+                            const isDesktop =
+                                window.innerWidth > 700;
+
+                            const footerVisible =
+                                entry.isIntersecting;
+
+                            document.body.classList.toggle(
+
+                                "footer-visible",
+
+                                footerVisible
+
+                            );
+
+
+                            if (
+                                footerVisible &&
+                                isDesktop
+                            ) {
+
+                                clearActive();
+
+                            }
+
+                        });
+
+                    },
+
+                    {
+                        threshold: 0
+                    }
+
+                );
+
+
+            footerObserver.observe(siteFooter);
 
         }
 

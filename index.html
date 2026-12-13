@@ -1,15 +1,17 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Knot Works</title>
 
-    <link rel="preload" href="./knotworks/logo.PNG" as="image">
+    <link rel="preload"
+          href="./knotworks/logo.PNG"
+          as="image">
 
     <style>
 
@@ -30,44 +32,33 @@
            GLOBAL SETTINGS
            ========================================= */
 
+        :root {
+            --background: #f5f4ee;
+            --text-color: #243638;
+            --page-margin: 1.35vw;
+            --image-gap: 1vw;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
 
-        :root {
-
-            /* 网页背景颜色 */
-
-            --background: #f5f4ee;
-
-            /* 文字颜色 */
-
-            --text-color: #243638;
-
-            /* 页面左右边距 */
-
-            --page-margin: 1.35vw;
-
-            /* 图片之间的垂直间距 */
-
-            --image-gap: 1vw;
-        }
-
         body {
-
             width: 100%;
             min-height: 100vh;
 
             background-color: var(--background);
             color: var(--text-color);
 
-            font-family: "Gill Sans", "Gill Sans MT",
-                         "Helvetica Neue", Arial, sans-serif;
+            font-family: "Gill Sans",
+                         "Gill Sans MT",
+                         "Helvetica Neue",
+                         Arial,
+                         sans-serif;
 
             font-weight: 400;
-
             overflow-x: hidden;
         }
 
@@ -84,11 +75,9 @@
 
         /* =========================================
            LOADING SCREEN
-           加载页面
            ========================================= */
 
         .loading-screen {
-
             position: fixed;
             inset: 0;
 
@@ -107,26 +96,18 @@
             visibility: visible;
 
             transition:
-                opacity 0.6s ease,
-                visibility 0.6s ease;
+                opacity 0.3s ease,
+                visibility 0.3s ease;
         }
 
-
-        /* 加载页面中央的 Logo */
-
         .loading-logo {
-
             width: clamp(85px, 11vw, 220px);
             height: auto;
-
             object-fit: contain;
 
             animation:
                 logo-breathing 1.8s ease-in-out infinite;
         }
-
-
-        /* Logo 呼吸动画 */
 
         @keyframes logo-breathing {
 
@@ -137,24 +118,16 @@
             50% {
                 opacity: 0.3;
             }
+
         }
 
-
-        /* 加载结束后淡出 */
-
         .loading-screen.loaded {
-
             opacity: 0;
             visibility: hidden;
-
             pointer-events: none;
         }
 
-
-        /* 加载期间禁止滚动 */
-
         body.is-loading {
-
             overflow: hidden;
         }
 
@@ -164,7 +137,6 @@
            ========================================= */
 
         .site-header {
-
             position: relative;
 
             width: 100%;
@@ -173,7 +145,9 @@
             display: grid;
 
             grid-template-columns:
-                1fr 1fr 1fr;
+                minmax(0, 1fr)
+                minmax(0, 1fr)
+                minmax(0, 1fr);
 
             align-items: center;
         }
@@ -184,63 +158,37 @@
            ========================================= */
 
         .navigation {
-
             display: flex;
             align-items: center;
 
-            font-size: clamp(11px, 1.55vw, 32px);
-
+            font-size: 15px;
             font-style: italic;
             font-weight: 400;
         }
 
-
-        /* 左侧菜单 */
-
         .nav-left {
-
             justify-content: flex-start;
-
             padding-left: 9.5vw;
-
             gap: 5vw;
         }
 
-
-        /* 右侧菜单 */
-
         .nav-right {
-
             justify-content: flex-end;
-
-            padding-right: 10vw;
-
-            gap: 3vw;
+            padding-right: 18.5vw;
         }
 
-
-        /* 菜单文字 */
-
         .navigation a {
-
             position: relative;
-
             display: inline-block;
 
             white-space: nowrap;
-
             padding-bottom: 3px;
         }
 
-
-        /* 下划线悬浮动画 */
-
         .navigation a::after {
-
             content: "";
 
             position: absolute;
-
             left: 0;
             bottom: 0;
 
@@ -250,16 +198,14 @@
             background-color: currentColor;
 
             transform: scaleX(0);
-
             transform-origin: left center;
 
-            transition:
-                transform 0.25s ease;
+            transition: transform 0.25s ease;
         }
 
         .navigation a:hover::after,
-        .navigation a:focus-visible::after {
-
+        .navigation a:focus-visible::after,
+        .navigation a.current::after {
             transform: scaleX(1);
         }
 
@@ -269,19 +215,14 @@
            ========================================= */
 
         .header-logo {
-
             display: flex;
-
             justify-content: center;
             align-items: center;
         }
 
         .header-logo img {
-
             width: 11vw;
-
             height: auto;
-
             max-height: 10vw;
 
             object-fit: contain;
@@ -293,27 +234,20 @@
            ========================================= */
 
         .main-content {
-
             width: 100%;
 
             padding-left: var(--page-margin);
             padding-right: var(--page-margin);
         }
 
-
-        /* 所有大图共同属性 */
-
         .image-block {
-
             display: block;
-
             height: auto;
 
             margin-bottom: var(--image-gap);
         }
 
         .image-block img {
-
             width: 100%;
             height: auto;
 
@@ -321,27 +255,18 @@
         }
 
 
-        /* =========================================
-           IMAGE 01
-           所有作品集合图
-           ========================================= */
+        /* IMAGE 01 — 全部作品集合图 */
 
         .image-01 {
-
             width: 100%;
-
             margin-left: 0;
             margin-right: 0;
         }
 
 
-        /* =========================================
-           IMAGE 02
-           草地图片，左对齐
-           ========================================= */
+        /* IMAGE 02 — 草地，左对齐 */
 
         .image-02 {
-
             width: 74.7%;
 
             margin-left: 0;
@@ -351,13 +276,9 @@
         }
 
 
-        /* =========================================
-           IMAGE 03
-           胶片图片，右对齐
-           ========================================= */
+        /* IMAGE 03 — 胶片，右对齐 */
 
         .image-03 {
-
             width: 78%;
 
             margin-left: auto;
@@ -365,13 +286,9 @@
         }
 
 
-        /* =========================================
-           IMAGE 04
-           衣服细节图，通栏
-           ========================================= */
+        /* IMAGE 04 — 服装细节，通栏 */
 
         .image-04 {
-
             width: 100%;
 
             margin-left: 0;
@@ -383,25 +300,17 @@
 
         /* =========================================
            ABOUT US SECTION
-           左侧文字，右侧图片
            ========================================= */
 
         .about-section {
-
             display: grid;
-
             grid-template-columns: 40% 60%;
 
             width: 100%;
-
             align-items: start;
         }
 
-
-        /* About us 文字 */
-
         .about-title {
-
             display: flex;
 
             justify-content: flex-end;
@@ -410,140 +319,81 @@
             padding-right: 2.8vw;
 
             font-size: clamp(18px, 3.2vw, 64px);
-
             font-style: italic;
             font-weight: 400;
-
             line-height: 1.2;
         }
 
-
-        /* About us 悬浮效果 */
-
         .about-title a:hover,
         .about-title a:focus-visible {
-
             text-decoration: underline;
-
             text-decoration-thickness: 1px;
-
             text-underline-offset: 4px;
         }
 
-
-        /* About us 图片 */
-
         .about-image {
-
             width: 100%;
-
             padding-left: 1vw;
         }
 
         .about-image img {
-
             width: 100%;
             height: auto;
-
             object-fit: contain;
         }
 
 
         /* =========================================
-           FOOTER
+           SHARED FOOTER
+           与 About us 页面完全统一
            ========================================= */
 
         .site-footer {
-
             width: 100%;
 
-            padding-top: 10vw;
+            padding: 10vw 8.7vw 20px;
 
-            padding-left: var(--page-margin);
-            padding-right: var(--page-margin);
-
-            padding-bottom: 2.5vw;
-
-            font-size: clamp(11px, 1.7vw, 34px);
-
+            font-size: 15px;
             font-weight: 400;
-
+            font-style: normal;
             line-height: 1.3;
+
+            background-color: var(--background);
         }
 
         .footer-content {
-
             display: grid;
 
             grid-template-columns:
-                24%
-                26.7%
-                49.3%;
+                30% 30% 40%;
 
             align-items: start;
         }
 
-
-        /* =========================================
-           FOOTER LOGO
-           ========================================= */
-
         .footer-logo img {
-
-            width: 7.8vw;
-
+            width: 7.2vw;
             height: auto;
         }
 
-
-        /* =========================================
-           FOOTER ADDRESS
-           ========================================= */
-
-        .footer-address {
-
-            font-style: normal;
-        }
-
-
-        /* =========================================
-           FOOTER LINKS
-           ========================================= */
-
+        .footer-contact,
         .footer-links {
-
             display: flex;
-
             flex-direction: column;
-
             align-items: flex-start;
         }
 
-        .footer-links a:hover,
-        .footer-links a:focus-visible {
-
-            text-decoration: underline;
-
-            text-decoration-thickness: 1px;
-
-            text-underline-offset: 3px;
+        .footer-location {
+            margin-top: 20px;
         }
-
-
-        /* =========================================
-           FOOTER BOTTOM
-           ========================================= */
 
         .footer-bottom {
-
-            margin-top: 9vw;
+            margin-top: 8vw;
         }
 
-        .footer-bottom a:hover,
-        .footer-bottom a:focus-visible {
-
+        .site-footer a:hover,
+        .site-footer a:focus-visible {
             text-decoration: underline;
-
+            text-decoration-thickness: 1px;
             text-underline-offset: 3px;
         }
 
@@ -552,60 +402,61 @@
            MOBILE
            ========================================= */
 
-        @media (max-width: 600px) {
+        @media (max-width: 700px) {
 
             .site-header {
-
                 height: 17vw;
-
                 min-height: 65px;
             }
 
             .header-logo img {
-
                 width: 13vw;
-
                 max-height: 13vw;
             }
 
             .navigation {
-
                 font-size: 11px;
             }
 
             .nav-left {
-
                 padding-left: 5vw;
-
                 gap: 4vw;
             }
 
             .nav-right {
-
-                padding-right: 5vw;
-
-                gap: 3vw;
+                padding-right: 8vw;
             }
 
             .about-title {
-
                 font-size: 18px;
             }
 
-            .site-footer {
+            .loading-logo {
+                width: 90px;
+            }
 
-                font-size: 10px;
+            .site-footer {
+                padding: 60px 5vw 20px;
+                font-size: 11px;
+            }
+
+            .footer-content {
+                grid-template-columns:
+                    23% 39% 38%;
             }
 
             .footer-logo img {
-
-                width: 10vw;
+                width: 12vw;
             }
 
-            .loading-logo {
-
-                width: 90px;
+            .footer-location {
+                margin-top: 15px;
             }
+
+            .footer-bottom {
+                margin-top: 50px;
+            }
+
         }
 
 
@@ -616,15 +467,14 @@
         @media (prefers-reduced-motion: reduce) {
 
             .loading-logo {
-
                 animation: none;
             }
 
             .loading-screen,
             .navigation a::after {
-
                 transition: none;
             }
+
         }
 
     </style>
@@ -639,23 +489,16 @@
          LOADING SCREEN
          ========================================= -->
 
-    <div
-        class="loading-screen"
-        id="loadingScreen"
-        aria-hidden="true"
-    >
+    <div class="loading-screen"
+         id="loadingScreen"
+         aria-hidden="true">
 
-        <img
-            class="loading-logo"
-            src="./knotworks/logo.PNG"
-            alt=""
-            fetchpriority="high"
-        >
+        <img class="loading-logo"
+             src="./knotworks/logo.PNG"
+             alt=""
+             fetchpriority="high">
 
     </div>
-
-
-    <!-- 禁用 JavaScript 时正常显示网页 -->
 
     <noscript>
 
@@ -674,15 +517,11 @@
     </noscript>
 
 
-
     <!-- =========================================
          HEADER
          ========================================= -->
 
     <header class="site-header">
-
-
-        <!-- 左侧菜单 -->
 
         <nav class="navigation nav-left">
 
@@ -697,38 +536,24 @@
         </nav>
 
 
-        <!-- 中间 Logo -->
+        <a class="header-logo"
+           href="./index.html">
 
-        <a
-            class="header-logo"
-            href="./index.html"
-        >
-
-            <img
-                src="./knotworks/logo.PNG"
-                alt="Knot Works"
-            >
+            <img src="./knotworks/logo.PNG"
+                 alt="Knot Works">
 
         </a>
 
 
-        <!-- 右侧菜单 -->
-
         <nav class="navigation nav-right">
 
-            <a href="./about.html">
+            <a href="./aboutus.html">
                 about us
-            </a>
-
-            <a href="./contacts.html">
-                contacts
             </a>
 
         </nav>
 
-
     </header>
-
 
 
     <!-- =========================================
@@ -738,107 +563,78 @@
     <main class="main-content">
 
 
-        <!-- IMAGE 01
-             所有作品集合图
-             通栏 -->
-
+        <!-- IMAGE 01 -->
 
         <div class="image-block image-01">
 
-            <img
-                src="./knotworks/home-01.jpg"
-                alt="Knot Works collection"
-                loading="eager"
-                fetchpriority="high"
-            >
+            <img src="./knotworks/home-01.jpg"
+                 alt="Knot Works collection"
+                 loading="eager"
+                 fetchpriority="high">
 
         </div>
 
 
-
-        <!-- IMAGE 02
-             草地
-             左对齐 -->
-
+        <!-- IMAGE 02 -->
 
         <div class="image-block image-02">
 
-            <img
-                src="./knotworks/home-02.jpg"
-                alt="Landscape"
-                loading="eager"
-            >
+            <img src="./knotworks/home-02.jpg"
+                 alt="Landscape"
+                 loading="lazy"
+                 decoding="async">
 
         </div>
 
 
-
-        <!-- IMAGE 03
-             制作过程
-             右对齐 -->
-
+        <!-- IMAGE 03 -->
 
         <div class="image-block image-03">
 
-            <img
-                src="./knotworks/home-03.jpg"
-                alt="Making process"
-                loading="eager"
-            >
+            <img src="./knotworks/home-03.jpg"
+                 alt="Making process"
+                 loading="lazy"
+                 decoding="async">
 
         </div>
 
 
-
-        <!-- IMAGE 04
-             服装细节
-             通栏 -->
-
+        <!-- IMAGE 04 -->
 
         <div class="image-block image-04">
 
-            <img
-                src="./knotworks/home-04.jpg"
-                alt="Textile and garment details"
-                loading="eager"
-            >
+            <img src="./knotworks/home-04.jpg"
+                 alt="Textile and garment details"
+                 loading="lazy"
+                 decoding="async">
 
         </div>
 
 
-
-        <!-- IMAGE 05
-             ABOUT US -->
-
+        <!-- IMAGE 05 -->
 
         <section class="about-section">
 
-
             <h2 class="about-title">
 
-                <a href="./about.html">
+                <a href="./aboutus.html">
                     about us
                 </a>
 
             </h2>
 
-
             <div class="about-image">
 
-                <img
-                    src="./knotworks/home-05.jpg"
-                    alt="About Knot Works"
-                    loading="eager"
-                >
+                <img src="./knotworks/home-05.jpg"
+                     alt="About Knot Works"
+                     loading="lazy"
+                     decoding="async">
 
             </div>
 
-
         </section>
 
-
     </main>
-
 
 
     <!-- =========================================
@@ -847,38 +643,40 @@
 
     <footer class="site-footer">
 
-
         <div class="footer-content">
 
 
             <!-- FOOTER LOGO -->
 
-            <a
-                class="footer-logo"
-                href="./index.html"
-            >
+            <a class="footer-logo"
+               href="./index.html">
 
-                <img
-                    src="./knotworks/logo.PNG"
-                    alt="Knot Works"
-                >
+                <img src="./knotworks/logo.PNG"
+                     alt="Knot Works">
 
             </a>
 
 
+            <!-- CONTACT -->
 
-            <!-- ADDRESS -->
+            <div class="footer-contact">
 
-            <address class="footer-address">
+                <a href="mailto:info@knotworks.eu">
+                    info@knotworks.eu
+                </a>
 
-                Koning Marialaan<br>
-                15<br>
-                The Hague<br>
-                2595GA<br>
-                Netherlands
+                <a href="https://www.instagram.com/byknotworks/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    @byknotworks
+                </a>
 
-            </address>
+                <div class="footer-location">
+                    the Hague,<br>
+                    Netherlands
+                </div>
 
+            </div>
 
 
             <!-- FOOTER LINKS -->
@@ -886,102 +684,124 @@
             <nav class="footer-links">
 
                 <a href="./shipping.html">
-                    Shipping &amp; Returns
+                    ordering &amp; shipping
                 </a>
 
-                <a href="./privacy.html">
-                    Privacy Policy
+                <a href="./care.html">
+                    care instruction
                 </a>
 
-                <a href="./terms.html">
-                    Terms of Service
-                </a>
-
-                <a href="./contacts.html">
-                    Contact
+                <a href="./warranty.html">
+                    warranty
                 </a>
 
             </nav>
 
-
         </div>
 
-
-
-        <!-- FOOTER BOTTOM -->
 
         <div class="footer-bottom">
-
-            <a
-                href="https://www.instagram.com/knotworks.eu/"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                @knotworks.eu
-            </a>
-
+            @knotworks.eu
         </div>
-
 
     </footer>
 
 
-
     <!-- =========================================
-         PAGE LOADING SCRIPT
+         LOADING SCRIPT
          ========================================= -->
 
-   <script>
+    <script>
 
-    const loadingScreen =
-        document.getElementById("loadingScreen");
+        const loadingScreen =
+            document.getElementById("loadingScreen");
 
-    let loadingFinished = false;
+        let loadingFinished = false;
 
-    function finishLoading() {
 
-        if (loadingFinished) return;
+        function finishLoading() {
 
-        loadingFinished = true;
+            if (loadingFinished) return;
 
-        loadingScreen.classList.add("loaded");
+            loadingFinished = true;
 
-        document.body.classList.remove("is-loading");
+            loadingScreen.classList.add("loaded");
 
-        setTimeout(() => {
+            document.body.classList.remove("is-loading");
 
-            loadingScreen.remove();
+            setTimeout(() => {
 
-        }, 600);
+                loadingScreen.remove();
 
-    }
+            }, 300);
 
-    /* 只等待首屏图片，不强制解码全部图片 */
+        }
 
-    const firstImage = document.querySelector(".image-01 img");
 
-    if (!firstImage || firstImage.complete) {
+        /* 只等待首张主要图片 */
 
-        setTimeout(finishLoading, 800);
+        const firstImage =
+            document.querySelector(".image-01 img");
 
-    } else {
 
-        firstImage.addEventListener(
-            "load", finishLoading, { once: true }
-        );
+        async function preparePage() {
 
-        firstImage.addEventListener(
-            "error", finishLoading, { once: true }
-        );
+            try {
 
-    }
+                if (firstImage) {
 
-    /* 超时保护 */
+                    if (!firstImage.complete) {
 
-    setTimeout(finishLoading, 8000);
+                        await new Promise(resolve => {
 
-</script>
+                            firstImage.addEventListener(
+                                "load",
+                                resolve,
+                                { once: true }
+                            );
 
+                            firstImage.addEventListener(
+                                "error",
+                                resolve,
+                                { once: true }
+                            );
+
+                        });
+
+                    }
+
+                    if (
+                        firstImage.naturalWidth &&
+                        typeof firstImage.decode === "function"
+                    ) {
+
+                        await firstImage.decode();
+
+                    }
+
+                }
+
+            } catch (error) {
+
+                console.warn("Image loading:", error);
+
+            }
+
+            finishLoading();
+
+        }
+
+
+        /* 没有最短等待时间 */
+
+        preparePage();
+
+
+        /* 最长等待时间保护 */
+
+        setTimeout(finishLoading, 8000);
+
+    </script>
 
 </body>
 
