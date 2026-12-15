@@ -36,10 +36,12 @@
         :root {
             --background: #f5f4ee;
             --text-color: #243638;
+
             --page-margin: 1.35vw;
             --image-gap: 1vw;
 
             --mobile-header-height: max(65px, 17vw);
+            --mobile-image-gap: 3vw;
         }
 
         * {
@@ -263,7 +265,12 @@
         }
 
 
-        /* IMAGE 01 — COLLECTION */
+        /* =========================================
+           DESKTOP IMAGE LAYOUT
+           电脑端保持原来的错落排版
+           ========================================= */
+
+        /* IMAGE 01 */
 
         .image-01 {
             width: 100%;
@@ -407,11 +414,13 @@
 
         /* =========================================
            MOBILE
+           以下设置仅影响手机端
            ========================================= */
 
         @media (max-width: 700px) {
 
-            /* 固定顶部导航栏 */
+
+            /* FIXED HEADER */
 
             .site-header {
                 position: fixed;
@@ -460,26 +469,84 @@
             }
 
 
-            /* MOBILE COLLECTION IMAGE */
+            /* =====================================
+               MOBILE IMAGE LAYOUT
+               所有图片统一通栏
+               ===================================== */
 
-            .image-01 {
+            .image-01,
+            .image-02,
+            .image-03,
+            .image-04 {
+
                 width: 100%;
+
                 margin-left: 0;
                 margin-right: 0;
+
+                margin-bottom: var(--mobile-image-gap);
+
             }
 
-            .image-01 img {
+            .image-block picture {
+                display: block;
+                width: 100%;
+            }
+
+            .image-block img {
+
                 width: 100%;
                 height: auto;
 
                 object-fit: contain;
+
             }
 
 
-            /* ABOUT US */
+            /* =====================================
+               MOBILE ABOUT US
+               第五张图片同样通栏
+               ===================================== */
+
+            .about-section {
+
+                display: flex;
+
+                flex-direction: column;
+
+                width: 100%;
+
+                gap: var(--mobile-image-gap);
+
+            }
 
             .about-title {
+
+                width: 100%;
+
+                justify-content: flex-end;
+
+                padding-right: 0;
+
                 font-size: 18px;
+
+            }
+
+            .about-image {
+
+                width: 100%;
+
+                padding-left: 0;
+
+            }
+
+            .about-image img {
+
+                width: 100%;
+                height: auto;
+
+                object-fit: contain;
+
             }
 
 
@@ -620,12 +687,7 @@
     <main class="main-content">
 
 
-        <!-- IMAGE 01 -->
-
-        <!--
-            Desktop: home-01.jpg
-            Mobile:  home-01-mobile.jpg
-        -->
+        <!-- IMAGE 01 — DESKTOP / MOBILE -->
 
         <div class="image-block image-01">
 
@@ -645,7 +707,7 @@
         </div>
 
 
-        <!-- IMAGE 02 -->
+        <!-- IMAGE 02 — SAME IMAGE -->
 
         <div class="image-block image-02">
 
@@ -657,26 +719,42 @@
         </div>
 
 
-        <!-- IMAGE 03 -->
+        <!-- IMAGE 03 — DESKTOP / MOBILE -->
 
         <div class="image-block image-03">
 
-            <img src="./knotworks/home-03.jpg"
-                 alt="Making process"
-                 loading="lazy"
-                 decoding="async">
+            <picture>
+
+                <source
+                    media="(max-width: 700px)"
+                    srcset="./knotworks/home-03-mobile.jpg">
+
+                <img src="./knotworks/home-03.jpg"
+                     alt="Making process"
+                     loading="lazy"
+                     decoding="async">
+
+            </picture>
 
         </div>
 
 
-        <!-- IMAGE 04 -->
+        <!-- IMAGE 04 — DESKTOP / MOBILE -->
 
         <div class="image-block image-04">
 
-            <img src="./knotworks/home-04.jpg"
-                 alt="Textile and garment details"
-                 loading="lazy"
-                 decoding="async">
+            <picture>
+
+                <source
+                    media="(max-width: 700px)"
+                    srcset="./knotworks/home-04-mobile.jpg">
+
+                <img src="./knotworks/home-04.jpg"
+                     alt="Textile and garment details"
+                     loading="lazy"
+                     decoding="async">
+
+            </picture>
 
         </div>
 
