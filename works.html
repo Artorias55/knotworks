@@ -704,7 +704,209 @@
             }
 
         }
+        /* =========================================
+        MOBILE SYNCHRONIZED WORKS LAYOUT
+        ========================================= */
 
+        @media (max-width: 700px) {
+
+            :root {
+                --mobile-header-height: max(65px, 17vw);
+                --mobile-product-width: 55vw;
+                --mobile-product-gap: 5vw;
+                --mobile-index-gap: 16px;
+            }
+
+
+            /* 固定顶部导航 */
+
+            .site-header {
+                position: fixed;
+
+                top: 0;
+                left: 0;
+                right: 0;
+
+                height: var(--mobile-header-height);
+
+                background-color: var(--background);
+
+                z-index: 1000;
+            }
+
+
+            .works-page {
+                padding-top: var(--mobile-header-height);
+            }
+
+
+            /* 左侧固定目录区域 */
+
+            .works-index {
+                position: fixed;
+
+                top: 0;
+                left: 5vw;
+
+                width: 39vw;
+
+                height: 100vh;
+                height: 100dvh;
+
+                max-height: none;
+
+                margin: 0;
+
+                transform: none;
+
+                overflow: hidden;
+
+                z-index: 30;
+
+                pointer-events: none;
+
+                clip-path: inset(
+                    var(--mobile-header-height) 0 0 0
+                );
+            }
+
+
+            /* 左侧单列目录 */
+
+            .works-list {
+                position: absolute;
+
+                top: 0;
+                left: 0;
+
+                width: 100%;
+
+                display: flex;
+
+                flex-direction: column;
+
+                gap: var(--mobile-index-gap);
+
+                transform: translateY(
+                    var(--list-offset, 50vh)
+                );
+
+                transition: none;
+            }
+
+
+            /* 商品名称透明度 */
+
+            .works-index .work-list-item,
+            body.has-active .works-index .work-list-item,
+            body.has-active .works-index .work-list-item.is-active {
+
+                opacity: var(--mobile-opacity, 0);
+
+                transition: none;
+            }
+
+
+            .work-list-button {
+                font-size: 13px;
+
+                font-weight: 400;
+
+                font-style: italic;
+
+                line-height: 1.3;
+
+                gap: 5px;
+            }
+
+
+            .work-list-item:not(.mobile-visible)
+            .work-list-button {
+                pointer-events: none;
+            }
+
+
+            /* 右侧商品单列排列 */
+
+            .works-stage {
+                position: relative;
+
+                width: var(--mobile-product-width);
+
+                margin-left: auto;
+                margin-right: 1vw;
+
+                display: flex;
+
+                flex-direction: column;
+
+                align-items: center;
+
+                gap: var(--mobile-product-gap);
+
+                min-height: 0;
+
+                height: auto !important;
+
+                padding-top: var(--mobile-stage-top, 0px);
+
+                padding-bottom: var(--mobile-stage-bottom, 0px);
+            }
+
+
+            /* 取消电脑端散点坐标 */
+
+            .work-image {
+                position: relative;
+
+                top: auto;
+                left: auto;
+
+                width: 100%;
+
+                transform: none;
+
+                flex-shrink: 0;
+            }
+
+
+            /* 保留原图比例 */
+
+            .work-image-box {
+                width: 100%;
+
+                aspect-ratio: 3 / 4;
+            }
+
+
+            /* 手机端滚动时不淡化右侧图片 */
+
+            body.has-active .work-image {
+                opacity: 1;
+            }
+
+
+            /* 手机端导航始终清晰 */
+
+            body.has-active .header-logo,
+            body.has-active .navigation a {
+                opacity: 1;
+            }
+
+
+            /* 进入页脚时隐藏左侧目录 */
+
+            body.footer-visible .works-index {
+                opacity: 0;
+                visibility: hidden;
+            }
+
+
+            body.footer-visible .work-list-button {
+                pointer-events: none;
+            }
+
+        }
     </style>
 
 </head>
@@ -2306,9 +2508,9 @@ works.forEach(work => {
 
 
         preparePage().catch(finishLoading);
-        /* =========================================
+       /* =========================================
         SYNCHRONIZED INDEX SCROLL
-        以视口中心为基准的滚动联动
+        DESKTOP & MOBILE
         ========================================= */
 
         const indexPanel =
@@ -2323,31 +2525,72 @@ works.forEach(work => {
         const siteHeader =
             document.querySelector(".site-header");
 
+        const mobileMedia =
+            window.matchMedia("(max-width: 700px)");
+
         let scrollFrame = null;
 
 
-        function syncIndexScroll() {
+        /* =========================================
+        MOBILE FIRST & LAST IMAGE SPACING
+        首尾商品能够到达屏幕中央
+        ========================================= */
 
-            scrollFrame = null;
+        function updateMobileSpacing() {
+
+            if (!mobileMedia.matches) return;
+
+            const images = Array.from(
+                scrollStage.querySelectorAll(".work-image")
+            );
+
+            if (!images.length) return;
+
+            const viewportHeight = window.innerHeight;
+
+            const headerHeight = siteHeader.offsetHeight;
+
+            const firstHeight =
+                images[0].getBoundingClientRect().height;
+
+            const lastHeight =
+                images[images.length - 1]
+                    .getBoundingClientRect().height;
 
 
-            /* 手机端保持原有布局 */
-
-            if (window.innerWidth <= 700) {
-
-                indexList.style.setProperty(
-                    "--list-offset",
-                    "0px"
-                );
-
-                indexPanel.style.clipPath = "";
-
-                return;
-
-            }
+            const topSpacing = Math.max(
+                0,
+                viewportHeight / 2 -
+                headerHeight -
+                firstHeight / 2
+            );
 
 
-            /* 获取所有作品图片和对应的文字 */
+            const bottomSpacing = Math.max(
+                0,
+                viewportHeight / 2 -
+                lastHeight / 2
+            );
+
+
+            scrollStage.style.setProperty(
+                "--mobile-stage-top",
+                `${topSpacing}px`
+            );
+
+            scrollStage.style.setProperty(
+                "--mobile-stage-bottom",
+                `${bottomSpacing}px`
+            );
+
+        }
+
+
+        /* =========================================
+        MOBILE SCROLL SYNCHRONIZATION
+        ========================================= */
+
+        function syncMobileIndex() {
 
             const imageItems = Array.from(
                 scrollStage.querySelectorAll(".work-image")
@@ -2357,74 +2600,50 @@ works.forEach(work => {
                 indexList.querySelectorAll(".work-list-item")
             );
 
-
             if (!imageItems.length || !textItems.length) {
                 return;
             }
 
 
-            /* 视口的垂直中心 */
-
             const viewportCenter =
                 window.innerHeight / 2;
 
 
-            /* 当前页面中心对应的文档坐标 */
-
-            const currentCenter =
-                window.scrollY + viewportCenter;
-
-
-            /* 获取每一张图片的中心坐标 */
+            /* 图片中心坐标 */
 
             const imageCenters = imageItems.map(item => {
 
                 const rect =
                     item.getBoundingClientRect();
 
-                return (
-                    rect.top +
-                    window.scrollY +
-                    rect.height / 2
-                );
+                return rect.top + rect.height / 2;
 
             });
 
 
-            /* 获取每一行文字的中心坐标 */
+            /* 文字中心坐标 */
 
             const textCenters = textItems.map(item => {
 
-                return (
-                    item.offsetTop +
-                    item.offsetHeight / 2
-                );
+                return item.offsetTop +
+                    item.offsetHeight / 2;
 
             });
 
 
-            /* 默认第一行处于视口中央 */
+            /* 当前滚动至第几个商品 */
 
-            let currentTextCenter = textCenters[0];
-
+            let currentIndex = 0;
 
             const lastIndex =
                 imageCenters.length - 1;
 
 
-            /* 浏览至最后一件作品 */
+            if (viewportCenter >= imageCenters[lastIndex]) {
 
-            if (currentCenter >= imageCenters[lastIndex]) {
+                currentIndex = lastIndex;
 
-                currentTextCenter =
-                    textCenters[lastIndex];
-
-            }
-
-
-            /* 浏览中间的作品 */
-
-            else if (currentCenter > imageCenters[0]) {
+            } else if (viewportCenter > imageCenters[0]) {
 
                 for (let i = 0; i < lastIndex; i++) {
 
@@ -2432,6 +2651,189 @@ works.forEach(work => {
 
                     const end = imageCenters[i + 1];
 
+                    if (
+                        viewportCenter >= start &&
+                        viewportCenter < end
+                    ) {
+
+                        const progress =
+                            (viewportCenter - start) /
+                            (end - start);
+
+                        currentIndex = i + progress;
+
+                        break;
+
+                    }
+
+                }
+
+            }
+
+
+            /* 计算文字差速滚动距离 */
+
+            const lowerIndex =
+                Math.floor(currentIndex);
+
+            const upperIndex = Math.min(
+                lastIndex,
+                lowerIndex + 1
+            );
+
+            const fraction =
+                currentIndex - lowerIndex;
+
+
+            const currentTextCenter =
+
+                textCenters[lowerIndex] +
+
+                fraction *
+
+                (
+                    textCenters[upperIndex] -
+                    textCenters[lowerIndex]
+                );
+
+
+            const listOffset =
+                viewportCenter - currentTextCenter;
+
+
+            indexList.style.setProperty(
+                "--list-offset",
+                `${listOffset}px`
+            );
+
+
+            /* =====================================
+            OPACITY GRADIENT
+            距离中心越远，文字越透明
+            ===================================== */
+
+            const nearestIndex =
+                Math.round(currentIndex);
+
+            const nearestDistance =
+                Math.abs(nearestIndex - currentIndex);
+
+
+            textItems.forEach((item, index) => {
+
+                const distance =
+                    Math.abs(index - currentIndex);
+
+
+                const relativeDistance = Math.max(
+                    0,
+                    distance - nearestDistance
+                );
+
+
+                const opacity = Math.max(
+                    0,
+                    1 - relativeDistance * 0.3
+                );
+
+
+                item.style.setProperty(
+                    "--mobile-opacity",
+                    opacity.toFixed(3)
+                );
+
+
+                item.classList.toggle(
+                    "mobile-visible",
+                    opacity > 0.05
+                );
+
+
+                item.classList.toggle(
+                    "mobile-current",
+                    index === nearestIndex
+                );
+
+            });
+
+
+            /* 防止文字进入顶部导航 */
+
+            const headerBottom =
+                siteHeader.getBoundingClientRect().bottom;
+
+            indexPanel.style.clipPath =
+                `inset(${headerBottom}px 0px 0px 0px)`;
+
+        }
+
+
+        /* =========================================
+        DESKTOP SCROLL SYNCHRONIZATION
+        保留原有电脑端逻辑
+        ========================================= */
+
+        function syncDesktopIndex() {
+
+            const imageItems = Array.from(
+                scrollStage.querySelectorAll(".work-image")
+            );
+
+            const textItems = Array.from(
+                indexList.querySelectorAll(".work-list-item")
+            );
+
+            if (!imageItems.length || !textItems.length) {
+                return;
+            }
+
+
+            const viewportCenter =
+                window.innerHeight / 2;
+
+            const currentCenter =
+                window.scrollY + viewportCenter;
+
+
+            const imageCenters = imageItems.map(item => {
+
+                const rect =
+                    item.getBoundingClientRect();
+
+                return rect.top +
+                    window.scrollY +
+                    rect.height / 2;
+
+            });
+
+
+            const textCenters = textItems.map(item => {
+
+                return item.offsetTop +
+                    item.offsetHeight / 2;
+
+            });
+
+
+            let currentTextCenter =
+                textCenters[0];
+
+            const lastIndex =
+                imageCenters.length - 1;
+
+
+            if (currentCenter >= imageCenters[lastIndex]) {
+
+                currentTextCenter =
+                    textCenters[lastIndex];
+
+            } else if (currentCenter > imageCenters[0]) {
+
+                for (let i = 0; i < lastIndex; i++) {
+
+                    const start = imageCenters[i];
+
+                    const end = imageCenters[i + 1];
 
                     if (
                         currentCenter >= start &&
@@ -2463,27 +2865,18 @@ works.forEach(work => {
             }
 
 
-            /* 对应的文字移动至视口中心 */
-
             const listOffset =
                 viewportCenter - currentTextCenter;
 
 
             indexList.style.setProperty(
-
                 "--list-offset",
-
                 `${listOffset}px`
-
             );
 
 
-            /* 防止目录进入顶部导航区域 */
-
-            const headerBottom = siteHeader
-                ? siteHeader.getBoundingClientRect().bottom
-                : 0;
-
+            const headerBottom =
+                siteHeader.getBoundingClientRect().bottom;
 
             const topLimit = Math.max(
                 20,
@@ -2497,7 +2890,26 @@ works.forEach(work => {
         }
 
 
-        /* 优化滚动性能 */
+        /* =========================================
+        MAIN SCROLL CONTROLLER
+        ========================================= */
+
+        function syncIndexScroll() {
+
+            scrollFrame = null;
+
+            if (mobileMedia.matches) {
+
+                syncMobileIndex();
+
+            } else {
+
+                syncDesktopIndex();
+
+            }
+
+        }
+
 
         function requestIndexScroll() {
 
@@ -2510,6 +2922,19 @@ works.forEach(work => {
         }
 
 
+        function refreshIndexLayout() {
+
+            updateMobileSpacing();
+
+            requestIndexScroll();
+
+        }
+
+
+        /* =========================================
+        EVENTS
+        ========================================= */
+
         window.addEventListener(
             "scroll",
             requestIndexScroll,
@@ -2519,20 +2944,26 @@ works.forEach(work => {
 
         window.addEventListener(
             "resize",
-            requestIndexScroll
+            refreshIndexLayout
+        );
+
+
+        window.addEventListener(
+            "orientationchange",
+            refreshIndexLayout
         );
 
 
         if (document.fonts) {
 
             document.fonts.ready.then(
-                requestIndexScroll
+                refreshIndexLayout
             );
 
         }
 
 
-        requestIndexScroll();
+        refreshIndexLayout();
     </script>
 
 </body>
