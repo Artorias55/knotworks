@@ -907,6 +907,73 @@
             }
 
         }
+        /* =========================================
+        MOBILE WORKS REFINEMENT
+        ========================================= */
+
+        @media (max-width: 700px) {
+
+            :root {
+
+                /* 商品图片大小 */
+                --mobile-product-width: 62vw;
+
+                /* 商品图片上下间距 */
+                --mobile-product-gap: 1vw;
+
+                /* 左侧文字行距 */
+                --mobile-index-gap: 12px;
+
+            }
+
+
+            /* 右侧商品区域 */
+
+            .works-stage {
+
+                width: var(--mobile-product-width);
+
+                margin-right: 0;
+
+                gap: var(--mobile-product-gap);
+
+            }
+
+
+            /* 左侧目录 */
+
+            .works-index {
+
+                left: 5vw;
+
+                width: 40vw;
+
+            }
+
+
+            /* 选中时显示下划线 */
+
+            .work-list-item.is-active .work-name {
+
+                text-decoration: underline;
+
+                text-decoration-thickness: 1px;
+
+                text-underline-offset: 3px;
+
+            }
+
+
+            /* 取消手机点击时的焦点外框 */
+
+            .work-image-box:focus:not(:focus-visible),
+            .work-list-button:focus:not(:focus-visible) {
+
+                outline: none;
+
+            }
+
+        }
     </style>
 
 </head>
@@ -2697,8 +2764,16 @@ works.forEach(work => {
                 );
 
 
+            /* 左侧文字中心位于屏幕高度的25% */
+
+            const textFocusPosition =
+                window.innerHeight * 0.32;
+
+
+            /* 左右两侧差速联动 */
+
             const listOffset =
-                viewportCenter - currentTextCenter;
+                textFocusPosition - currentTextCenter;
 
 
             indexList.style.setProperty(
