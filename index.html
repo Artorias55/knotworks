@@ -4,6 +4,7 @@
 <head>
 
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
@@ -37,6 +38,8 @@
             --text-color: #243638;
             --page-margin: 1.35vw;
             --image-gap: 1vw;
+
+            --mobile-header-height: max(65px, 17vw);
         }
 
         * {
@@ -247,6 +250,11 @@
             margin-bottom: var(--image-gap);
         }
 
+        .image-block picture {
+            display: block;
+            width: 100%;
+        }
+
         .image-block img {
             width: 100%;
             height: auto;
@@ -255,7 +263,7 @@
         }
 
 
-        /* IMAGE 01 — 全部作品集合图 */
+        /* IMAGE 01 — COLLECTION */
 
         .image-01 {
             width: 100%;
@@ -264,7 +272,7 @@
         }
 
 
-        /* IMAGE 02 — 草地，左对齐 */
+        /* IMAGE 02 */
 
         .image-02 {
             width: 74.7%;
@@ -276,7 +284,7 @@
         }
 
 
-        /* IMAGE 03 — 胶片，右对齐 */
+        /* IMAGE 03 */
 
         .image-03 {
             width: 78%;
@@ -286,7 +294,7 @@
         }
 
 
-        /* IMAGE 04 — 服装细节，通栏 */
+        /* IMAGE 04 */
 
         .image-04 {
             width: 100%;
@@ -345,7 +353,6 @@
 
         /* =========================================
            SHARED FOOTER
-           与 About us 页面完全统一
            ========================================= */
 
         .site-footer {
@@ -404,15 +411,40 @@
 
         @media (max-width: 700px) {
 
+            /* 固定顶部导航栏 */
+
             .site-header {
-                height: 17vw;
-                min-height: 65px;
+                position: fixed;
+
+                top: 0;
+                left: 0;
+                right: 0;
+
+                width: 100%;
+                height: var(--mobile-header-height);
+
+                background-color: var(--background);
+
+                z-index: 1000;
             }
+
+
+            /* 为固定导航栏预留空间 */
+
+            .main-content {
+                padding-top: var(--mobile-header-height);
+            }
+
+
+            /* LOGO */
 
             .header-logo img {
                 width: 13vw;
                 max-height: 13vw;
             }
+
+
+            /* NAVIGATION */
 
             .navigation {
                 font-size: 11px;
@@ -427,13 +459,38 @@
                 padding-right: 8vw;
             }
 
+
+            /* MOBILE COLLECTION IMAGE */
+
+            .image-01 {
+                width: 100%;
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            .image-01 img {
+                width: 100%;
+                height: auto;
+
+                object-fit: contain;
+            }
+
+
+            /* ABOUT US */
+
             .about-title {
                 font-size: 18px;
             }
 
+
+            /* LOADING */
+
             .loading-logo {
                 width: 90px;
             }
+
+
+            /* FOOTER */
 
             .site-footer {
                 padding: 60px 5vw 20px;
@@ -565,12 +622,25 @@
 
         <!-- IMAGE 01 -->
 
+        <!--
+            Desktop: home-01.jpg
+            Mobile:  home-01-mobile.jpg
+        -->
+
         <div class="image-block image-01">
 
-            <img src="./knotworks/home-01.jpg"
-                 alt="Knot Works collection"
-                 loading="eager"
-                 fetchpriority="high">
+            <picture>
+
+                <source
+                    media="(max-width: 700px)"
+                    srcset="./knotworks/home-01-mobile.jpg">
+
+                <img src="./knotworks/home-01.jpg"
+                     alt="Knot Works collection"
+                     loading="eager"
+                     fetchpriority="high">
+
+            </picture>
 
         </div>
 
@@ -668,7 +738,9 @@
                 <a href="https://www.instagram.com/byknotworks/"
                    target="_blank"
                    rel="noopener noreferrer">
+
                     @byknotworks
+
                 </a>
 
                 <div class="footer-location">
@@ -738,7 +810,7 @@
         }
 
 
-        /* 只等待首张主要图片 */
+        /* 等待当前设备对应的首张图片 */
 
         const firstImage =
             document.querySelector(".image-01 img");
@@ -765,6 +837,10 @@
                                 resolve,
                                 { once: true }
                             );
+
+                            if (firstImage.complete) {
+                                resolve();
+                            }
 
                         });
 
