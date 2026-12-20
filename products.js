@@ -252,7 +252,7 @@ const products = {
             /* 定制售价 */
 
             requestPrice: 220,
-
+shopify: "little-racer",
 
             /* 详情图片，数量不限 */
 
