@@ -922,7 +922,7 @@
                 --mobile-product-gap: 1vw;
 
                 /* 左侧文字行距 */
-                --mobile-index-gap: 12px;
+                --mobile-index-gap: 35px;
 
             }
 
@@ -2792,8 +2792,34 @@ works.forEach(work => {
 
             /* 左侧文字中心位于屏幕高度的25% */
 
-            const textFocusPosition =
-                window.innerHeight * 0.32;
+            /* 计算额外增加的文字间距 */
+
+const currentGap =
+
+    parseFloat(
+        getComputedStyle(indexList).rowGap
+    ) || 12;
+
+const extraGap = Math.max(
+    0,
+    currentGap - 12
+);
+
+
+/* 增加的空间主要向下延伸 */
+
+const downwardOffset =
+
+    Math.min(currentIndex, 3.5) * extraGap;
+
+
+/* 左侧文字定位 */
+
+const textFocusPosition =
+
+    window.innerHeight * 0.32 +
+
+    downwardOffset;
 
 
             /* 左右两侧差速联动 */
