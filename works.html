@@ -1838,9 +1838,11 @@ works.forEach(work => {
 
                 /* 点击事件 */
 
+                /* 点击事件 */
+
                 element.addEventListener(
                     "click",
-                    () => {
+                    event => {
 
                         clearTimeout(clearTimer);
 
@@ -1848,36 +1850,60 @@ works.forEach(work => {
                             "(hover: hover) and (pointer: fine)"
                         ).matches;
 
+                        const isTouch =
 
-                        /* 手机和平板点击切换 */
+                            event.pointerType === "touch" ||
 
-                        if (!hasMouse) {
+                            event.pointerType === "pen" ||
 
-                            if (activeId === work.id) {
+                            (
+                                !event.pointerType &&
+                                !hasMouse &&
+                                event.detail !== 0
+                            );
 
-                                clearActive();
 
-                            } else {
+                        /* 电脑端直接跳转 */
 
-                                touchSelection = true;
+                        if (!isTouch) {
 
-                                activateWork(work.id);
+                            window.location.href =
 
-                            }
+                                "./product.html?id=" +
+                                encodeURIComponent(work.id);
 
-                        } else {
-
-                            activateWork(work.id);
+                            return;
 
                         }
 
 
-                        /* 点击目录定位作品 */
+                        /* 手机端再次点击已选中的商品 */
 
                         if (
-                            element === listButton &&
-                            activeId === work.id
+                            activeId === work.id &&
+                            touchSelection
                         ) {
+
+                            window.location.href =
+
+                                "./product.html?id=" +
+                                encodeURIComponent(work.id);
+
+                            return;
+
+                        }
+
+
+                        /* 手机端首次点击，保留选中效果 */
+
+                        touchSelection = true;
+
+                        activateWork(work.id);
+
+
+                        /* 点击左侧文字时定位对应商品 */
+
+                        if (element === listButton) {
 
                             imageWork.scrollIntoView({
 
