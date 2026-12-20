@@ -707,6 +707,126 @@
             }
 
         }
+        /* =========================================
+   PRODUCT LAYOUT REFINEMENT
+========================================= */
+
+
+/* 取消现货颜色文字 */
+
+.buy-color-label,
+.buy-color-name {
+
+    display: none;
+
+}
+
+
+/* 取消原有颜色文字占用的列 */
+
+.buy-layout {
+
+    display: block;
+
+}
+
+
+/* 现货购买色块 */
+
+.buy-layout .option-card {
+
+    width: min(100%, 145px);
+
+    border-radius: 12px;
+
+}
+
+
+/* Buy This Piece 标题 */
+
+.buy-heading {
+
+    padding-left: 6px;
+
+    padding-right: 0;
+
+    margin-bottom: 12px;
+
+}
+
+
+/* 定制价格对齐右侧 */
+
+.request-heading-row {
+
+    padding-right: 0;
+
+}
+
+
+/* =========================================
+   DESKTOP
+========================================= */
+
+@media screen and (min-width: 701px) {
+
+
+    /* 图片区域进一步加宽 */
+
+    .product-gallery {
+
+        width: calc(100% + 8.4vw);
+
+        margin-left: -4.2vw;
+
+    }
+
+    .product-gallery img {
+
+        flex: 0 0 37.8%;
+
+        width: 37.8%;
+
+    }
+
+
+    /* 商品描述变宽，购买区域右移 */
+
+    .product-information {
+
+        grid-template-columns:
+
+            66% minmax(0, 1fr);
+
+    }
+
+
+    /* 现货购买区域撑满右侧 */
+
+    .purchase-section {
+
+        width: 100%;
+
+    }
+
+
+    /* 保证两个价格右对齐 */
+
+    .buy-heading,
+    .request-heading-row {
+
+        justify-content: space-between;
+
+        padding-right: 0;
+
+    }
+
+}
+/* 隐藏顶部商品名称 */
+
+.product-title {
+    display: none;
+}
     </style>
 
 </head>

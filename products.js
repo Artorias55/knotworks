@@ -16,15 +16,27 @@ function makeProduct(id, name, price, settings = {}) {
             `product-${id}-detail-01.webp`
         ],
 
-        description: "",
+        description: `
+${name}
+
+Series 01 by KnotWorks
+Jiangnan tubu meets Miao cloth.
+Two handwoven cloths.
+Inspiration from cover of album Casiopea (1979).
+
+Sewn by hand in The Hague. 1 of 1
+
+This piece is a Size Small
+Can be worn by model, 165 cm
+        `,
 
         piece: {
 
-            color: "",
+            color: "Yellow",
 
-            size: "",
+            size: "S",
 
-            background: "#e8dfd0",
+            background: "#efd69e",
 
             foreground: "#111111"
 
@@ -34,19 +46,31 @@ function makeProduct(id, name, price, settings = {}) {
 
             {
 
-                color: "",
+                color: "Yellow",
 
-                background: "#e8dfd0",
+                background: "#efd69e",
 
                 foreground: "#111111",
 
-                sizes: []
+                sizes: ["XS", "S", "M", "L", "XL"]
+
+            },
+
+            {
+
+                color: "Dark Red",
+
+                background: "#60303d",
+
+                foreground: "#ffffff",
+
+                sizes: ["XS", "S", "M", "L", "XL"]
 
             }
 
         ],
 
-        sizeChart: `product-${id}-size.png`,
+        sizeChart: "product-08-size.png",
 
         ...settings
 
@@ -244,7 +268,7 @@ const products = {
             /* 商品描述 */
 
             description: `
-Little Racer
+Little Racer Tee
 
 Series 01 by KnotWorks
 Jiangnan tubu meets Miao cloth.
