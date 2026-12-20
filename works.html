@@ -1198,7 +1198,7 @@
                 name: "SMOCK HEMP",
                 price: "20€",
 
-                x: 50,
+                x: 60,
                 y: 1.2,
                 width: 17
             },
@@ -1208,7 +1208,7 @@
                 name: "SDFSD",
                 price: "",
 
-                x: 76,
+                x: 86,
                 y: 12,
                 width: 18
             },
@@ -1218,7 +1218,7 @@
                 name: "SDF",
                 price: "",
 
-                x: 35,
+                x: 45,
                 y: 27,
                 width: 18
             },
@@ -1228,8 +1228,8 @@
                 name: "HG",
                 price: "",
 
-                x: 63,
-                y: 37,
+                x: 73,
+                y: 42,
                 width: 16
             },
 
@@ -1239,7 +1239,7 @@
                 price: "",
 
                 x: 46,
-                y: 52,
+                y: 57,
                 width: 17
             },
 
@@ -1249,7 +1249,7 @@
                 price: "",
 
                 x: 81,
-                y: 57,
+                y: 67,
                 width: 18
             },
 
@@ -1259,7 +1259,7 @@
                 price: "",
 
                 x: 40,
-                y: 78,
+                y: 82,
                 width: 14
             },
 
@@ -1269,7 +1269,7 @@
                 price: "",
 
                 x: 64,
-                y: 84,
+                y: 88,
                 width: 20
             },
 
@@ -1278,8 +1278,8 @@
                 name: "RT",
                 price: "",
 
-                x: 35,
-                y: 98,
+                x: 39,
+                y: 106,
                 width: 18
             },
 
@@ -1298,8 +1298,8 @@
                 name: "FDY",
                 price: "",
 
-                x: 55,
-                y: 120,
+                x: 59,
+                y: 124,
                 width: 19
             },
 
@@ -1309,7 +1309,7 @@
                 price: "",
 
                 x: 79,
-                y: 138,
+                y: 142,
                 width: 18
             },
 
@@ -1365,14 +1365,20 @@
         /* =========================================
         PRODUCT NAMES & PRICES
         ========================================= */
+/* 电脑端商品图片统一缩放 */
 
+const desktopImageScale = 1.2;
+
+works.forEach(work => {
+    work.width *= desktopImageScale;
+});
         const productDetails = [
 
             { id: "01", name: "Three Pockets Tee", price: "120€" },
 
             { id: "02", name: "Kaki Bowl Long Sleeve", price: "220€" },
 
-            { id: "03", name: "Cloudscape Long Sleeve", price: "100€" },
+            { id: "03", name: "Tree Guard Long Sleeve", price: "100€" },
 
             { id: "04", name: "Sauber C9 Raglan", price: "180€" },
 
@@ -1388,13 +1394,13 @@
 
             { id: "10", name: "Palace of Toil Tote", price: "40€" },
 
-            { id: "11", name: "Everyday Objects Long Sleeve", price: "100€" },
+            { id: "11", name: "Calm the Wind Long Sleeve", price: "100€" },
 
             { id: "12", name: "Earth Pocket Long Sleeve", price: "120€" },
 
             { id: "13", name: "Aircraft Study Tee", price: "180€" },
 
-            { id: "14", name: "Cloudscape Tote", price: "40€" },
+            { id: "14", name: "Tree Guard Tote", price: "40€" },
 
             { id: "15", name: "Zizhu Long Sleeve", price: "100€" },
 

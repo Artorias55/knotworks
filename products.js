@@ -134,7 +134,7 @@ const products = {
 
         "03",
 
-        "Cloudscape Long Sleeve",
+        "Tree Guard Long Sleeve",
 
         100,
 
@@ -385,7 +385,7 @@ Can be worn by model, 165 cm
 
         "11",
 
-        "Everyday Objects Long Sleeve",
+        "Calm the Wind Long Sleeve",
 
         100,
 
@@ -448,7 +448,7 @@ Can be worn by model, 165 cm
 
         "14",
 
-        "Cloudscape Tote",
+        "Tree Guard Tote",
 
         40,
 
@@ -525,4 +525,140 @@ Can be worn by model, 165 cm
 
     )
 
+};/* =========================================
+   PRODUCT BUTTON COLORS
+   商品按钮配色
+   ========================================= */
+
+const productButtonColors = {
+
+    // 01 Three Pockets Tee
+    "01": ["White", "#FFFFFF", "#111111"],
+
+    // 02 Kaki Bowl Long Sleeve
+    "02": ["Burgundy", "#803B53", "#FFFFFF"],
+
+    // 03 Tree Guard Long Sleeve
+    "03": ["White", "#FFFFFF", "#111111"],
+
+    // 04 Sauber C9 Raglan
+    "04": ["Red / White", "#F36D64", "#111111"],
+
+    // 05 Snow Leopard Tee
+    "05": ["Heather Grey", "#CDD0D2", "#111111"],
+
+    // 06 Palace of Toil Long Sleeve
+    "06": ["White", "#FFFFFF", "#111111"],
+
+    // 07 Botanical Tote
+    "07": ["Natural", "#EFE3C8", "#111111"],
+
+    // 08 Little Racer Tee
+    "08": ["Yellow", "#F7DC91", "#111111"],
+
+    // 09 Nothing to Hold Waffle Long Sleeve
+    "09": ["Lemon Yellow", "#F8E56F", "#111111"],
+
+    // 10 Acupuncture Patch Tote
+    "10": ["White", "#FFFFFF", "#111111"],
+
+    // 11 Calm the Wind Long Sleeve
+    "11": ["White", "#FFFFFF", "#111111"],
+
+    // 12 Earth Pocket Long Sleeve
+    "12": ["White", "#FFFFFF", "#111111"],
+
+    // 13 Aircraft Study Tee
+    "13": ["Black", "#181818", "#FFFFFF"],
+
+    // 14 Tree Guard Tote
+    "14": ["Black", "#181818", "#FFFFFF"],
+
+    // 15 Botanical Long Sleeve – Carmine
+    "15": ["White", "#FFFFFF", "#111111"],
+
+    // 16 Pick Pocket Tee
+    "16": ["White", "#FFFFFF", "#111111"],
+
+    // 17 Rosso Alfa Tee
+    "17": ["Scarlet Red", "#E31840", "#FFFFFF"]
+
 };
+
+
+/* =========================================
+   APPLY PRODUCT COLORS
+   自动匹配现货与定制按钮
+   ========================================= */
+
+Object.entries(productButtonColors).forEach(
+    ([id, [color, background, foreground]]) => {
+
+        const product = products[id];
+
+        if (!product) return;
+
+        const mainColor = {
+            color,
+            background,
+            foreground
+        };
+
+
+        /* 现货 Add to cart */
+
+        product.piece = {
+            ...product.piece,
+            ...mainColor
+        };
+
+
+        /* 定制 Request */
+
+        const firstRequest = {
+            ...product.requests[0],
+            ...mainColor
+        };
+
+        let secondRequest = {
+            ...product.requests[1]
+        };
+
+
+        /* 白色商品 → 第二个选项为黑色 */
+
+        if (color === "White") {
+
+            secondRequest = {
+                ...secondRequest,
+                color: "Black",
+                background: "#181818",
+                foreground: "#FFFFFF"
+            };
+
+        }
+
+
+        /* 黑色商品 → 第二个选项为白色 */
+
+        else if (color === "Black") {
+
+            secondRequest = {
+                ...secondRequest,
+                color: "White",
+                background: "#FFFFFF",
+                foreground: "#111111"
+            };
+
+        }
+
+
+        /* 彩色商品保留原有第二颜色 */
+
+        product.requests = [
+            firstRequest,
+            secondRequest
+        ];
+
+    }
+);
