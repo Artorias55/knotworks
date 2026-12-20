@@ -827,6 +827,33 @@
 .product-title {
     display: none;
 }
+/* 商品图片：统一高度，宽度自适应 */
+
+#product-gallery {
+    align-items: flex-start;
+}
+
+#product-gallery img {
+    flex: 0 0 auto;
+    height: 46.6vw;
+    width: auto;
+    max-width: none;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: contain;
+    display: block;
+}
+
+/* 手机端适配 */
+
+@media (max-width: 768px) {
+    #product-gallery img {
+        height: 102vw;
+        width: auto;
+        flex: 0 0 auto;
+        aspect-ratio: auto;
+    }
+}
     </style>
 
 </head>
@@ -1648,49 +1675,116 @@
                商品图片
             ========================= */
 
-            const gallery = document.getElementById(
-                "product-gallery"
-            );
+           /* =========================
+   自动读取商品图片
+========================= */
 
-            const images = [
-
-                /* 第一张图片自动调用 */
-
-                "product-" + productId + ".webp",
+const gallery = document.getElementById(
+    "product-gallery"
+);
 
 
-                /* 其余图片数量不限 */
+/* 创建图片 */
 
-                ...(product.details || [])
+function createProductImage(filename, index) {
 
-            ];
+    const image = document.createElement("img");
 
-            images.forEach((source, index) => {
+    image.alt =
+        product.name + " — " + (index + 1);
 
-                const image =
-                    document.createElement("img");
+    image.draggable = false;
 
-                image.src = assetFolder + source;
+    image.decoding = "async";
 
-                image.alt =
+    return image;
 
-                    product.name + " — " + (index + 1);
-
-                image.draggable = false;
-
-                image.decoding = "async";
-
-                image.loading =
-
-                    index < 3 ? "eager" : "lazy";
-
-                gallery.appendChild(image);
-
-            });
+}
 
 
-            /* 启用电脑端图片拖动 */
+/* 第一张直接读取已有的商品图片 */
 
+const firstImage = createProductImage(
+
+    "product-" + productId + ".webp",
+
+    0
+
+);
+
+firstImage.loading = "eager";
+
+firstImage.src =
+
+    assetFolder + "product-" + productId + ".webp";
+
+gallery.appendChild(firstImage);
+
+
+/* 启用横向拖动 */
+
+enableGalleryDrag(gallery);
+
+
+/* 自动检测剩余详情图片 */
+
+async function loadDetailImages() {
+
+    let index = 1;
+
+    while (true) {
+
+        const number = String(index).padStart(2, "0");
+
+        const filename =
+
+            `product-${productId}-detail-${number}.webp`;
+
+        const image = createProductImage(
+
+            filename,
+
+            index
+
+        );
+
+
+        /* 检查图片是否存在并成功加载 */
+
+        const exists = await new Promise(resolve => {
+
+            image.onload = () => resolve(true);
+
+            image.onerror = () => resolve(false);
+
+            image.src = assetFolder + filename;
+
+        });
+
+
+        /* 找不到下一张就停止 */
+
+        if (!exists) {
+
+            break;
+
+        }
+
+
+        /* 显示成功加载的图片 */
+
+        gallery.appendChild(image);
+
+        index++;
+
+    }
+
+}
+
+
+/* 开始自动读取 */
+
+loadDetailImages();
             enableGalleryDrag(gallery);
 
 
