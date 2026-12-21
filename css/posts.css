@@ -1,0 +1,74 @@
+:root {
+            --background: #f5f4ee;
+            --text-color: #243638;
+            --header-height: 12.85vw;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background: var(--background);
+            color: var(--text-color);
+            font-family: "Gill Sans", sans-serif;
+            font-size: 15px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* ==============================
+           HEADER
+           ============================== */
+
+
+        /* ==============================
+           POSTS
+           ============================== */
+
+        .posts-page {
+            width: 100%;
+            min-height: calc(100vh - var(--header-height));
+            min-height: calc(100svh - var(--header-height));
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 0 20px;
+        }
+
+        .posts-message {
+            font-size: 18px;
+            font-weight: 400;
+            font-style: italic;
+            text-align: center;
+        }
+
+        /* ==============================
+           MOBILE
+           ============================== */
+
+        @media (max-width: 700px) {
+
+            :root {
+                --header-height: max(65px, 17vw);
+            }
+
+
+            .posts-page {
+                margin-top: var(--header-height);
+            }
+
+            .posts-message {
+                font-size: 16px;
+            }
+
+        }

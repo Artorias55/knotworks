@@ -1,0 +1,749 @@
+/* =========================================
+           GLOBAL SETTINGS
+           ========================================= */
+
+        :root {
+
+            --background: #f5f4ee;
+            --text-color: #243638;
+
+            --inactive-opacity: 0.3;
+
+            --inactive-text-opacity: 0.2;
+
+            --transition-time: 0.5s;
+
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+
+            background-color: var(--background);
+            color: var(--text-color);
+
+            font-family: "Gill Sans",
+                         "Gill Sans MT",
+                         "Helvetica Neue",
+                         Arial,
+                         sans-serif;
+
+            font-weight: 400;
+            overflow-x: hidden;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+            color: inherit;
+
+            border: none;
+            background: none;
+
+            cursor: pointer;
+
+            -webkit-tap-highlight-color: transparent;
+        }
+
+
+        /* =========================================
+           LOADING SCREEN
+           ========================================= */
+
+        .loading-screen {
+            position: fixed;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background-color: var(--background);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            z-index: 9999;
+
+            opacity: 1;
+            visibility: visible;
+
+            transition:
+                opacity 0.3s ease,
+                visibility 0.3s ease;
+        }
+
+        .loading-logo {
+            width: clamp(85px, 11vw, 220px);
+            height: auto;
+
+            object-fit: contain;
+
+            animation:
+                logo-breathing 1.8s ease-in-out infinite;
+        }
+
+        @keyframes logo-breathing {
+
+            0%, 100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+
+        }
+
+        .loading-screen.loaded {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        body.is-loading {
+            overflow: hidden;
+        }
+
+
+        /* =========================================
+           HEADER
+           ========================================= */
+
+
+        /* =========================================
+           NAVIGATION
+           ========================================= */
+
+
+        /* =========================================
+           HEADER LOGO
+           ========================================= */
+
+
+        /* =========================================
+           MAIN PAGE
+           ========================================= */
+
+        .works-page {
+            position: relative;
+            width: 100%;
+        }
+
+
+        /* =========================================
+           LEFT FIXED INDEX
+           左侧固定目录
+           ========================================= */
+
+       .works-index {
+
+            position: fixed;
+
+            top: 0;
+            left: 9.5vw;
+
+            transform: none;
+
+            width: 220px;
+            height: 100vh;
+            max-height: none;
+
+            overflow: hidden;
+
+            scrollbar-width: none;
+
+            z-index: 15;
+
+            pointer-events: none;
+
+            opacity: 1;
+            visibility: visible;
+
+            transition:
+                opacity var(--transition-time) linear,
+                visibility var(--transition-time) linear;
+
+        }
+        
+
+        .works-index::-webkit-scrollbar {
+            display: none;
+        }
+
+       .works-list {
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+
+            list-style: none;
+
+            display: flex;
+            flex-direction: column;
+
+            gap: 16px;
+
+            pointer-events: none;
+
+            transform: translateY(var(--list-offset, 50vh));
+
+        }
+
+
+        /* =========================================
+           WORK LIST ITEM
+           ========================================= */
+
+        .work-list-item {
+            opacity: 1;
+
+            pointer-events: none;
+
+            transition:
+                opacity var(--transition-time) linear;
+        }
+
+        .work-list-button {
+            display: inline-flex;
+
+            align-items: baseline;
+
+            gap: 7px;
+
+            text-align: left;
+
+            font-size: 15px;
+            font-style: italic;
+            font-weight: 200;
+            line-height: 1.3;
+
+            pointer-events: auto;
+        }
+
+        .work-number {
+            flex-shrink: 0;
+        }
+
+        .work-name {
+            display: inline;
+        }
+
+        .work-price {
+            margin-left: 0.35em;
+        }
+
+
+        /* =========================================
+           IMAGE STAGE
+           ========================================= */
+
+        .works-stage {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+
+        /* =========================================
+           INDIVIDUAL WORK
+           ========================================= */
+
+        .work-image {
+            position: absolute;
+
+            left: var(--x);
+            top: var(--y);
+
+            width: var(--width);
+
+            transform: translateX(-50%);
+
+            opacity: 1;
+
+            transition:
+                opacity var(--transition-time) linear;
+
+            z-index: 1;
+        }
+
+
+        /* =========================================
+           IMAGE CONTAINER
+           ========================================= */
+
+        .work-image-box {
+            position: relative;
+
+            display: block;
+
+            width: 100%;
+
+            aspect-ratio: 3 / 4;
+
+            isolation: isolate;
+        }
+
+        .work-image-box img {
+            position: absolute;
+
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
+
+            pointer-events: none;
+        }
+
+
+        /* =========================================
+           DEFAULT IMAGE
+           ========================================= */
+
+        .image-default {
+            opacity: 1;
+            z-index: 1;
+        }
+
+
+        /* =========================================
+           HOVER IMAGE
+           ========================================= */
+
+        .image-hover {
+            opacity: 0;
+            z-index: 2;
+
+            transition:
+                opacity var(--transition-time) linear;
+        }
+
+
+        /* =========================================
+           ACTIVE STATE
+           ========================================= */
+
+        body.has-active .work-image {
+            opacity: var(--inactive-opacity);
+        }
+
+        body.has-active .work-list-item {
+            opacity: var(--inactive-text-opacity);
+        }
+
+        body.has-active .work-image.is-active,
+        body.has-active .work-list-item.is-active {
+            opacity: 1;
+        }
+
+
+        /* 图片解码完成后才开始渐变 */
+
+        .work-image.is-active.show-hover
+        .image-hover {
+            opacity: 1;
+        }
+
+        .work-image.is-active {
+            z-index: 10;
+        }
+
+
+        /* =========================================
+           HEADER FADE
+           ========================================= */
+
+        body.has-active .header-logo,
+        body.has-active .navigation a:not(.current) {
+            opacity: var(--inactive-opacity);
+        }
+
+
+        /* =========================================
+           KEYBOARD
+           ========================================= */
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 1px solid currentColor;
+            outline-offset: 5px;
+        }
+
+
+        /* =========================================
+           FOOTER VISIBLE
+           进入页脚时隐藏左侧目录
+           ========================================= */
+
+        body.footer-visible .works-index {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        body.footer-visible .work-list-button {
+            pointer-events: none;
+        }
+
+
+        /* =========================================
+           MOBILE
+           ========================================= */
+
+        @media (max-width: 700px) {
+
+
+            /* 手机端作品目录 */
+
+            .works-index {
+                position: relative;
+
+                top: auto;
+                left: auto;
+
+                transform: none;
+
+                width: 90%;
+
+                max-height: none;
+
+                margin: 6vw auto 8vw;
+
+                overflow: visible;
+            }
+
+            .works-list {
+                display: grid;
+
+                grid-template-columns: 1fr 1fr;
+
+                column-gap: 4vw;
+                row-gap: 10px;
+            }
+
+            .work-list-button {
+                font-size: 13px;
+            }
+
+            .work-image {
+                left: var(--mobile-x);
+                top: var(--mobile-y);
+
+                width: var(--mobile-width);
+            }
+
+            .loading-logo {
+                width: 90px;
+            }
+
+
+            /* 手机端目录不需要隐藏 */
+
+            body.footer-visible .works-index {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            body.footer-visible .work-list-button {
+                pointer-events: auto;
+            }
+
+        }
+        /* =========================================
+        MOBILE SYNCHRONIZED WORKS LAYOUT
+        ========================================= */
+
+        @media (max-width: 700px) {
+
+            :root {
+                --mobile-header-height: max(65px, 17vw);
+                --mobile-product-width: 55vw;
+                --mobile-product-gap: 5vw;
+                --mobile-index-gap: 16px;
+            }
+
+
+            /* 固定顶部导航 */
+
+
+            .works-page {
+                padding-top: var(--mobile-header-height);
+            }
+
+
+            /* 左侧固定目录区域 */
+
+            .works-index {
+                position: fixed;
+
+                top: 0;
+                left: 5vw;
+
+                width: 39vw;
+
+                height: 100vh;
+                height: 100dvh;
+
+                max-height: none;
+
+                margin: 0;
+
+                transform: none;
+
+                overflow: hidden;
+
+                z-index: 30;
+
+                pointer-events: none;
+
+                clip-path: inset(
+                    var(--mobile-header-height) 0 0 0
+                );
+            }
+
+
+            /* 左侧单列目录 */
+
+            .works-list {
+                position: absolute;
+
+                top: 0;
+                left: 0;
+
+                width: 100%;
+
+                display: flex;
+
+                flex-direction: column;
+
+                gap: var(--mobile-index-gap);
+
+                transform: translateY(
+                    var(--list-offset, 50vh)
+                );
+
+                transition: none;
+            }
+
+
+            /* 商品名称透明度 */
+
+            .works-index .work-list-item,
+            body.has-active .works-index .work-list-item,
+            body.has-active .works-index .work-list-item.is-active {
+
+                opacity: var(--mobile-opacity, 0);
+
+                transition: none;
+            }
+
+
+            .work-list-button {
+                font-size: 13px;
+
+                font-weight: 400;
+
+                font-style: italic;
+
+                line-height: 1.3;
+
+                gap: 5px;
+            }
+
+
+            .work-list-item:not(.mobile-visible)
+            .work-list-button {
+                pointer-events: none;
+            }
+
+
+            /* 右侧商品单列排列 */
+
+            .works-stage {
+                position: relative;
+
+                width: var(--mobile-product-width);
+
+                margin-left: auto;
+                margin-right: 1vw;
+
+                display: flex;
+
+                flex-direction: column;
+
+                align-items: center;
+
+                gap: var(--mobile-product-gap);
+
+                min-height: 0;
+
+                height: auto !important;
+
+                padding-top: var(--mobile-stage-top, 0px);
+
+                padding-bottom: var(--mobile-stage-bottom, 0px);
+            }
+
+
+            /* 取消电脑端散点坐标 */
+
+            .work-image {
+                position: relative;
+
+                top: auto;
+                left: auto;
+
+                width: 100%;
+
+                transform: none;
+
+                flex-shrink: 0;
+            }
+
+
+            /* 保留原图比例 */
+
+            .work-image-box {
+                width: 100%;
+
+                aspect-ratio: 3 / 4;
+            }
+
+
+            /* 手机端滚动时不淡化右侧图片 */
+
+            body.has-active .work-image {
+                opacity: 1;
+            }
+
+
+            /* 手机端导航始终清晰 */
+
+            body.has-active .header-logo,
+            body.has-active .navigation a {
+                opacity: 1;
+            }
+
+
+            /* 进入页脚时隐藏左侧目录 */
+
+            body.footer-visible .works-index {
+                opacity: 0;
+                visibility: hidden;
+            }
+
+
+            body.footer-visible .work-list-button {
+                pointer-events: none;
+            }
+
+        }
+        /* =========================================
+        MOBILE WORKS REFINEMENT
+        ========================================= */
+
+        @media (max-width: 700px) {
+
+            :root {
+
+                /* 商品图片大小 */
+                --mobile-product-width: 62vw;
+
+                /* 商品图片上下间距 */
+                --mobile-product-gap: 1vw;
+
+                /* 左侧文字行距 */
+                --mobile-index-gap: 35px;
+
+            }
+
+
+            /* 右侧商品区域 */
+
+            .works-stage {
+
+                width: var(--mobile-product-width);
+
+                margin-right: 0;
+
+                gap: var(--mobile-product-gap);
+
+            }
+
+
+            /* 左侧目录 */
+
+            .works-index {
+
+                left: 5vw;
+
+                width: 40vw;
+
+            }
+
+
+            /* 选中时显示下划线 */
+
+            .work-list-item.is-active .work-name {
+
+                text-decoration: underline;
+
+                text-decoration-thickness: 1px;
+
+                text-underline-offset: 3px;
+
+            }
+
+
+            /* 取消手机点击时的焦点外框 */
+
+            .work-image-box:focus:not(:focus-visible),
+            .work-list-button:focus:not(:focus-visible) {
+
+                outline: none;
+
+            }
+
+        }
+      /* 电脑端商品名称透明度渐变 */
+
+@media (min-width: 701px) {
+
+    .works-index .work-list-item {
+        opacity: var(--desktop-opacity, 1);
+    }
+
+    /* 悬浮时保留原来的淡化效果 */
+    body.has-active .works-index .work-list-item {
+        opacity: calc(var(--desktop-opacity, 1) * 0.2);
+    }
+
+    body.has-active .works-index .work-list-item.is-active {
+        opacity: 1;
+    }
+
+    /* 防止透明文字遮挡商品图片的交互 */
+    .work-list-item.desktop-hidden:not(.is-active) .work-list-button {
+        pointer-events: none;
+    }
+
+}

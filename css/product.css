@@ -1,0 +1,671 @@
+:root {
+            --background: #f5f2eb;
+            --text-color: #111111;
+
+            --page-width: 84%;
+            --content-width: 89%;
+
+            --buy-width: 220px;
+            --request-width: 300px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+
+            background: var(--background);
+            color: var(--text-color);
+
+            font-family: "Gill Sans", Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.2;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+            color: inherit;
+
+            background: transparent;
+            border: none;
+
+            padding: 0;
+
+            cursor: pointer;
+            border-radius: 0;
+
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button:focus-visible {
+            outline: 1px solid currentColor;
+            outline-offset: 3px;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+
+            a:hover {
+                text-decoration: underline;
+                text-underline-offset: 3px;
+            }
+
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+
+        /* =========================
+           PRODUCT PAGE
+        ========================= */
+
+        .product-page {
+            width: var(--page-width);
+
+            margin: 65px auto 0;
+        }
+
+        .product-title {
+            margin: 0 0 48px;
+
+            font-size: 22px;
+            font-weight: normal;
+
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+
+        /* =========================
+           HORIZONTAL IMAGE GALLERY
+           横向拖动图片列表
+        ========================= */
+
+        .product-gallery {
+            display: flex;
+
+            width: 100%;
+
+            gap: clamp(8px, 1.4vw, 18px);
+
+            overflow-x: auto;
+            overflow-y: hidden;
+
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+
+            overscroll-behavior-x: contain;
+
+            user-select: none;
+            -webkit-user-select: none;
+
+            -webkit-overflow-scrolling: touch;
+
+            touch-action: auto;
+        }
+
+        .product-gallery::-webkit-scrollbar {
+            display: none;
+        }
+
+        .product-gallery img {
+            display: block;
+
+            /* 控制图片的大小 */
+
+            flex: 0 0 41.3%;
+
+            width: 41.3%;
+
+            aspect-ratio: 3 / 4;
+
+            object-fit: contain;
+            object-position: center;
+
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+
+            .product-gallery {
+                cursor: grab;
+            }
+
+            .product-gallery.is-dragging {
+                cursor: grabbing;
+            }
+
+        }
+
+        .product-gallery:focus-visible {
+            outline: 1px solid currentColor;
+            outline-offset: 5px;
+        }
+
+
+        /* =========================
+           DESCRIPTION + BUY
+           左侧介绍 / 右侧购买
+        ========================= */
+
+        .product-information {
+            width: var(--content-width);
+
+            display: grid;
+
+            grid-template-columns:
+                54% minmax(0, 1fr);
+
+            align-items: start;
+
+            margin-top: 55px;
+        }
+
+        .product-description {
+            padding-right: 25px;
+
+            font-size: 15px;
+            line-height: 1.25;
+
+            white-space: pre-line;
+        }
+
+
+        /* =========================
+           BUY THIS PIECE
+        ========================= */
+
+        .purchase-section {
+            width: min(100%, var(--buy-width));
+        }
+
+        .buy-heading {
+            display: flex;
+
+            justify-content: space-between;
+            align-items: baseline;
+
+            gap: 12px;
+
+            padding-right: 22px;
+
+            margin-bottom: 8px;
+        }
+
+        .buy-heading h2 {
+            margin: 0;
+
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .buy-price {
+            font-size: 15px;
+            font-weight: bold;
+
+            white-space: nowrap;
+        }
+
+        .buy-layout {
+            display: grid;
+
+            grid-template-columns:
+                35% minmax(0, 1fr);
+
+            align-items: start;
+        }
+
+        .buy-color-label {
+            padding-top: 2px;
+        }
+
+        .buy-color-name {
+            margin-bottom: 5px;
+        }
+
+
+        /* =========================
+           COLOR CARDS
+        ========================= */
+
+        .option-card {
+            min-height: 48px;
+
+            border-radius: 6px;
+
+            padding: 6px 8px 5px;
+
+            display: flex;
+
+            flex-direction: column;
+            justify-content: space-between;
+
+            gap: 5px;
+
+            font-size: 14px;
+        }
+
+        .size-row {
+            display: flex;
+
+            justify-content: flex-start;
+            align-items: center;
+
+            gap: 15px;
+
+            flex-wrap: wrap;
+        }
+
+        .action-row {
+            display: flex;
+
+            justify-content: flex-end;
+        }
+
+        .action-button,
+        .size-button {
+            text-decoration: none;
+
+            text-decoration-thickness: 1px;
+            text-decoration-color: currentColor;
+
+            text-underline-offset: 3px;
+        }
+
+
+        /* 购买和 Request 的悬浮下划线 */
+
+        @media (hover: hover) and (pointer: fine) {
+
+            .action-button:hover {
+                text-decoration: underline;
+            }
+
+        }
+
+
+        /* 尺码只有点击选中时才有下划线 */
+
+        .size-button[aria-pressed="true"] {
+
+            text-decoration: underline;
+
+        }
+
+
+        /* =========================
+           CUSTOMIZED REQUEST
+        ========================= */
+
+        .request-section {
+            width: var(--content-width);
+
+            margin-top: 110px;
+            padding-top: 12px;
+
+            border-top: 1px solid rgba(0, 0, 0, 0.2);
+        }
+
+        .request-heading-row {
+            display: flex;
+
+            justify-content: space-between;
+            align-items: baseline;
+
+            gap: 20px;
+
+            padding-right: 15%;
+
+            margin-bottom: 12px;
+        }
+
+        .request-heading {
+            margin: 0;
+
+            font-size: 15px;
+            line-height: 1.25;
+
+            font-weight: bold;
+        }
+
+        .request-price {
+            font-size: 15px;
+            font-weight: bold;
+
+            white-space: nowrap;
+        }
+
+        .request-options {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            width: min(100%, var(--request-width));
+
+            column-gap: 10px;
+            row-gap: 15px;
+        }
+
+        .request-color-name {
+            margin-bottom: 4px;
+
+            padding-left: 5px;
+        }
+
+        .request-note {
+            margin-top: 20px;
+
+            font-weight: bold;
+            line-height: 1.25;
+        }
+
+
+        /* =========================
+           SIZE CHART
+        ========================= */
+
+        .size-chart {
+            width: 60%;
+
+            max-width: 560px;
+
+            margin-top: 80px;
+        }
+
+        .size-chart img {
+            display: block;
+
+            width: 100%;
+            height: auto;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media screen and (max-width: 700px) {
+
+            :root {
+                --page-width: 90%;
+                --content-width: 100%;
+
+                --buy-width: 220px;
+                --request-width: 300px;
+            }
+
+            body {
+                font-size: 14px;
+            }
+
+
+            /* 固定顶部导航栏 */
+
+
+            /* 商品标题 */
+
+            .product-page {
+                margin-top: calc(max(65px, 17vw) + 30px);
+            }
+
+            .product-title {
+                margin-bottom: 30px;
+
+                font-size: 20px;
+            }
+
+
+            /* 手机端图片更大 */
+
+            .product-gallery {
+                gap: 8px;
+            }
+
+            .product-gallery img {
+                flex: 0 0 83%;
+
+                width: 83%;
+            }
+
+
+            /* 商品介绍与购买区域 */
+
+            .product-information {
+                margin-top: 30px;
+
+                grid-template-columns: 1fr;
+
+                gap: 30px;
+            }
+
+            .product-description {
+                padding-right: 0;
+
+                font-size: 14px;
+            }
+
+            .buy-heading h2,
+            .buy-price {
+                font-size: 14px;
+            }
+
+
+            /* Request */
+
+            .request-section {
+                margin-top: 60px;
+            }
+
+            .request-heading-row {
+                padding-right: 0;
+
+                gap: 15px;
+            }
+
+            .request-heading,
+            .request-price {
+                font-size: 14px;
+            }
+
+            .request-note {
+                margin-top: 18px;
+            }
+
+
+            /* 尺码图 */
+
+            .size-chart {
+                width: 90%;
+
+                max-width: 430px;
+
+                margin-top: 65px;
+            }
+
+        }
+/* =========================
+   扩大电脑端图片滑动区域
+========================= */
+
+        @media screen and (min-width: 701px) {
+
+            .product-gallery {
+
+                width: calc(100% + 7vw);
+
+                margin-left: -3.5vw;
+
+            }
+
+            .product-gallery img {
+
+                flex: 0 0 37.8%;
+
+                width: 37.8%;
+
+            }
+
+        }
+        /* =========================================
+   PRODUCT LAYOUT REFINEMENT
+========================================= */
+
+
+/* 取消现货颜色文字 */
+
+.buy-color-label,
+.buy-color-name {
+
+    display: none;
+
+}
+
+
+/* 取消原有颜色文字占用的列 */
+
+.buy-layout {
+
+    display: block;
+
+}
+
+
+/* 现货购买色块 */
+
+.buy-layout .option-card {
+
+    width: min(100%, 145px);
+
+    border-radius: 12px;
+
+}
+
+
+/* Buy This Piece 标题 */
+
+.buy-heading {
+
+    padding-left: 6px;
+
+    padding-right: 0;
+
+    margin-bottom: 12px;
+
+}
+
+
+/* 定制价格对齐右侧 */
+
+.request-heading-row {
+
+    padding-right: 0;
+
+}
+
+
+/* =========================================
+   DESKTOP
+========================================= */
+
+@media screen and (min-width: 701px) {
+
+
+    /* 图片区域进一步加宽 */
+
+    .product-gallery {
+
+        width: calc(100% + 8.4vw);
+
+        margin-left: -4.2vw;
+
+    }
+
+    .product-gallery img {
+
+        flex: 0 0 37.8%;
+
+        width: 37.8%;
+
+    }
+
+
+    /* 商品描述变宽，购买区域右移 */
+
+    .product-information {
+
+        grid-template-columns:
+
+            66% minmax(0, 1fr);
+
+    }
+
+
+    /* 现货购买区域撑满右侧 */
+
+    .purchase-section {
+
+        width: 100%;
+
+    }
+
+
+    /* 保证两个价格右对齐 */
+
+    .buy-heading,
+    .request-heading-row {
+
+        justify-content: space-between;
+
+        padding-right: 0;
+
+    }
+
+}
+/* 隐藏顶部商品名称 */
+
+.product-title {
+    display: none;
+}
+/* 商品图片：统一高度，宽度自适应 */
+
+#product-gallery {
+    align-items: flex-start;
+}
+
+#product-gallery img {
+    flex: 0 0 auto;
+    height: 46.6vw;
+    width: auto;
+    max-width: none;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: contain;
+    display: block;
+}
+
+/* 手机端适配 */
+
+@media (max-width: 768px) {
+    #product-gallery img {
+        height: 102vw;
+        width: auto;
+        flex: 0 0 auto;
+        aspect-ratio: auto;
+    }
+}
+    
+/* Reserve the gallery height before the first image finishes loading. */
+#product-gallery { min-height: 46.6vw; }
+@media (max-width: 768px) { #product-gallery { min-height: 102vw; } }

@@ -14,484 +14,19 @@
           href="./knotworks/logo.PNG"
           as="image">
 
-    <style>
-
-        /* =========================================
-           FONT
-           ========================================= */
-
-        @font-face {
-            font-family: "Gill Sans";
-            src: url("./knotworks/GillSans.ttc");
-            font-weight: 400;
-            font-style: normal;
-            font-display: swap;
-        }
-
-
-        /* =========================================
-           GLOBAL SETTINGS
-           ========================================= */
-
-        :root {
-            --background: #f5f4ee;
-            --text-color: #243638;
-
-            --page-margin: 1.35vw;
-            --image-gap: 1vw;
-
-            --mobile-header-height: max(65px, 17vw);
-            --mobile-image-gap: 3vw;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            width: 100%;
-            min-height: 100vh;
-
-            background-color: var(--background);
-            color: var(--text-color);
-
-            font-family: "Gill Sans",
-                         "Gill Sans MT",
-                         "Helvetica Neue",
-                         Arial,
-                         sans-serif;
-
-            font-weight: 400;
-            overflow-x: hidden;
-        }
-
-        img {
-            display: block;
-            max-width: 100%;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-
-        /* =========================================
-           LOADING SCREEN
-           ========================================= */
-
-        .loading-screen {
-            position: fixed;
-            inset: 0;
-
-            width: 100%;
-            height: 100%;
-
-            background-color: var(--background);
-
-            display: flex;
-            justify-content: center;
-            align-items: center;
-
-            z-index: 9999;
-
-            opacity: 1;
-            visibility: visible;
-
-            transition:
-                opacity 0.3s ease,
-                visibility 0.3s ease;
-        }
-
-        .loading-logo {
-            width: clamp(85px, 11vw, 220px);
-            height: auto;
-            object-fit: contain;
-
-            animation:
-                logo-breathing 1.8s ease-in-out infinite;
-        }
-
-        @keyframes logo-breathing {
-
-            0%, 100% {
-                opacity: 1;
-            }
-
-            50% {
-                opacity: 0.3;
-            }
-
-        }
-
-        .loading-screen.loaded {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        body.is-loading {
-            overflow: hidden;
-        }
-
-
-        /* =========================================
-           HEADER
-           ========================================= */
-
-
-        /* =========================================
-           NAVIGATION
-           ========================================= */
-
-
-        /* =========================================
-           HEADER LOGO
-           ========================================= */
-
-
-        /* =========================================
-           MAIN CONTENT
-           ========================================= */
-
-        .main-content {
-            width: 100%;
-
-            padding-left: var(--page-margin);
-            padding-right: var(--page-margin);
-        }
-
-        .image-block {
-            display: block;
-            height: auto;
-
-            margin-bottom: var(--image-gap);
-        }
-
-        .image-block picture {
-            display: block;
-            width: 100%;
-        }
-
-        .image-block img {
-            width: 100%;
-            height: auto;
-
-            object-fit: contain;
-        }
-
-
-        /* =========================================
-           DESKTOP IMAGE LAYOUT
-           电脑端保持原来的错落排版
-           ========================================= */
-
-        /* IMAGE 01 */
-
-        .image-01 {
-            width: 100%;
-            margin-left: 0;
-            margin-right: 0;
-        }
-
-
-        /* IMAGE 02 */
-
-        .image-02 {
-            width: 74.7%;
-
-            margin-left: 0;
-            margin-right: auto;
-
-            margin-bottom: 0.65vw;
-        }
-
-
-        /* IMAGE 03 */
-
-        .image-03 {
-            width: 78%;
-
-            margin-left: auto;
-            margin-right: 0;
-        }
-
-
-        /* IMAGE 04 */
-
-        .image-04 {
-            width: 100%;
-
-            margin-left: 0;
-            margin-right: 0;
-
-            margin-bottom: 1.8vw;
-        }
-
-
-        /* =========================================
-           ABOUT US SECTION
-           ========================================= */
-
-        .about-section {
-            display: grid;
-            grid-template-columns: 40% 60%;
-
-            width: 100%;
-            align-items: start;
-        }
-
-        .about-title {
-            display: flex;
-
-            justify-content: flex-end;
-            align-items: flex-start;
-
-            padding-right: 2.8vw;
-
-            font-size: 18px;
-font-style: italic;
-font-weight: 400;
-            line-height: 1.2;
-        }
-
-        .about-title a:hover,
-        .about-title a:focus-visible {
-            text-decoration: underline;
-            text-decoration-thickness: 1px;
-            text-underline-offset: 4px;
-        }
-
-        .about-image {
-            width: 100%;
-            padding-left: 1vw;
-        }
-
-        .about-image img {
-            width: 100%;
-            height: auto;
-            object-fit: contain;
-        }
-
-
-        /* =========================================
-           SHARED FOOTER
-           ========================================= */
-
-        .site-footer {
-            width: 100%;
-
-            padding: 10vw 8.7vw 20px;
-
-            font-size: 15px;
-            font-weight: 400;
-            font-style: normal;
-            line-height: 1.3;
-
-            background-color: var(--background);
-        }
-
-        .footer-content {
-            display: grid;
-
-            grid-template-columns:
-                30% 30% 40%;
-
-            align-items: start;
-        }
-
-        .footer-logo img {
-            width: 7.2vw;
-            height: auto;
-        }
-
-        .footer-contact,
-        .footer-links {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-        }
-
-        .footer-location {
-            margin-top: 20px;
-        }
-
-        .footer-bottom {
-            margin-top: 8vw;
-        }
-
-        .site-footer a:hover,
-        .site-footer a:focus-visible {
-            text-decoration: underline;
-            text-decoration-thickness: 1px;
-            text-underline-offset: 3px;
-        }
-
-
-        /* =========================================
-           MOBILE
-           以下设置仅影响手机端
-           ========================================= */
-
-        @media (max-width: 700px) {
-
-
-            /* FIXED HEADER */
-
-
-            /* 为固定导航栏预留空间 */
-
-            .main-content {
-                padding-top: var(--mobile-header-height);
-            }
-
-
-            /* LOGO */
-
-
-            /* NAVIGATION */
-
-
-            /* =====================================
-               MOBILE IMAGE LAYOUT
-               所有图片统一通栏
-               ===================================== */
-
-            .image-01,
-            .image-02,
-            .image-03,
-            .image-04 {
-
-                width: 100%;
-
-                margin-left: 0;
-                margin-right: 0;
-
-                margin-bottom: var(--mobile-image-gap);
-
-            }
-
-            .image-block picture {
-                display: block;
-                width: 100%;
-            }
-
-            .image-block img {
-
-                width: 100%;
-                height: auto;
-
-                object-fit: contain;
-
-            }
-
-
-            /* =====================================
-               MOBILE ABOUT US
-               第五张图片同样通栏
-               ===================================== */
-
-            .about-section {
-
-                display: flex;
-
-                flex-direction: column;
-
-                width: 100%;
-
-                gap: var(--mobile-image-gap);
-
-            }
-
-            .about-title {
-
-                width: 100%;
-
-                justify-content: flex-end;
-
-                padding-right: 0;
-
-                font-size: 14px;
-
-            }
-
-            .about-image {
-
-                width: 100%;
-
-                padding-left: 0;
-
-            }
-
-            .about-image img {
-
-                width: 100%;
-                height: auto;
-
-                object-fit: contain;
-
-            }
-
-
-            /* LOADING */
-
-            .loading-logo {
-                width: 90px;
-            }
-
-
-            /* FOOTER */
-
-            .site-footer {
-                padding: 60px 5vw 20px;
-                font-size: 11px;
-            }
-
-            .footer-content {
-                grid-template-columns:
-                    23% 39% 38%;
-            }
-
-            .footer-logo img {
-                width: 12vw;
-            }
-
-            .footer-location {
-                margin-top: 15px;
-            }
-
-            .footer-bottom {
-                margin-top: 50px;
-            }
-
-        }
-
-
-        /* =========================================
-           REDUCED MOTION
-           ========================================= */
-
-        @media (prefers-reduced-motion: reduce) {
-
-            .loading-logo {
-                animation: none;
-            }
-
-            .loading-screen,
-
-
-        }
-
-    </style>
-
-    <link rel="stylesheet" href="./header.css">
-
+    <link rel="preload" href="./knotworks/GillSans.ttc" as="font" crossorigin>
+    <link rel="preload" href="./js/header.js" as="script">
+    <link rel="preload" href="./js/footer.js" as="script">
+    <link rel="stylesheet" href="./css/global.css">
+    <link rel="stylesheet" href="./css/index.css">
+
+    <link rel="stylesheet" href="./css/header.css">
+
+    <link rel="stylesheet" href="./css/footer.css">
 </head>
 
 
-<body class="is-loading">
+<body class="is-loading" data-page="index">
 
 
     <!-- =========================================
@@ -510,8 +45,8 @@ font-weight: 400;
     </div>
 
     <noscript>
-
         <style>
+            html:has(body.is-loading) { overflow-y: auto; }
 
             .loading-screen {
                 display: none;
@@ -531,6 +66,8 @@ font-weight: 400;
          ========================================= -->
 
     <header class="site-header">
+        <script src="./js/header.js"></script>
+        <noscript>
 
         <nav class="navigation nav-left">
 
@@ -562,6 +99,7 @@ font-weight: 400;
             <a href="#" data-cart-open>bag (<span data-cart-count>0</span>)</a>
         </nav>
 
+    </noscript>
     </header>
 
 
@@ -676,6 +214,8 @@ font-weight: 400;
          ========================================= -->
 
     <footer class="site-footer">
+        <script src="./js/footer.js"></script>
+        <noscript>
 
         <div class="footer-content">
 
@@ -740,6 +280,7 @@ font-weight: 400;
             @knotworks.eu
         </div>
 
+    </noscript>
     </footer>
 
 
@@ -747,103 +288,9 @@ font-weight: 400;
          LOADING SCRIPT
          ========================================= -->
 
-    <script>
-
-        const loadingScreen =
-            document.getElementById("loadingScreen");
-
-        let loadingFinished = false;
-
-
-        function finishLoading() {
-
-            if (loadingFinished) return;
-
-            loadingFinished = true;
-
-            loadingScreen.classList.add("loaded");
-
-            document.body.classList.remove("is-loading");
-
-            setTimeout(() => {
-
-                loadingScreen.remove();
-
-            }, 300);
-
-        }
-
-
-        /* 等待当前设备对应的首张图片 */
-
-        const firstImage =
-            document.querySelector(".image-01 img");
-
-
-        async function preparePage() {
-
-            try {
-
-                if (firstImage) {
-
-                    if (!firstImage.complete) {
-
-                        await new Promise(resolve => {
-
-                            firstImage.addEventListener(
-                                "load",
-                                resolve,
-                                { once: true }
-                            );
-
-                            firstImage.addEventListener(
-                                "error",
-                                resolve,
-                                { once: true }
-                            );
-
-                            if (firstImage.complete) {
-                                resolve();
-                            }
-
-                        });
-
-                    }
-
-                    if (
-                        firstImage.naturalWidth &&
-                        typeof firstImage.decode === "function"
-                    ) {
-
-                        await firstImage.decode();
-
-                    }
-
-                }
-
-            } catch (error) {
-
-                console.warn("Image loading:", error);
-
-            }
-
-            finishLoading();
-
-        }
-
-
-        /* 没有最短等待时间 */
-
-        preparePage();
-
-
-        /* 最长等待时间保护 */
-
-        setTimeout(finishLoading, 8000);
-
-    </script>
-<script src="./shopify-config.js"></script>
-<script src="./cart.js"></script>
+    <script src="./js/index.js"></script>
+<script src="./js/shopify-config.js"></script>
+<script src="./js/cart.js"></script>
 </body>
 
 </html>

@@ -1,9 +1,5 @@
 /* Shared KnotWorks header — desktop and mobile.
    Works is the visual reference; page-specific layout stays in each page. */
-html {
-    scrollbar-gutter: stable;
-}
-
 .site-header {
     box-sizing: border-box;
     position: relative;

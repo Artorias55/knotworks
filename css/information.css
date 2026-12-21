@@ -1,14 +1,4 @@
-/* =========================================
-   FONT
-   ========================================= */
 
-@font-face {
-    font-family: "Gill Sans";
-    src: url("./knotworks/GillSans.ttc");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
 
 
 /* =========================================
@@ -206,50 +196,6 @@ a:focus-visible {
 
 
 /* =========================================
-   FOOTER
-   ========================================= */
-
-.site-footer {
-    width: 100%;
-
-    padding:
-        clamp(180px, 33vw, 320px)
-        var(--page-margin)
-        35px;
-
-    font-size: 15px;
-    font-weight: 400;
-    line-height: 1.25;
-}
-
-.footer-content {
-    display: grid;
-    grid-template-columns: 30% 30% 40%;
-    align-items: start;
-}
-
-.footer-logo img {
-    width: 7.2vw;
-    height: auto;
-}
-
-.footer-contact,
-.footer-links {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.footer-location {
-    margin-top: 20px;
-}
-
-.footer-bottom {
-    margin-top: 8vw;
-}
-
-
-/* =========================================
    MOBILE
    ========================================= */
 
@@ -279,28 +225,6 @@ a:focus-visible {
         margin-top: calc(
             var(--header-height) + 35px
         );
-    }
-
-    .site-footer {
-        padding: 110px 5vw 25px;
-
-        font-size: 11px;
-    }
-
-    .footer-content {
-        grid-template-columns: 23% 39% 38%;
-    }
-
-    .footer-logo img {
-        width: 12vw;
-    }
-
-    .footer-location {
-        margin-top: 15px;
-    }
-
-    .footer-bottom {
-        margin-top: 50px;
     }
 
 }
