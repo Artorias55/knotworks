@@ -1,0 +1,383 @@
+/* =========================================
+   FONT
+   ========================================= */
+
+@font-face {
+    font-family: "Gill Sans";
+    src: url("./knotworks/GillSans.ttc");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* =========================================
+   GLOBAL SETTINGS
+   ========================================= */
+
+:root {
+    --background: #f5f4ee;
+    --text-color: #243638;
+
+    --page-margin: 8.7vw;
+    --header-height: 12.85vw;
+
+    --body-font-size: 15px;
+    --body-line-height: 1.25;
+
+    --content-indent: 20px;
+    --paragraph-gap: 1.25em;
+    --section-gap: 5.2em;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--background);
+    color: var(--text-color);
+
+    font-family: "Gill Sans",
+                 "Gill Sans MT",
+                 Arial,
+                 sans-serif;
+
+    font-size: var(--body-font-size);
+    font-weight: 400;
+    line-height: var(--body-line-height);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+.site-header {
+    position: relative;
+
+    width: 100%;
+    height: var(--header-height);
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    align-items: center;
+
+    background-color: var(--background);
+    z-index: 100;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+
+    font-size: 15px;
+    font-style: italic;
+    font-weight: 400;
+}
+
+.nav-left {
+    justify-content: flex-start;
+    padding-left: 9.5vw;
+    gap: 5vw;
+}
+
+.nav-right {
+    justify-content: flex-end;
+    padding-right: 18.5vw;
+}
+
+.navigation a {
+    position: relative;
+    white-space: nowrap;
+    padding-bottom: 3px;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-logo img {
+    width: 11vw;
+    max-height: 10vw;
+    height: auto;
+    object-fit: contain;
+}
+
+
+/* =========================================
+   INFORMATION PAGE
+   ========================================= */
+
+.information-page {
+    flex: 1;
+
+    margin-left: var(--page-margin);
+    margin-top: clamp(45px, 5.7vw, 100px);
+
+    width: 63vw;
+    max-width: 74ch;
+}
+
+
+/* Warranty 使用较窄的正文栏 */
+
+.warranty-page {
+    width: 53vw;
+    max-width: 62ch;
+}
+
+
+/* =========================================
+   TYPOGRAPHY
+   ========================================= */
+
+.page-title,
+.section-title,
+.subsection-title {
+    font-size: inherit;
+    font-weight: 400;
+    line-height: inherit;
+}
+
+.page-title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+
+    margin-bottom: var(--paragraph-gap);
+}
+
+.section-title {
+    margin-bottom: var(--paragraph-gap);
+}
+
+.information-section + .information-section {
+    margin-top: var(--section-gap);
+}
+
+
+/* 正文缩进 */
+
+.section-content {
+    padding-left: var(--content-indent);
+}
+
+
+/* 段落间距与换行控制 */
+
+.information-page p,
+.information-page li,
+.information-page h1,
+.information-page h2,
+.information-page h3 {
+
+    hyphens: none;
+    -webkit-hyphens: none;
+
+    word-break: normal;
+    overflow-wrap: normal;
+
+    text-wrap: pretty;
+
+    orphans: 2;
+    widows: 2;
+}
+
+.information-page p {
+    margin-bottom: var(--paragraph-gap);
+}
+
+.information-page p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   CARE INSTRUCTION LISTS
+   ========================================= */
+
+.care-group {
+    margin-top: var(--paragraph-gap);
+}
+
+.subsection-title {
+    margin-bottom: 0.85em;
+}
+
+.care-list {
+    list-style: none;
+    padding: 0;
+}
+
+.care-list li {
+    position: relative;
+    padding-left: 0.6em;
+}
+
+.care-list li::before {
+    content: "-";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+
+/* 防止最后两个单词被拆开 */
+
+.keep-together {
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.site-footer {
+    width: 100%;
+
+    padding:
+        clamp(180px, 33vw, 320px)
+        var(--page-margin)
+        35px;
+
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 30% 30% 40%;
+    align-items: start;
+}
+
+.footer-logo img {
+    width: 7.2vw;
+    height: auto;
+}
+
+.footer-contact,
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-location {
+    margin-top: 20px;
+}
+
+.footer-bottom {
+    margin-top: 8vw;
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 700px) {
+
+    :root {
+        --page-margin: 7vw;
+        --header-height: max(65px, 17vw);
+
+        --body-font-size: 14px;
+        --body-line-height: 1.35;
+
+        --content-indent: 12px;
+        --paragraph-gap: 1.2em;
+        --section-gap: 4em;
+    }
+
+    .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+    }
+
+    .header-logo img {
+        width: 13vw;
+        max-height: 13vw;
+    }
+
+    .navigation {
+        font-size: 11px;
+    }
+
+    .nav-left {
+        padding-left: 5vw;
+        gap: 4vw;
+    }
+
+    .nav-right {
+        padding-right: 8vw;
+    }
+
+    .information-page,
+    .warranty-page {
+        width: auto;
+        max-width: none;
+
+        margin-left: var(--page-margin);
+        margin-right: var(--page-margin);
+
+        margin-top: calc(
+            var(--header-height) + 35px
+        );
+    }
+
+    .site-footer {
+        padding: 110px 5vw 25px;
+
+        font-size: 11px;
+    }
+
+    .footer-content {
+        grid-template-columns: 23% 39% 38%;
+    }
+
+    .footer-logo img {
+        width: 12vw;
+    }
+
+    .footer-location {
+        margin-top: 15px;
+    }
+
+    .footer-bottom {
+        margin-top: 50px;
+    }
+
+}
