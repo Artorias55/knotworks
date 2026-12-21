@@ -748,3 +748,52 @@ products["13"].requests = [
     { ...blackOption },
     { ...greyOption }
 ];
+/* =========================================
+   SHOPIFY PRODUCT HANDLES
+   ========================================= */
+
+const shopifyHandles = {
+
+    "01": "three-pockets-tee",
+
+    "02": "kaki-bowl-long-sleeve",
+
+    "03": "tree-guard-long-sleeve",
+
+    "04": "sauber-c9-raglan",
+
+    "05": "snow-leopard-tee",
+
+    "06": "palace-of-toil-long-sleeve",
+
+    "07": "zizhu-tote",
+
+    "09": "nothing-to-hold-waffle-long-sleeve",
+
+    "10": "palace-of-toil-tote",
+
+    "11": "calm-the-wind-long-sleeve",
+
+    "12": "earth-pocket-long-sleeve",
+
+    "13": "aircraft-study-tee",
+
+    "14": "tree-guard-tote",
+
+    "15": "zizhu-long-sleeve",
+
+    "16": "pick-pocket-tee",
+
+    "17": "rosso-alfa-tee"
+
+};
+
+Object.entries(shopifyHandles).forEach(([id, handle]) => {
+
+    if (products[id]) {
+
+        products[id].shopify = handle;
+
+    }
+
+});

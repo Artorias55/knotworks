@@ -5,7 +5,7 @@
    用法：
    1. 把这个文件放进 knotworks/ 文件夹
    2. 在 product.html、works.html、index.html 的 </body> 前加一行：
-      <script src="./knotworks/cart.js"></script>
+      <script src="./cart.js"></script>
       （product.html 里要放在 products.js 和页面自己的 <script> 后面）
    3. 在 products.js 里给每件作品加 shopify: "Shopify 商品的 handle"
    网上只卖现成的那一件；点 request 会打开一封写好的定做邮件
