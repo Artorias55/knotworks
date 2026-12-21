@@ -321,6 +321,18 @@ const Cart = {
    ----------------------------------------- */
 
 const STYLE = `
+.nav-right [data-cart-open] {
+    position: relative;
+    left: 40px;
+    white-space: nowrap;
+}
+
+/* 手机端间距 */
+@media (max-width: 768px) {
+    .nav-right [data-cart-open] {
+        left: 10px;
+    }
+}
     .kw-overlay { position: fixed; inset: 0; background: rgba(36,54,56,.25); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; z-index: 9000; }
     .kw-drawer { position: fixed; top: 0; right: 0; width: min(440px, 100%); height: 100%; display: flex; flex-direction: column;
         background: #f5f4ee; color: #243638; transform: translateX(100%); transition: transform .35s ease; z-index: 9001;

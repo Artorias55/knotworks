@@ -662,3 +662,69 @@ Object.entries(productButtonColors).forEach(
 
     }
 );
+/* =========================================
+   SIZE CHART FILES
+   共用尺码表
+   ========================================= */
+
+const sizeChartFiles = {
+
+    babyTee: "baby tee.png",
+
+    classicTee: "classic tee.png",
+
+    longSleeve: "Cropped Long sleeve.png",
+
+    distressedTee: "Distressed Tee.png",
+
+    tote: null
+
+};
+
+
+/* =========================================
+   PRODUCT SIZE TYPES
+   每件商品的版型
+   ========================================= */
+
+const productSizeTypes = {
+
+    "01": "classicTee",
+    "02": "longSleeve",
+    "03": "longSleeve",
+    "04": "longSleeve",
+    "05": "distressedTee",
+    "06": "longSleeve",
+    "07": "tote",
+    "08": "babyTee",
+    "09": "longSleeve",
+    "10": "tote",
+    "11": "longSleeve",
+    "12": "longSleeve",
+    "13": "distressedTee",
+    "14": "tote",
+    "15": "longSleeve",
+    "16": "classicTee",
+    "17": "babyTee"
+
+};
+
+
+/* =========================================
+   APPLY SIZE CHARTS
+   自动匹配尺码表
+   ========================================= */
+
+Object.entries(productSizeTypes).forEach(
+    ([id, sizeType]) => {
+
+        const product = products[id];
+
+        if (!product) return;
+
+        product.sizeType = sizeType;
+
+        product.sizeChart = sizeChartFiles[sizeType];
+
+    }
+);

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Posts — Knot Works</title>
+
+    <style>
+
+        @font-face {
+            font-family: "Gill Sans";
+            src: url("./knotworks/GillSans.ttc");
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --background: #f5f4ee;
+            --text-color: #243638;
+            --header-height: 12.85vw;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background: var(--background);
+            color: var(--text-color);
+            font-family: "Gill Sans", sans-serif;
+            font-size: 15px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* ==============================
+           HEADER
+           ============================== */
+
+        .site-header {
+            position: relative;
+            width: 100%;
+            height: var(--header-height);
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: center;
+            background: var(--background);
+            z-index: 100;
+        }
+
+        .navigation {
+            display: flex;
+            align-items: center;
+            font-size: 15px;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .nav-left {
+            justify-content: flex-start;
+            padding-left: 9.5vw;
+            gap: 5vw;
+        }
+
+        .nav-right {
+            justify-content: flex-end;
+            padding-right: 18.5vw;
+        }
+
+        .navigation a {
+            position: relative;
+            white-space: nowrap;
+            padding-bottom: 3px;
+        }
+
+        .navigation a:hover {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-logo img {
+            width: 11vw;
+            height: auto;
+            max-height: 10vw;
+            object-fit: contain;
+        }
+
+        /* ==============================
+           POSTS
+           ============================== */
+
+        .posts-page {
+            width: 100%;
+            min-height: calc(100vh - var(--header-height));
+            min-height: calc(100svh - var(--header-height));
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 0 20px;
+        }
+
+        .posts-message {
+            font-size: 18px;
+            font-weight: 400;
+            font-style: italic;
+            text-align: center;
+        }
+
+        /* ==============================
+           FOOTER
+           ============================== */
+
+        .site-footer {
+            width: 100%;
+            padding: 10vw 8.7vw 20px;
+            font-size: 15px;
+            line-height: 1.3;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 30% 30% 40%;
+            align-items: start;
+        }
+
+        .footer-logo img {
+            width: 7.2vw;
+            height: auto;
+        }
+
+        .footer-contact,
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .footer-location {
+            margin-top: 20px;
+        }
+
+        .site-footer a:hover {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .footer-bottom {
+            margin-top: 8vw;
+        }
+
+        /* ==============================
+           MOBILE
+           ============================== */
+
+        @media (max-width: 700px) {
+
+            :root {
+                --header-height: max(65px, 17vw);
+            }
+
+            .site-header {
+                position: fixed;
+                top: 0;
+                left: 0;
+            }
+
+            .header-logo img {
+                width: 13vw;
+                max-height: 13vw;
+            }
+
+            .navigation {
+                font-size: 11px;
+            }
+
+            .nav-left {
+                padding-left: 5vw;
+                gap: 4vw;
+            }
+
+            .nav-right {
+                padding-right: 8vw;
+            }
+
+            .posts-page {
+                margin-top: var(--header-height);
+            }
+
+            .posts-message {
+                font-size: 16px;
+            }
+
+            .site-footer {
+                padding: 60px 5vw 20px;
+                font-size: 11px;
+            }
+
+            .footer-content {
+                grid-template-columns: 23% 39% 38%;
+            }
+
+            .footer-logo img {
+                width: 12vw;
+            }
+
+            .footer-location {
+                margin-top: 15px;
+            }
+
+            .footer-bottom {
+                margin-top: 50px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+
+        <nav class="navigation nav-left">
+
+            <a href="./works.html">works</a>
+
+            <a href="./posts.html" aria-current="page">posts</a>
+
+        </nav>
+
+        <a class="header-logo" href="./index.html">
+
+            <img src="./knotworks/logo.PNG" alt="Knot Works">
+
+        </a>
+
+        <nav class="navigation nav-right">
+
+            <a href="./aboutus.html">about us</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- POSTS -->
+
+    <main class="posts-page">
+
+        <p class="posts-message">
+
+            In the making.
+
+        </p>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="footer-content">
+
+            <a class="footer-logo" href="./index.html">
+
+                <img src="./knotworks/logo.PNG" alt="Knot Works">
+
+            </a>
+
+            <div class="footer-contact">
+
+                <a href="mailto:info@knotworks.eu">
+                    info@knotworks.eu
+                </a>
+
+                <a href="https://www.instagram.com/byknotworks/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    @byknotworks
+
+                </a>
+
+                <div class="footer-location">
+
+                    the Hague,<br>
+                    Netherlands
+
+                </div>
+
+            </div>
+
+            <nav class="footer-links">
+
+                <a href="./shipping.html">
+                    shipping &amp; returns
+                </a>
+
+                <a href="./care.html">
+                    care instruction
+                </a>
+
+                <a href="./warranty.html">
+                    warranty
+                </a>
+
+            </nav>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            @knotworks.eu
+
+        </div>
+
+    </footer>
+
+
+    <!-- SHOPPING BAG -->
+
+    <script src="./cart.js"></script>
+
+</body>
+
+</html>
