@@ -78,60 +78,6 @@ a:focus-visible {
    HEADER
    ========================================= */
 
-.site-header {
-    position: relative;
-
-    width: 100%;
-    height: var(--header-height);
-
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-
-    align-items: center;
-
-    background-color: var(--background);
-    z-index: 100;
-}
-
-.navigation {
-    display: flex;
-    align-items: center;
-
-    font-size: 15px;
-    font-style: italic;
-    font-weight: 400;
-}
-
-.nav-left {
-    justify-content: flex-start;
-    padding-left: 9.5vw;
-    gap: 5vw;
-}
-
-.nav-right {
-    justify-content: flex-end;
-    padding-right: 18.5vw;
-}
-
-.navigation a {
-    position: relative;
-    white-space: nowrap;
-    padding-bottom: 3px;
-}
-
-.header-logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.header-logo img {
-    width: 11vw;
-    max-height: 10vw;
-    height: auto;
-    object-fit: contain;
-}
-
 
 /* =========================================
    INFORMATION PAGE
@@ -321,29 +267,6 @@ a:focus-visible {
         --section-gap: 4em;
     }
 
-    .site-header {
-        position: fixed;
-        top: 0;
-        left: 0;
-    }
-
-    .header-logo img {
-        width: 13vw;
-        max-height: 13vw;
-    }
-
-    .navigation {
-        font-size: 11px;
-    }
-
-    .nav-left {
-        padding-left: 5vw;
-        gap: 4vw;
-    }
-
-    .nav-right {
-        padding-right: 8vw;
-    }
 
     .information-page,
     .warranty-page {
