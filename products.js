@@ -52,7 +52,7 @@ Can be worn by model, 165 cm
 
                 foreground: "#111111",
 
-                sizes: ["XS", "S", "M", "L", "XL"]
+                sizes: ["S", "M", "L", "XL"]
 
             },
 
@@ -64,7 +64,7 @@ Can be worn by model, 165 cm
 
                 foreground: "#ffffff",
 
-                sizes: ["XS", "S", "M", "L", "XL"]
+                sizes: ["S", "M", "L", "XL"]
 
             }
 
@@ -309,7 +309,7 @@ Can be worn by model, 165 cm
 
                     foreground: "#111111",
 
-                    sizes: ["XS", "S", "M", "L", "XL"]
+                    sizes: ["S", "M", "L", "XL"]
 
                 },
 
@@ -321,7 +321,7 @@ Can be worn by model, 165 cm
 
                     foreground: "#ffffff",
 
-                    sizes: ["XS", "S", "M", "L", "XL"]
+                    sizes: ["S", "M", "L", "XL"]
 
                 }
 
@@ -728,3 +728,23 @@ Object.entries(productSizeTypes).forEach(
 
     }
 );
+// 修改指定商品的定制颜色
+
+const greyOption = { ...products["05"].requests[0] };
+const blackOption = { ...products["13"].requests[0] };
+
+// 01 和 16：仅白色
+products["01"].requests = products["01"].requests.slice(0, 1);
+products["16"].requests = products["16"].requests.slice(0, 1);
+
+// 05：灰色、黑色
+products["05"].requests = [
+    { ...greyOption },
+    { ...blackOption }
+];
+
+// 13：黑色、灰色
+products["13"].requests = [
+    { ...blackOption },
+    { ...greyOption }
+];

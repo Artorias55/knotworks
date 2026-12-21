@@ -974,7 +974,29 @@
             }
 
         }
-        
+      /* 电脑端商品名称透明度渐变 */
+
+@media (min-width: 701px) {
+
+    .works-index .work-list-item {
+        opacity: var(--desktop-opacity, 1);
+    }
+
+    /* 悬浮时保留原来的淡化效果 */
+    body.has-active .works-index .work-list-item {
+        opacity: calc(var(--desktop-opacity, 1) * 0.2);
+    }
+
+    body.has-active .works-index .work-list-item.is-active {
+        opacity: 1;
+    }
+
+    /* 防止透明文字遮挡商品图片的交互 */
+    .work-list-item.desktop-hidden:not(.is-active) .work-list-button {
+        pointer-events: none;
+    }
+
+}  
     </style>
 
 </head>
@@ -3008,7 +3030,58 @@ const textFocusPosition =
                 `${listOffset}px`
             );
 
+/* 电脑端文字透明度渐变 */
 
+let desktopIndex = textCenters.length - 1;
+
+for (let i = 0; i < textCenters.length - 1; i++) {
+
+    const start = textCenters[i];
+    const end = textCenters[i + 1];
+
+    if (currentTextCenter <= end) {
+
+        const progress = Math.max(
+            0,
+            Math.min(1, (currentTextCenter - start) / (end - start))
+        );
+
+        desktopIndex = i + progress;
+
+        break;
+    }
+}
+
+const nearestIndex = Math.round(desktopIndex);
+
+const nearestDistance =
+    Math.abs(nearestIndex - desktopIndex);
+
+textItems.forEach((item, index) => {
+
+    const distance = Math.abs(index - desktopIndex);
+
+    const relativeDistance = Math.max(
+        0,
+        distance - nearestDistance
+    );
+
+    const opacity = Math.max(
+        0,
+        1 - relativeDistance * 0.2
+    );
+
+    item.style.setProperty(
+        "--desktop-opacity",
+        opacity.toFixed(3)
+    );
+
+    item.classList.toggle(
+        "desktop-hidden",
+        opacity <= 0.05
+    );
+
+});
             const headerBottom =
                 siteHeader.getBoundingClientRect().bottom;
 

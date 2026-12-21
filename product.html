@@ -335,7 +335,7 @@
             justify-content: flex-start;
             align-items: center;
 
-            gap: 4px;
+            gap: 15px;
 
             flex-wrap: wrap;
         }
@@ -1353,7 +1353,7 @@
 
             if (isRequest) {
 
-                const sizes = option.sizes || [];
+                const sizes = (option.sizes || []).filter(size => size !== "XS");
 
                 sizes.forEach(size => {
 
