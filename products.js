@@ -197,7 +197,7 @@ const products = {
 
         "06",
 
-        "Acupuncture Long Sleeve",
+        "Palace of Toil Long Sleeve",
 
         100,
 
@@ -218,7 +218,7 @@ const products = {
 
         "07",
 
-        "Botanical Tote – Cyan",
+        "Zizhu Tote",
 
         40,
 
@@ -364,7 +364,7 @@ Can be worn by model, 165 cm
 
         "10",
 
-        "Acupuncture Patch Tote",
+        "Palace of Toil Tote",
 
         40,
 
@@ -469,7 +469,7 @@ Can be worn by model, 165 cm
 
         "15",
 
-        "Botanical Long Sleeve – Carmine",
+        "Zizhu Long Sleeve",
 
         100,
 
