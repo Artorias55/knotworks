@@ -156,110 +156,15 @@
            HEADER
            ========================================= */
 
-        .site-header {
-            position: relative;
-
-            width: 100%;
-            height: 12.85vw;
-
-            display: grid;
-
-            grid-template-columns:
-                minmax(0, 1fr)
-                minmax(0, 1fr)
-                minmax(0, 1fr);
-
-            align-items: center;
-
-            z-index: 20;
-        }
-
 
         /* =========================================
            NAVIGATION
            ========================================= */
 
-        .navigation {
-            display: flex;
-            align-items: center;
-
-            font-size: 15px;
-            font-style: italic;
-            font-weight: 400;
-        }
-
-        .nav-left {
-            justify-content: flex-start;
-            padding-left: 9.5vw;
-            gap: 5vw;
-        }
-
-        .nav-right {
-            justify-content: flex-end;
-            padding-right: 18.5vw;
-        }
-
-        .navigation a {
-            position: relative;
-            display: inline-block;
-
-            white-space: nowrap;
-            padding-bottom: 3px;
-
-            opacity: 1;
-
-            transition:
-                opacity var(--transition-time) linear;
-        }
-
-        .navigation a::after {
-            content: "";
-
-            position: absolute;
-            left: 0;
-            bottom: 0;
-
-            width: 100%;
-            height: 1px;
-
-            background-color: currentColor;
-
-            transform: scaleX(0);
-            transform-origin: left center;
-
-            transition: transform 0.25s ease;
-        }
-
-        .navigation a:hover::after,
-        .navigation a:focus-visible::after,
-        .navigation a.current::after {
-            transform: scaleX(1);
-        }
-
 
         /* =========================================
            HEADER LOGO
            ========================================= */
-
-        .header-logo {
-            display: flex;
-
-            justify-content: center;
-            align-items: center;
-
-            opacity: 1;
-
-            transition:
-                opacity var(--transition-time) linear;
-        }
-
-        .header-logo img {
-            width: 11vw;
-            height: auto;
-            max-height: 10vw;
-
-            object-fit: contain;
-        }
 
 
         /* =========================================
@@ -504,10 +409,6 @@
             opacity: var(--inactive-opacity);
         }
 
-        .navigation a.current {
-            opacity: 1;
-        }
-
 
         /* =========================================
            KEYBOARD
@@ -598,29 +499,6 @@
            ========================================= */
 
         @media (max-width: 700px) {
-
-            .site-header {
-                height: 17vw;
-                min-height: 65px;
-            }
-
-            .header-logo img {
-                width: 13vw;
-                max-height: 13vw;
-            }
-
-            .navigation {
-                font-size: 11px;
-            }
-
-            .nav-left {
-                padding-left: 5vw;
-                gap: 4vw;
-            }
-
-            .nav-right {
-                padding-right: 8vw;
-            }
 
 
             /* 手机端作品目录 */
@@ -719,20 +597,6 @@
 
 
             /* 固定顶部导航 */
-
-            .site-header {
-                position: fixed;
-
-                top: 0;
-                left: 0;
-                right: 0;
-
-                height: var(--mobile-header-height);
-
-                background-color: var(--background);
-
-                z-index: 1000;
-            }
 
 
             .works-page {
@@ -999,6 +863,8 @@
 }  
     </style>
 
+    <link rel="stylesheet" href="./header.css">
+
 </head>
 
 
@@ -1074,7 +940,7 @@
             <a href="./aboutus.html">
                 about us
             </a>
-
+            <a href="#" data-cart-open>bag (<span data-cart-count>0</span>)</a>
         </nav>
 
     </header>
@@ -1177,6 +1043,7 @@
     </footer>
 
 
+    <script src="./products.js"></script>
     <script>
 
         /* =========================================
@@ -1217,8 +1084,7 @@
 
             {
                 id: "01",
-                name: "SMOCK HEMP",
-                price: "20€",
+
 
                 x: 60,
                 y: 1.2,
@@ -1227,8 +1093,7 @@
 
             {
                 id: "02",
-                name: "SDFSD",
-                price: "",
+
 
                 x: 86,
                 y: 12,
@@ -1237,8 +1102,7 @@
 
             {
                 id: "03",
-                name: "SDF",
-                price: "",
+
 
                 x: 45,
                 y: 27,
@@ -1247,8 +1111,7 @@
 
             {
                 id: "04",
-                name: "HG",
-                price: "",
+
 
                 x: 73,
                 y: 42,
@@ -1257,8 +1120,7 @@
 
             {
                 id: "05",
-                name: "VCH",
-                price: "",
+
 
                 x: 46,
                 y: 57,
@@ -1267,8 +1129,7 @@
 
             {
                 id: "06",
-                name: "ER44T",
-                price: "",
+
 
                 x: 81,
                 y: 67,
@@ -1277,8 +1138,7 @@
 
             {
                 id: "07",
-                name: "UIJHG",
-                price: "",
+
 
                 x: 40,
                 y: 82,
@@ -1287,8 +1147,7 @@
 
             {
                 id: "08",
-                name: "BGJ",
-                price: "",
+
 
                 x: 64,
                 y: 88,
@@ -1297,8 +1156,7 @@
 
             {
                 id: "09",
-                name: "RT",
-                price: "",
+
 
                 x: 39,
                 y: 106,
@@ -1307,8 +1165,7 @@
 
             {
                 id: "10",
-                name: "GHJ",
-                price: "",
+
 
                 x: 88,
                 y: 113,
@@ -1317,8 +1174,7 @@
 
             {
                 id: "11",
-                name: "FDY",
-                price: "",
+
 
                 x: 59,
                 y: 124,
@@ -1327,8 +1183,7 @@
 
             {
                 id: "12",
-                name: "GFJU",
-                price: "",
+
 
                 x: 79,
                 y: 142,
@@ -1337,8 +1192,7 @@
 
             {
                 id: "13",
-                name: "JUIK,L",
-                price: "",
+
 
                 x: 38,
                 y: 150,
@@ -1347,8 +1201,7 @@
 
             {
                 id: "14",
-                name: "WORK 14",
-                price: "",
+
 
                 x: 65,
                 y: 168,
@@ -1357,8 +1210,7 @@
 
             {
                 id: "15",
-                name: "WORK 15",
-                price: "",
+
 
                 x: 34,
                 y: 182,
@@ -1367,8 +1219,7 @@
 
             {
                 id: "16",
-                name: "WORK 16",
-                price: "",
+
                 x: 76,
                 y: 191,
                 width: 18
@@ -1376,8 +1227,7 @@
 
             {
                 id: "17",
-                name: "WORK 17",
-                price: "",
+
                 x: 49,
                 y: 203,
                 width: 17
@@ -1394,58 +1244,10 @@ const desktopImageScale = 1.2;
 works.forEach(work => {
     work.width *= desktopImageScale;
 });
-        const productDetails = [
-
-            { id: "01", name: "Three Pockets Tee", price: "120€" },
-
-            { id: "02", name: "Kaki Bowl Long Sleeve", price: "220€" },
-
-            { id: "03", name: "Tree Guard Long Sleeve", price: "100€" },
-
-            { id: "04", name: "Sauber C9 Raglan", price: "180€" },
-
-            { id: "05", name: "Snow Leopard Tee", price: "80€" },
-
-            { id: "06", name: "Palace of Toil Long Sleeve", price: "100€" },
-
-            { id: "07", name: "Zizhu Tote", price: "40€" },
-
-            { id: "08", name: "Little Racer Tee", price: "200€" },
-
-            { id: "09", name: "Nothing to Hold Waffle Long Sleeve", price: "160€" },
-
-            { id: "10", name: "Palace of Toil Tote", price: "40€" },
-
-            { id: "11", name: "Calm the Wind Long Sleeve", price: "100€" },
-
-            { id: "12", name: "Earth Pocket Long Sleeve", price: "120€" },
-
-            { id: "13", name: "Aircraft Study Tee", price: "180€" },
-
-            { id: "14", name: "Tree Guard Tote", price: "40€" },
-
-            { id: "15", name: "Zizhu Long Sleeve", price: "100€" },
-
-            { id: "16", name: "Pick Pocket Tee", price: "200€" },
-
-            { id: "17", name: "Rosso Alfa Tee", price: "80€" }
-
-        ];
-
-
-works.forEach(work => {
-
-    const details = productDetails.find(
-        product => product.id === work.id
-    );
-
-    if (details) {
-
-        work.name = details.name;
-        work.price = details.price;
-
-    }
-
+        works.forEach(work => {
+    const product = products[work.id];
+    work.name = product.name;
+    work.price = product.price + "€";
 });
 
 

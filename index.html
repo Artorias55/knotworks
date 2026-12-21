@@ -141,97 +141,15 @@
            HEADER
            ========================================= */
 
-        .site-header {
-            position: relative;
-
-            width: 100%;
-            height: 12.85vw;
-
-            display: grid;
-
-            grid-template-columns:
-                minmax(0, 1fr)
-                minmax(0, 1fr)
-                minmax(0, 1fr);
-
-            align-items: center;
-        }
-
 
         /* =========================================
            NAVIGATION
            ========================================= */
 
-        .navigation {
-            display: flex;
-            align-items: center;
-
-            font-size: 15px;
-            font-style: italic;
-            font-weight: 400;
-        }
-
-        .nav-left {
-            justify-content: flex-start;
-            padding-left: 9.5vw;
-            gap: 5vw;
-        }
-
-        .nav-right {
-            justify-content: flex-end;
-            padding-right: 18.5vw;
-        }
-
-        .navigation a {
-            position: relative;
-            display: inline-block;
-
-            white-space: nowrap;
-            padding-bottom: 3px;
-        }
-
-        .navigation a::after {
-            content: "";
-
-            position: absolute;
-            left: 0;
-            bottom: 0;
-
-            width: 100%;
-            height: 1px;
-
-            background-color: currentColor;
-
-            transform: scaleX(0);
-            transform-origin: left center;
-
-            transition: transform 0.25s ease;
-        }
-
-        .navigation a:hover::after,
-        .navigation a:focus-visible::after,
-        .navigation a.current::after {
-            transform: scaleX(1);
-        }
-
 
         /* =========================================
            HEADER LOGO
            ========================================= */
-
-        .header-logo {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .header-logo img {
-            width: 11vw;
-            height: auto;
-            max-height: 10vw;
-
-            object-fit: contain;
-        }
 
 
         /* =========================================
@@ -422,21 +340,6 @@ font-weight: 400;
 
             /* FIXED HEADER */
 
-            .site-header {
-                position: fixed;
-
-                top: 0;
-                left: 0;
-                right: 0;
-
-                width: 100%;
-                height: var(--mobile-header-height);
-
-                background-color: var(--background);
-
-                z-index: 1000;
-            }
-
 
             /* 为固定导航栏预留空间 */
 
@@ -447,26 +350,8 @@ font-weight: 400;
 
             /* LOGO */
 
-            .header-logo img {
-                width: 13vw;
-                max-height: 13vw;
-            }
-
 
             /* NAVIGATION */
-
-            .navigation {
-                font-size: 11px;
-            }
-
-            .nav-left {
-                padding-left: 5vw;
-                gap: 4vw;
-            }
-
-            .nav-right {
-                padding-right: 8vw;
-            }
 
 
             /* =====================================
@@ -595,13 +480,13 @@ font-weight: 400;
             }
 
             .loading-screen,
-            .navigation a::after {
-                transition: none;
-            }
+
 
         }
 
     </style>
+
+    <link rel="stylesheet" href="./header.css">
 
 </head>
 
@@ -674,7 +559,7 @@ font-weight: 400;
             <a href="./aboutus.html">
                 about us
             </a>
-
+            <a href="#" data-cart-open>bag (<span data-cart-count>0</span>)</a>
         </nav>
 
     </header>
