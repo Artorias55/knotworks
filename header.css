@@ -1,0 +1,119 @@
+/* Shared KnotWorks header — desktop and mobile.
+   Works is the visual reference; page-specific layout stays in each page. */
+html {
+    scrollbar-gutter: stable;
+}
+
+.site-header {
+    box-sizing: border-box;
+    position: relative;
+    width: 100%;
+    height: 12.85vw;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    color: #243638;
+    z-index: 20;
+    flex-shrink: 0;
+}
+
+.site-header .navigation {
+    display: flex;
+    align-items: center;
+    font: italic 400 15px/normal "Gill Sans", "Gill Sans MT", "Helvetica Neue", Arial, sans-serif;
+}
+
+.site-header .nav-left {
+    justify-content: flex-start;
+    padding-left: 9.5vw;
+    gap: 5vw;
+}
+
+.site-header .nav-right {
+    --bag-gap: 40px;
+    justify-content: flex-end;
+    padding-right: calc(18.5vw - var(--bag-gap));
+    gap: var(--bag-gap);
+}
+
+.site-header .navigation a {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+    padding-bottom: 3px;
+    color: inherit;
+    text-decoration: none;
+    transition: opacity var(--transition-time, .5s) linear;
+}
+
+.site-header .navigation a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform .25s ease;
+}
+
+.site-header .navigation a:hover::after,
+.site-header .navigation a:focus-visible::after,
+.site-header .navigation a.current::after,
+.site-header .navigation a[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+.site-header .nav-right [data-cart-open] {
+    left: auto;
+    flex: 0 0 3.2em;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+}
+
+.site-header .header-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity var(--transition-time, .5s) linear;
+}
+
+.site-header .header-logo img {
+    display: block;
+    width: 11vw;
+    max-height: 10vw;
+    height: auto;
+    object-fit: contain;
+}
+
+@media (min-width: 701px) and (max-width: 768px) {
+    .site-header .nav-right { --bag-gap: 10px; }
+}
+
+@media (max-width: 700px) {
+    .site-header {
+        position: fixed;
+        inset: 0 0 auto;
+        height: max(65px, 17vw);
+        background: var(--background, #f5f4ee);
+        z-index: 1000;
+    }
+
+    .site-header .navigation { font-size: 11px; }
+    .site-header .nav-left { padding-left: 5vw; gap: 4vw; }
+    .site-header .nav-right {
+        --bag-gap: 10px;
+        padding-right: calc(8vw - var(--bag-gap));
+    }
+    .site-header .header-logo img { width: 13vw; max-height: 13vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-header .navigation a,
+    .site-header .navigation a::after,
+    .site-header .header-logo { transition: none; }
+}
