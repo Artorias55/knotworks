@@ -910,3 +910,6 @@ Object.entries(shopifyHandles).forEach(([id, handle]) => {
     }
 
 });
+
+/* Shared catalogue for server-rendered page metadata. */
+globalThis.KnotWorksProducts = products;

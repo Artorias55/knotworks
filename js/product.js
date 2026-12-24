@@ -636,91 +636,44 @@ function createGalleryItem(image, filename) {
 }
 
 
-/* 第一张直接读取已有的商品图片 */
+/* Published gallery: load images in order without sequential 404 probes. */
+const manifest = globalThis.KnotWorksGallery?.[productId];
+const filenames = manifest?.length ? manifest : [`product-${productId}.webp`];
 
-const firstImage = createProductImage(
-
-    "product-" + productId + ".webp",
-
-    0
-
-);
-
-firstImage.loading = "eager";
-
-firstImage.src =
-
-    assetFolder + "product-" + productId + ".webp";
-
-gallery.appendChild(
-    createGalleryItem(firstImage, `product-${productId}.webp`)
-);
-
-
-/* 启用横向拖动 */
-
+function appendGalleryImage(filename, index) {
+    const image = createProductImage(filename, index);
+    image.loading = index < 3 ? "eager" : "lazy";
+    if (index === 0) image.fetchPriority = "high";
+    const item = createGalleryItem(image, filename);
+    if (index > 0) image.addEventListener("error", () => item.remove(), { once: true });
+    image.src = assetFolder + filename;
+    gallery.appendChild(item);
+}
+filenames.forEach(appendGalleryImage);
 enableGalleryDrag(gallery);
 
+/* Live Server can still discover newly added local detail images. */
+const isLocal = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)
+    || location.protocol === "file:";
 
-/* 自动检测剩余详情图片 */
-
-async function loadDetailImages() {
-
-    let index = 1;
-
+async function loadLocalDetails() {
+    let index = Math.max(0, ...filenames.map(file =>
+        Number(/-detail-(\d+)\.webp$/.exec(file)?.[1] || 0)
+    )) + 1;
     while (true) {
-
-        const number = String(index).padStart(2, "0");
-
-        const filename =
-
-            `product-${productId}-detail-${number}.webp`;
-
-        const image = createProductImage(
-
-            filename,
-
-            index
-
-        );
-
-
-        /* 检查图片是否存在并成功加载 */
-
+        const filename = `product-${productId}-detail-${String(index).padStart(2, "0")}.webp`;
+        const image = createProductImage(filename, index);
         const exists = await new Promise(resolve => {
-
             image.onload = () => resolve(true);
-
             image.onerror = () => resolve(false);
-
             image.src = assetFolder + filename;
-
         });
-
-
-        /* 找不到下一张就停止 */
-
-        if (!exists) {
-
-            break;
-
-        }
-
-
-        /* 显示成功加载的图片 */
-
+        if (!exists) break;
         gallery.appendChild(createGalleryItem(image, filename));
-
         index++;
-
     }
-
 }
-
-
-/* 开始自动读取 */
-
-loadDetailImages();
+if (isLocal || !manifest?.length) loadLocalDetails();
 
 
             /* =========================

@@ -253,13 +253,32 @@ const Cart = {
     },
 
     open() {
+        const drawer = document.querySelector(".kw-drawer");
+        if (!drawer || document.body.classList.contains("kw-cart-open")) return;
+        this._previousFocus = document.activeElement;
         document.body.classList.add("kw-cart-open");
-        document.querySelector(".kw-drawer")?.setAttribute("aria-hidden", "false");
+        drawer.inert = false;
+        drawer.setAttribute("aria-hidden", "false");
+        document.querySelectorAll("[data-cart-open]").forEach(el => el.setAttribute("aria-expanded", "true"));
+        drawer.querySelector("button[data-kw-close]")?.focus({ preventScroll: true });
     },
 
     close() {
+        if (!document.body.classList.contains("kw-cart-open")) return;
+        const drawer = document.querySelector(".kw-drawer");
         document.body.classList.remove("kw-cart-open");
-        document.querySelector(".kw-drawer")?.setAttribute("aria-hidden", "true");
+        document.querySelectorAll("[data-cart-open]").forEach(el => el.setAttribute("aria-expanded", "false"));
+        const previous = this._previousFocus;
+        if (previous?.isConnected && !drawer?.contains(previous) && previous !== document.body) {
+            previous.focus({ preventScroll: true });
+        } else {
+            document.querySelector("[data-cart-open]")?.focus({ preventScroll: true });
+        }
+        if (drawer) {
+            drawer.inert = true;
+            drawer.setAttribute("aria-hidden", "true");
+        }
+        this._previousFocus = null;
     },
 
     flash(message) {
@@ -371,12 +390,12 @@ function mount() {
 
     document.body.insertAdjacentHTML("beforeend", `
         <div class="kw-overlay" data-kw-close></div>
-        <aside class="kw-drawer" role="dialog" aria-modal="true" aria-label="Bag" aria-hidden="true">
+        <aside id="kw-cart-dialog" class="kw-drawer" inert role="dialog" aria-modal="true" aria-label="Bag" aria-hidden="true">
             <div class="kw-head">
                 <span>${esc(T.bag)}</span>
                 <button type="button" data-kw-close>${esc(T.close)}</button>
             </div>
-            <p class="kw-message" hidden></p>
+            <p class="kw-message" role="status" aria-live="polite" hidden></p>
             <div class="kw-lines"></div>
             <div class="kw-foot"></div>
         </aside>
@@ -397,7 +416,31 @@ function mount() {
         if (qty) Cart.setQuantity(qty.dataset.kwLine, Number(qty.dataset.kwQty));
     });
 
-    document.addEventListener("keydown", (event) => { if (event.key === "Escape") Cart.close(); });
+    document.querySelectorAll("[data-cart-open]").forEach(el => {
+        el.setAttribute("aria-haspopup", "dialog");
+        el.setAttribute("aria-controls", "kw-cart-dialog");
+        el.setAttribute("aria-expanded", "false");
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (!document.body.classList.contains("kw-cart-open")) return;
+        if (event.key === "Escape") {
+            event.preventDefault();
+            Cart.close();
+        }
+        if (event.key !== "Tab") return;
+        const focusable = [...document.querySelectorAll(
+            ".kw-drawer button:not(:disabled), .kw-drawer a[href], .kw-drawer input:not(:disabled)"
+        )].filter(el => el.getClientRects().length > 0);
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const active = document.activeElement;
+        if (!focusable.includes(active) || (event.shiftKey && active === first) || (!event.shiftKey && active === last)) {
+            event.preventDefault();
+            (event.shiftKey ? last : first).focus();
+        }
+    });
 }
 
 

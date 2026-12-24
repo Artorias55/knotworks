@@ -2,6 +2,15 @@
     "name": "knotworks",
     "compatibility_date": "2026-11-29",
     "assets": {
-        "directory": "./"
+        "directory": "./",
+        "binding": "ASSETS",
+        "run_worker_first": [
+            "/product",
+            "/product.html"
+        ]
+    },
+    "main": "worker.mjs",
+    "build": {
+        "command": "node tools/build-gallery.mjs"
     }
 }
