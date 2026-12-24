@@ -666,6 +666,37 @@
     }
 }
     
-/* Reserve the gallery height before the first image finishes loading. */
-#product-gallery { min-height: 46.6vw; }
-@media (max-width: 768px) { #product-gallery { min-height: 102vw; } }
+/* Gallery captions — each figure scrolls with its own image. */
+#product-gallery .gallery-item {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: max-content;
+    margin: 0;
+}
+
+#product-gallery .gallery-caption {
+    width: 0;
+    min-width: 100%;
+    margin-top: 5px;
+    padding-right: 3px;
+    font-size: 13px;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.2;
+    text-align: right;
+    hyphens: none;
+}
+
+/* Reserve space for both the image and its caption while loading. */
+#product-gallery { min-height: calc(46.6vw + 21px); }
+
+@media (max-width: 768px) {
+    #product-gallery .gallery-caption {
+        margin-top: 4px;
+        font-size: 11px;
+    }
+
+    #product-gallery { min-height: calc(102vw + 18px); }
+}

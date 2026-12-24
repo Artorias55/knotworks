@@ -98,6 +98,15 @@ const products = {
 
         {
 
+            imageCaptions: {
+                "product-01.webp": "front",
+                "product-01-detail-01.webp": "back",
+                "product-01-detail-02.webp": "detail",
+                "product-01-detail-03.webp": "cloth used in this piece",
+                "product-01-detail-04.webp": "cloth used in this piece",
+                "product-01-detail-05.webp": "cloth used in this piece"
+            },
+
             details: [
                 "product-01-detail-01.webp"
             ]
@@ -118,6 +127,14 @@ const products = {
         220,
 
         {
+
+            imageCaptions: {
+                "product-02.webp": "front",
+                "product-02-detail-01.webp": "detail",
+                "product-02-detail-02.webp": "cloth used in this piece",
+                "product-02-detail-03.webp": "cloth used in this piece",
+                "product-02-detail-04.webp": "cloth used in this piece"
+            },
 
             details: [
                 "product-02-detail-01.webp"
@@ -140,6 +157,12 @@ const products = {
 
         {
 
+            imageCaptions: {
+                "product-03.webp": "back",
+                "product-03-detail-01.webp": "front",
+                "product-03-detail-02.webp": "Origin of printmaking"
+            },
+
             details: [
                 "product-03-detail-01.webp"
             ]
@@ -160,6 +183,13 @@ const products = {
         180,
 
         {
+
+            imageCaptions: {
+                "product-04.webp": "front",
+                "product-04-detail-01.webp": "front",
+                "product-04-detail-02.webp": "back",
+                "product-04-detail-03.webp": "Origin of printmaking"
+            },
 
             details: [
                 "product-04-detail-01.webp"
@@ -182,6 +212,12 @@ const products = {
 
         {
 
+            imageCaptions: {
+                "product-05.webp": "front",
+                "product-05-detail-01.webp": "back",
+                "product-05-detail-02.webp": "detail"
+            },
+
             details: [
                 "product-05-detail-01.webp"
             ]
@@ -203,6 +239,13 @@ const products = {
 
         {
 
+            imageCaptions: {
+                "product-06.webp": "back",
+                "product-06-detail-01.webp": "front",
+                "product-06-detail-02.webp": "Origin of printmaking",
+                "product-06-detail-03.webp": "front"
+            },
+
             details: [
                 "product-06-detail-01.webp"
             ]
@@ -223,6 +266,11 @@ const products = {
         40,
 
         {
+
+            imageCaptions: {
+                "product-07.webp": "front",
+                "product-07-detail-01.webp": "Origin of printmaking"
+            },
 
             details: [
                 "product-07-detail-01.webp"
@@ -247,6 +295,12 @@ const products = {
         200,
 
         {
+
+            imageCaptions: {
+                "product-08.webp": "front",
+                "product-08-detail-01.webp": "back",
+                "product-08-detail-02.webp": "detail"
+            },
 
 
             /* 定制售价 */
@@ -349,6 +403,13 @@ Can be worn by model, 165 cm
 
         {
 
+            imageCaptions: {
+                "product-09.webp": "front",
+                "product-09-detail-01.webp": "back",
+                "product-09-detail-02.webp": "detail",
+                "product-09-detail-03.webp": "Origin of printmaking"
+            },
+
             details: [
                 "product-09-detail-01.webp"
             ]
@@ -369,6 +430,12 @@ Can be worn by model, 165 cm
         40,
 
         {
+
+            imageCaptions: {
+                "product-10.webp": "front",
+                "product-10-detail-01.webp": "front",
+                "product-10-detail-02.webp": "Origin of printmaking"
+            },
 
             details: [
                 "product-10-detail-01.webp"
@@ -391,6 +458,13 @@ Can be worn by model, 165 cm
 
         {
 
+            imageCaptions: {
+                "product-11.webp": "front",
+                "product-11-detail-01.webp": "back",
+                "product-11-detail-02.webp": "detail",
+                "product-11-detail-03.webp": "Origin of printmaking"
+            },
+
             details: [
                 "product-11-detail-01.webp"
             ]
@@ -411,6 +485,13 @@ Can be worn by model, 165 cm
         120,
 
         {
+
+            imageCaptions: {
+                "product-12.webp": "front",
+                "product-12-detail-01.webp": "back",
+                "product-12-detail-02.webp": "cloth used in this piece",
+                "product-12-detail-03.webp": "detail"
+            },
 
             details: [
                 "product-12-detail-01.webp"
@@ -433,6 +514,13 @@ Can be worn by model, 165 cm
 
         {
 
+            imageCaptions: {
+                "product-13.webp": "back",
+                "product-13-detail-01.webp": "front",
+                "product-13-detail-02.webp": "origin of embroidery",
+                "product-13-detail-03.webp": "cloth used in this piece"
+            },
+
             details: [
                 "product-13-detail-01.webp"
             ]
@@ -453,6 +541,11 @@ Can be worn by model, 165 cm
         40,
 
         {
+
+            imageCaptions: {
+                "product-14.webp": "front",
+                "product-14-detail-01.webp": "Origin of printmaking"
+            },
 
             details: [
                 "product-14-detail-01.webp"
@@ -475,6 +568,12 @@ Can be worn by model, 165 cm
 
         {
 
+            imageCaptions: {
+                "product-15.webp": "front",
+                "product-15-detail-01.webp": "back",
+                "product-15-detail-02.webp": "Origin of printmaking"
+            },
+
             details: [
                 "product-15-detail-01.webp"
             ]
@@ -496,6 +595,13 @@ Can be worn by model, 165 cm
 
         {
 
+            imageCaptions: {
+                "product-16.webp": "front",
+                "product-16-detail-01.webp": "back",
+                "product-16-detail-02.webp": "cloth used in this piece",
+                "product-16-detail-03.webp": "detail"
+            },
+
             details: [
                 "product-16-detail-01.webp"
             ]
@@ -516,6 +622,13 @@ Can be worn by model, 165 cm
         80,
 
         {
+
+            imageCaptions: {
+                "product-17.webp": "front",
+                "product-17-detail-01.webp": "back",
+                "product-17-detail-02.webp": "detail",
+                "product-17-detail-03.webp": "Origin of printmaking"
+            },
 
             details: [
                 "product-17-detail-01.webp"

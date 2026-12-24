@@ -620,6 +620,22 @@ function createProductImage(filename, index) {
 }
 
 
+/* 图片和注释作为一个单元一起滚动 */
+
+function createGalleryItem(image, filename) {
+
+    const caption = product.imageCaptions?.[filename] || "detail";
+    const item = createElement("figure", "gallery-item");
+    const label = createElement("figcaption", "gallery-caption", caption);
+
+    image.alt = product.name + " — " + caption;
+    item.append(image, label);
+
+    return item;
+
+}
+
+
 /* 第一张直接读取已有的商品图片 */
 
 const firstImage = createProductImage(
@@ -636,7 +652,9 @@ firstImage.src =
 
     assetFolder + "product-" + productId + ".webp";
 
-gallery.appendChild(firstImage);
+gallery.appendChild(
+    createGalleryItem(firstImage, `product-${productId}.webp`)
+);
 
 
 /* 启用横向拖动 */
@@ -691,7 +709,7 @@ async function loadDetailImages() {
 
         /* 显示成功加载的图片 */
 
-        gallery.appendChild(image);
+        gallery.appendChild(createGalleryItem(image, filename));
 
         index++;
 
