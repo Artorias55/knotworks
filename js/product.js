@@ -708,18 +708,31 @@ if (isLocal || !manifest?.length) loadLocalDetails();
                REQUEST
             ========================= */
 
-            const requestContainer =
+                        const requestContainer =
                 document.getElementById("request-options");
 
-            (product.requests || []).forEach(option => {
+            const requestSection =
+                document.querySelector(".request-section");
 
-                requestContainer.appendChild(
+            /* Tote 包不提供定制，整块隐藏 */
 
-                    createRequestOption(option)
+            if (product.sizeType === "tote") {
 
-                );
+                if (requestSection) requestSection.style.display = "none";
 
-            });
+            } else {
+
+                (product.requests || []).forEach(option => {
+
+                    requestContainer.appendChild(
+
+                        createRequestOption(option)
+
+                    );
+
+                });
+
+            }
 
 
             /* =========================

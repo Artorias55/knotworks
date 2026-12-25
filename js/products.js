@@ -25,9 +25,6 @@ Two handwoven cloths.
 Inspiration from cover of album Casiopea (1979).
 
 Sewn by hand in The Hague. 1 of 1
-
-This piece is a Size Small
-Can be worn by model, 165 cm
         `,
 
         piece: {
@@ -910,6 +907,112 @@ Object.entries(shopifyHandles).forEach(([id, handle]) => {
     }
 
 });
+/* =========================================
+   TOTE SIZE
+   Tote 包统一均码
+   ========================================= */
+Object.values(products).forEach(product => {
+    if (product.sizeType === "tote") {
+        product.piece = {
+            ...product.piece,
+            size: "One Size"
+        };
+    }
+});
+/* =========================================
+   PRODUCT DESCRIPTIONS
+   单独商品描述（没写的继续用默认描述）
+   ========================================= */
 
+const productDescriptions = {
+
+    "02": `
+Kaki Bowl Long Sleeve
+Series 01 by KnotWorks
+
+Persimmons, dyed with persimmon.
+The brown is persimmon dye (Diospyros kaki). The white outlines were drawn in wax by an artisan in Guizhou. Wax keeps the dye out.
+
+The bowl is Jiangnan tubu, a handwoven check.
+The white behind is plain undyed cloth.
+
+In Chinese, persimmon (shì) sounds like the word for ”matters“.
+A few together wish that everything goes well. Here are five.
+
+Designed and sewn by Hongyang in The Hague. 1 of 1
+    `,
+
+    "03": `
+Tree Guard Long Sleeve
+Series 01 by KnotWorks
+
+A village deep in the mountains of Qiandongnan, Guizhou, more than three hours‘ drive on mountain roads from the nearest town. I was there photographing Miao healers.
+The houses climb the slopes one above another, and at the very top stands an enormous tree.
+One foggy morning I went out for a walk and suddenly saw it through the mist, standing there, solemn.
+
+From Veiled by Cloud and Mist, a long-term documentary project by @tc2h4 (https://www.instagram.com/tc2h4/)
+    `,
+
+    "04": `
+Sauber C9 Raglan
+A small model car, studied up close. We traced the Sauber C9/88 in three views, with fine dark stitching and a few dots of yellow. Set on an off-white raglan tee with washed red sleeves.
+    `,
+
+    "09": `
+Nothing to Hold Waffle Long Sleeve
+Series 01 by KnotWorks
+
+Part of our Ordinary Days illustrations. We bought a teapot in Ronda and carried it all the way in the motorcycle’s luggage box, where it survived the whole ride without a scratch. Then we got home and found the handle had broken after all. Printed on yellow waffle-knit fabric, whose tiny squares carry the pixel illustration over onto yet another pixel grid.
+    `,
+
+    "12": `
+Earth Pocket Long Sleeve
+Series 01 by KnotWorks
+
+Handmade Miao cotton from Qiannan, Guizhou.
+Blue from Chinese rain bell (Strobilanthes cusia).
+Yellow from pagoda tree buds (Styphnolobium japonicum).
+Black from rust.
+Both plants are also used in Chinese medicine.
+
+Only two small pieces of this cloth were left.
+The pocket is this wide because we didn‘t want to waste any.
+
+Sewn by Guo in The Hague. 1 of 1
+    `,
+
+    "13": `
+Aircraft Study Tee
+Series 01 by KnotWorks
+
+It started with a toy plane from a flea market. I drew it from the side, above and head-on, the way an engineer might.
+
+The toy seems to take after the Lockheed F-104 Starfighter, a Cold War jet with a needle nose and famously stubby wings. Here it’s a little softer, redrawn in fine white lines.
+
+The study sits on a red patch with raw edges, stitched onto the back of a textured black tee. At the front hem, a small red triangle peeks out, a quiet hint of what’s behind.
+    `,
+
+    "17": `
+Rosso Alfa Tee
+Series 01 by KnotWorks
+
+Part of Ordinary Days illustrations.
+
+I came across this Alfa Romeo Giulia Sprint GTA at a car museum in Düsseldorf and couldn’t quite walk past it.
+
+So I brought it home a simple way, let the red of the fabric be its paint.
+    `
+
+};
+
+Object.entries(productDescriptions).forEach(([id, text]) => {
+
+    if (products[id]) {
+
+        products[id].description = text;
+
+    }
+
+});
 /* Shared catalogue for server-rendered page metadata. */
 globalThis.KnotWorksProducts = products;
