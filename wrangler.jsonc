@@ -7,7 +7,8 @@
         "run_worker_first": [
             "/product",
             "/product.html"
-        ]
+        ],
+        "not_found_handling": "404-page"
     },
     "main": "worker.mjs",
     "build": {

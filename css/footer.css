@@ -303,64 +303,64 @@
 }
 
 
-:where(body[data-page="posts"]) .site-footer {
+:where(body[data-page="posts"], body[data-page="not-found"]) .site-footer {
             width: 100%;
             padding: 10vw 8.7vw 20px;
             font-size: 15px;
             line-height: 1.3;
         }
 
-:where(body[data-page="posts"]) .footer-content {
+:where(body[data-page="posts"], body[data-page="not-found"]) .footer-content {
             display: grid;
             grid-template-columns: 30% 30% 40%;
             align-items: start;
         }
 
-:where(body[data-page="posts"]) .footer-logo img {
+:where(body[data-page="posts"], body[data-page="not-found"]) .footer-logo img {
             width: 7.2vw;
             height: auto;
         }
 
-:where(body[data-page="posts"]) .footer-contact,
-:where(body[data-page="posts"]) .footer-links {
+:where(body[data-page="posts"], body[data-page="not-found"]) .footer-contact,
+:where(body[data-page="posts"], body[data-page="not-found"]) .footer-links {
             display: flex;
             flex-direction: column;
             align-items: flex-start;
         }
 
-:where(body[data-page="posts"]) .footer-location {
+:where(body[data-page="posts"], body[data-page="not-found"]) .footer-location {
             margin-top: 20px;
         }
 
-:where(body[data-page="posts"]) .site-footer a:hover {
+:where(body[data-page="posts"], body[data-page="not-found"]) .site-footer a:hover {
             text-decoration: underline;
             text-underline-offset: 3px;
         }
 
-:where(body[data-page="posts"]) .footer-bottom {
+:where(body[data-page="posts"], body[data-page="not-found"]) .footer-bottom {
             margin-top: 8vw;
         }
 
 @media (max-width: 700px) {
 
-:where(body[data-page="posts"]) .site-footer {
+:where(body[data-page="posts"], body[data-page="not-found"]) .site-footer {
                 padding: 60px 5vw 20px;
                 font-size: 11px;
             }
 
-:where(body[data-page="posts"]) .footer-content {
+:where(body[data-page="posts"], body[data-page="not-found"]) .footer-content {
                 grid-template-columns: 23% 39% 38%;
             }
 
-:where(body[data-page="posts"]) .footer-logo img {
+:where(body[data-page="posts"], body[data-page="not-found"]) .footer-logo img {
                 width: 12vw;
             }
 
-:where(body[data-page="posts"]) .footer-location {
+:where(body[data-page="posts"], body[data-page="not-found"]) .footer-location {
                 margin-top: 15px;
             }
 
-:where(body[data-page="posts"]) .footer-bottom {
+:where(body[data-page="posts"], body[data-page="not-found"]) .footer-bottom {
                 margin-top: 50px;
             }
 

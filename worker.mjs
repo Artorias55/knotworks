@@ -28,6 +28,22 @@ export default {
         }
         const id = (url.searchParams.get("id") || "08").padStart(2, "0");
         const product = Object.hasOwn(catalogue, id) ? catalogue[id] : null;
+        // Missing catalogue entries use the same branded 404 as missing pages.
+        if (!product) {
+            const errorURL = new URL("/404", url);
+            const page = await env.ASSETS.fetch(new Request(errorURL, { method: "GET" }));
+            if ((page.status === 200 || page.status === 404) &&
+                page.headers.get("content-type")?.includes("text/html")) {
+                const headers = new Headers(page.headers);
+                for (const header of ["content-length", "content-encoding", "etag", "last-modified"]) headers.delete(header);
+                headers.set("cache-control", "no-cache");
+                headers.set("x-robots-tag", "noindex");
+                return new Response(request.method === "HEAD" ? null : await page.text(), {
+                    status: 404,
+                    headers
+                });
+            }
+        }
         const templateURL = new URL(url);
         templateURL.search = "";
         const response = await env.ASSETS.fetch(new Request(templateURL, { method: "GET" }));
